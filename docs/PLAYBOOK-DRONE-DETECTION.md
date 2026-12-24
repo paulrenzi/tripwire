@@ -228,12 +228,46 @@ caught in a 6 s pass, by how loud the drone is against the background:
 - **What still fools it:** grass trimmers, chainsaws, hand saws, a toilet flush, snoring, crickets.
 - Two rules that need no new parts, not yet scored: one sensor is amber and two within about 10 s is
   red; a sound that stays at one sensor for over a minute is a machine.
-- 🛑 **A net trained on ESC-50 can't ship** (non-commercial licence). Train the shipping one on our own
-  recordings plus CC0 or CC BY sound. The FPV set is CC BY 4.0, so credit it.
+- 🛑 **A net trained on ESC-50 can't ship** (non-commercial licence). `cnn40.py` in its "new" recipe trains
+  without it. The FPV set is CC BY 4.0, so credit it.
 - 🔑 **Lay every sound, drone or not, over the same backgrounds.** Otherwise the net learns the
   background and the scores mean nothing. That happened here once.
 - Hearing range (about 400 ft) and post spacing come from the older synthetic model and haven't been
   redone with these results.
+
+### Data for fiber-optic FPVs
+
+Main target (Paul, 2026-12-23): **fiber-optic FPVs**, mostly heavy 10-13 inch quads cruising near 37 mph.
+The datasets, licences and links are on the site page `research/datasets.md`; this is what working with
+them taught us.
+
+- **Fiber test clips:** 16 s confirmed close, 6 s confirmed far off, 16 s probable, cut by `prep6.py` from
+  DVIDS videos 994341 and 994481. 🛑 **Never train on them**: they are the only fiber test we have.
+- **Its hum is 325-340 Hz climbing and about 400 Hz passing close**, which fits the bench-data estimate
+  for a 10-inch at 7.7-11 lb (295-430 Hz). So the net's 125-4,100 Hz band covers it.
+- DVIDS clips that look useful and aren't: 995779 repeats 994341's flights under a voice-over, 994548 is
+  silent while its drone is on screen, 1018367 is a fixed-wing Stalker, 1018168 from 223 s is an interview.
+- 🛑 **Labels in Zenodo 21935566 can't be taken at face value.** `Uav.zip` is an air base and sounds like
+  large propeller aircraft, so it is trained as "not an FPV". `Electric.zip` has air-raid sirens inside
+  stretches labelled drone; `prep5.py` cuts them out. Trained as labelled, the net would learn that a siren
+  is a drone.
+- **Fraunhofer distances:** the archive holds 82 min out to 768 ft. Its Zenodo page says about 106 min and
+  1,411 ft. The difference is unexplained. Its raw level is only 3-13 counts, so `prep5.py` applies x50 gain
+  before rounding.
+- **Loudness:** 76.9 dBA low and 91.8 dBA high throttle for a 9.4-inch quad at about 3 ft, indoors
+  (arXiv 2510.15383). Nothing found for a loaded 10-13 inch FPV.
+- **Zvook's Ukrainian set** (arXiv 2608.14287) includes fiber FPVs and has no public download in the paper.
+  Writing to the authors is Paul's call.
+- **ESC-50 is replaced** by 7,177 FSD50K clips marked CC0 or CC BY (`fsd_pull.py`). Titles, authors and
+  licences are in `tw-audio/npy5/fsd_credits.csv`. 🛑 A shipped net must credit the CC BY ones.
+
+| Script (`tools/detector/`) | What it does |
+|---|---|
+| `prep5.py <tw-audio> fraun\|elec\|uav` | converts the three new sets into `npy4/` |
+| `prep6.py <tw-audio>` | cuts the fiber test clips |
+| `fsd_pull.py <tw-audio>` | fetches the FSD50K clips into `npy5/` |
+| `passes37.py <sensormodel> <tw-audio>` | builds simulated passes at 37 and 60 mph |
+| `cnn40.py <tw-audio> <held-out> [steps] [seed] [new\|old]` | trains and scores; "old" is `cnn30.py`'s recipe on the same tests |
 
 ## 4. How to run and debug
 
@@ -343,7 +377,7 @@ open_fail (tampering), tx (the nonce state machine) and replay. The test also as
 **Nothing from the new design has been printed, dropped, flown or left outside.**
 
 **Main target (Paul, 2026-12-23): fiber-optic FPVs.** They are mostly heavy 10–13 inch quads cruising
-near 37 mph. Model and test on those first. Verified recordings of one in flight total under a minute.
+near 37 mph. Model and test on those first. What we hold of one in flight, and how to use it, is in section 3.
 
 **Open, in this order**
 1. Record a real FPV outdoors, plus days of ordinary outdoor sound, with this mic in this body.
