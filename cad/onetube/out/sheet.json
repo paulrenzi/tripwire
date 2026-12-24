@@ -1,0 +1,109 @@
+{
+ "dart_g": 163.9,
+ "dart_oz": 5.78,
+ "length_in": 21.1,
+ "balance_from_tip_in": 9.1,
+ "balance_share": 0.432,
+ "balance_above_ground_mm": 132.6,
+ "rack_g": 102.4,
+ "rack_oz": 3.61,
+ "stands_in": 17.2,
+ "mic_height_in": 11.0,
+ "nail_in_ground_in": 3.9,
+ "printed": {
+  "nose": {
+   "quantity": "1 a dart",
+   "grams": 25.3,
+   "box_mm": [
+    40.0,
+    40.0,
+    76.0
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "sled": {
+   "quantity": "1 a dart",
+   "grams": 14.3,
+   "box_mm": [
+    26.6,
+    167.9,
+    21.3
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "cap": {
+   "quantity": "1 a dart",
+   "grams": 13.5,
+   "box_mm": [
+    40.4,
+    40.4,
+    76.6
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "hanger": {
+   "quantity": "2 a drone",
+   "grams": 35.5,
+   "box_mm": [
+    57.0,
+    105.0,
+    31.5
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "shuttle": {
+   "quantity": "2 a drone",
+   "grams": 2.7,
+   "box_mm": [
+    17.1,
+    102.6,
+    4.6
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "bushing": {
+   "quantity": "1 a post",
+   "grams": 14.1,
+   "box_mm": [
+    30.0,
+    30.0,
+    58.0
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "drill_jig": {
+   "quantity": "1 for the bench",
+   "grams": 32.9,
+   "box_mm": [
+    34.0,
+    38.0,
+    142.4
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "fit_gauge": {
+   "quantity": "1, before anything else",
+   "grams": 2.8,
+   "box_mm": [
+    62.7,
+    30.9,
+    8.0
+   ],
+   "one_valid_solid_that_fits": true
+  }
+ },
+ "weights_g": {
+  "nose": 25.3,
+  "sled": 14.3,
+  "cap": 13.5,
+  "tube": 27.4,
+  "nail": 24.1,
+  "foam ring": 1.8,
+  "antenna": 0.8,
+  "gasket": 0.1,
+  "screw": 0.6,
+  "cell 1": 48.0,
+  "radio and processor boards": 4.0,
+  "mic board": 1.0
+ }
+}
