@@ -7,7 +7,8 @@ changes; don't append dated sections. The site doesn't publish it (`docs/` is ex
 
 Design and plan: `build-software.md` (the I1/I1a/I2/I3 specs) and `build-software-plan.md`
 (the phases). Hardware: `cad/onetube/README.md` is current. `build-hardware.md`,
-`build-3d.md`, `costs.md` and the `models/` pages still describe the older design.
+`build-3d.md`, `costs.md` and the `models/` pages still describe the older design, and none of them is
+on the kill-zone basis yet (section 3).
 
 ## 1. Repos
 
@@ -209,6 +210,61 @@ replaces these numbers when it exists.
   front-most listener heard a copy from a listener *behind* it and cancelled, so nobody
   ahead was reached (15 of 20 failures traced). Two costs ~1.5× the transmissions for
   +7 to +19 points of delivery.
+
+### The kill zone: nothing goes in by hand (Paul, 2026-12-24)
+
+🔑 **The rule, in Paul's words:** "the darts are great, and can use the same cheap fiber optics as the drones they are protecting troops from. However, outside supply
+lanes where troops can place things by hand, when it's the "kill zone" which is one of the most dangerous for troop movement, placing them by hand may be foolish, so we
+need to model on that basis."
+
+- **Supply lanes:** road posts with a solar cap, pushed in by hand. People already move there.
+- **Kill zone:** darts only, laid from the air or by a ground robot. Nobody walks in to place, aim, repair or re-battery one, and nobody carries darts forward to a launch point.
+- 🛑 **No model or page is on this basis yet.** Only the reading below is done. `tools/laymodel`, `tools/routemodel`, `models/line-layout.md`, `models/route-guard.md`,
+  `costs.md` and the kill zone depth on `research/field-conditions.md` (3.1–6.2 mi, from December 2025) all predate it.
+
+**What public sources say** (read 2026-12-24). The pages are saved on Paul's PC in `tw-audio/step1/kz/src`; `kz/txt.py <page> <pattern>` prints the matching lines.
+"Summary only" means a search summary, with the page itself not read.
+
+| Question | What was found | Source |
+|---|---|---|
+| How deep is the kill zone? | 15.5 mi on both sides of the front line (May 2026) | Ukraine's drone forces commander, [Ukrainska Pravda](https://www.pravda.com.ua/eng/news/2026/05/14/8034645/) |
+| | Crossed on foot for at least 9.3 mi on the most active sections; supply is hard out to 12.4 mi | A brigade commander, [RBC-Ukraine](https://newsukraine.rbc.ua/news/ukraine-s-frontline-kill-zone-expands-to-1786615823.html) |
+| | 9.3–12.4 mi into Ukrainian-held ground, 6.2–18.6 mi on the Russian side. Convoys can't move safely within 3.1 mi of the front | [EPIK](https://epik.eu/publication/robots-take-risk/) |
+| | Soldiers have walked as far as 15 mi to reach or leave a position | [War on the Rocks](https://warontherocks.com/ukraines-ground-robots-and-the-economics-of-survival/) |
+| What already goes forward without people? | Ground robots: 31,398 checked supply and evacuation runs in October 2026, up from 7,511 in January. Up to 90% of supply in the best battalions. $8,000–20,000 each, 440–660 lb a load, up to 9 mph | [Project Leaflet](https://www.projectleaflet.com/post/ukraine-ground-drones-record), [EPIK](https://epik.eu/publication/robots-take-risk/) |
+| | Heavy bomber drones bring almost all food, water and ammunition to some front positions. About 85% of their flights are supply | [War on the Rocks](https://warontherocks.com/ukraines-ground-robots-and-the-economics-of-survival/), [Novaya Gazeta Europe](https://novayagazeta.eu/en/articles/2026/11/18/the-tool-russia-hasnt-replicated-en) |
+| | Engineers already lay from heavy drones: one brigade laid 3,000 mines in a week and put one exactly on a road from 262 ft up. Others said 131 ft was too high for that | [ArmyInform](https://armyinform.com.ua/en/2026/06/11/within-a-week-we-laid-3000-mines-and-drove-the-enemy-into-a-kill-zone-how-the-engineers-of-the-91st-support-brigade-turned-drones-into-a-tool-of-remote-warfare/) |
+| What can the carrier lift? | Vampire: up to 33 lb over 12.4 mi, about $8,500. By weight alone that is 65–82 of our darts. A drone of that class hovers about 16 min fully loaded and cruises near 28 mph (the article's own sum) | [Defence Ukraine](https://www.defenceukraine.com/en/insights/russian-heavy-bomber-drones-2026/) |
+| How long does a carrier last? | One unit lost 52 heavy bombers in 3,582 flights in a month, about 1 in 69 (summary only). Operators' estimates run 30–70 flights. So 1.4–3.3% lost a flight; the lay model's guess of 2% is inside that | [Ukraine Today](https://ukrainetoday.org/hidden-killers-inside-ukraines-combat-drone-statistics/) |
+| | Russian spotters now watch the sky for them and send up interceptors | [Novaya Gazeta Europe](https://novayagazeta.eu/en/articles/2026/11/18/the-tool-russia-hasnt-replicated-en) |
+| What does fiber cost? | Almost $30 a km, about $48 a mile, up from about $6 a mile in spring 2026. Fiber for one 19-mile drone: close to $1,000 | Financial Times, via [DroneXL](https://dronexl.co/2026/11/25/russia-outbuys-ukraine-chinese-drone-fiber-prices-sixfold/) |
+| What does a spool weigh? | 6.2 mi: 2.2–3.1 lb. 12.4 mi: 3.5–4.4 lb (sellers' listings, summary only). Typical fiber is 0.25 mm thick | [Ukraine's Arms Monitor](https://www.ukrainesarmsmonitor.com/p/drone-warfare-in-ukraine-fiber-optic-9a4) |
+| How far does fiber work? | Ukrainian fiber FPVs succeed 10–30% of the time out to 9.3 mi and up to 50% with 6.2 mi spools; Russian ones 80% out to 12.4 mi. That is the whole mission, not only the fiber | [Ukraine's Arms Monitor](https://www.ukrainesarmsmonitor.com/p/drone-warfare-in-ukraine-fiber-optic-9a4) |
+| | A fiber-guided hexacopter bomber flew 6.2 mi through forest without losing its link (late 2024) | [Euromaidan Press](https://euromaidanpress.com/2024/12/05/ukraine-tests-fiber-optic-guided-hexacopter-bombers-to-counter-jamming/) |
+| Does fiber lying on the ground last? | **Not found.** About 2,900 miles of spent fiber lie along each mile of front (an estimate). A vehicle or an animal crossing one can break it (summary only) | [Meduza](https://meduza.io/en/feature/2026/07/29/fiber-optic-cables-used-to-guide-drones-are-blanketing-ukraine-s-front-line-researchers-are-only-beginning-to-understand-their-environmental-impact) |
+| Who else listens? | Zvook NW0 claims 490–1,480 ft with units 1,310–1,970 ft apart. Monava claims 1,640–3,280 ft. No air-dropped listener turned up | Summary only |
+
+**Where today's models break on this basis.** A reading of the models, not a result, and Paul hasn't seen this list.
+
+1. **Darts still have to reach the launch point.** `lay_model.py` launches a small quad (X500) from beside the unit, about a mile behind the row, in several short
+   flights. Every lay needs about 22 darts, battery packs and a crew at that spot, which is 9 miles or more inside the kill zone. Carrying them there is the hand step.
+   Compare: a heavy drone from the rear carrying a whole row in one or two flights; darts riding forward on a supply robot or supply drone that is going anyway.
+2. **The new dart has no solar panel.** One cell lasts 31 days, two last 62 (model). So a kill-zone row is laid again about 12 or 6 times a year. The 4 winter re-lays on
+   `costs.md` belong to the older dart, which had a panel. Its "without solar" row, 13 re-lays a year, is the nearer one. Compare a small panel on the fin cap.
+3. **Fiber home is either much longer or ends at the front.** The model runs 1.2 mi of fiber from each tip dart to a base box staked by hand at the launch point. To a
+   position at the front it stays about 1.2 mi, but someone there sets up the box. To the rear it is 9.3–15.5 mi: about $450–750 a run at $48 a mile, and a 2–5 lb spool
+   on the laying drone. Who must get the warning decides which.
+4. **Pairs can't be aimed.** The two-post rule needs two posts within about 100 ft, or one behind the other on the drone's path. Dropped darts scatter, and the model
+   has 15% not landing upright. Model pairs as dropped clusters of two or three.
+5. **Hearing range sets the dart count, and so the flights.** The row assumes 656 ft. Recordings point to about 200 ft at a false-alarm rate people can live with.
+6. **Count carrier losses by the year.** At 1.4–3.3% a flight, more lays mean more drones lost. A heavy drone is also bigger, louder and hunted.
+7. **Release height.** The dart is sized for a 23–40 ft release. Heavy drones release from 130–260 ft. A higher drop hits harder, and the dart is already at 0.8 times
+   the strength frozen ground needs.
+8. **Every repair is a flight from the rear**, not a short hop from the unit.
+9. **Fix `lay_model.py` first:** the load-weight bug, and `DART_G = 128` (the old 4.5 oz dart; the new one is 6.4–8.1 oz).
+
+**What the model should report**, for each way of laying: cost per mile of front per year, darts and flights per year, drones lost per year, and hours people spend
+exposed in the kill zone, which should be zero. Mark every assumed number as assumed.
 
 ### The detector must be replaced
 
@@ -481,7 +537,7 @@ python -I -B real_audio.py C:/Users/paulm/tw-audio/npy fpv5    # and fpv7; about
 - All 97 fit checks passed 2026-12-23. Run the check scripts side by side; they're independent.
 - `dart_sizing.py` reads weights from `sheet.json`, so run `build.py` first.
 - The recordings are in `C:\Users\paulm\tw-audio`, on Paul's PC only. The script's header names the sets.
-- 🛑 **Don't quote flight counts from `tools/laymodel`.** It has a known load-weight bug, still unfixed.
+- 🛑 **Don't quote flight counts from `tools/laymodel`.** It has a known load-weight bug, still unfixed, and still weighs the old 4.5 oz dart.
 
 ### C codec tests
 
@@ -564,20 +620,25 @@ near 37 mph. Model and test on those first. What we hold of one in flight, and h
 
 - Two-post rule, a detector small enough for the $35 post, and the Wi-Fi recorder (2026-12-24, section 3). None has run on a real board.
 
+- **Kill zone (Paul, 2026-12-24): nothing goes in by hand.** Public sources read and the gaps in the laying and cost models listed (section 3).
+  No model or page has changed for it.
+
 **Open, in this order**
-1. **Bench test the mic and board** (Paul, `tools/weekend/bench.html`), then record a week of ordinary outdoor sound with the Wi-Fi recorder.
+1. **Model the kill zone with nothing placed by hand** (section 3, "The kill zone"). It needs no hardware. Fix `lay_model.py` first, compare the ways of
+   laying, then put the result on the line layout, road guard, cost and field-conditions pages.
+2. **Bench test the mic and board** (Paul, `tools/weekend/bench.html`), then record a week of ordinary outdoor sound with the Wi-Fi recorder.
    Nothing the detector has heard was recorded with our mic, so this is the biggest unknown and costs nothing new.
-2. **Two boards side by side for that week.** It settles whether posts are fooled together, which the two-post result rests on.
-3. **Firmware for the nRF52840:** mic, radio, sleep and charging around `tw_net` and `tw_codec`. Then measure its real current. The battery table rests on data sheets.
+3. **Two boards side by side for that week.** It settles whether posts are fooled together, which the two-post result rests on.
+4. **Firmware for the nRF52840:** mic, radio, sleep and charging around `tw_net` and `tw_codec`. Then measure its real current. The battery table rests on data sheets.
    Send a "can't hear" flag in the heartbeat when wind, rain or a blocked mic drowns everything. The packet already has the level.
-4. Print one road post and leave it outside through the winter: panel, rain, frost, printed windscreen
+5. Print one road post and leave it outside through the winter: panel, rain, frost, printed windscreen
    against foam, and radio range with the antenna behind the panel.
-5. Test the charger's cold setting on a bench.
-6. Drop-test one dart. The model says frozen ground or gravel would break it (0.8 times the strength
+6. Test the charger's cold setting on a bench.
+7. Drop-test one dart. The model says frozen ground or gravel would break it (0.8 times the strength
    needed; 2.5 in hard soil, 8.4 in soft).
-7. Redo the cost and 3D model pages for the new design. The overview and the design page are done (2026-12-24).
-8. Ask an export lawyer before anything goes abroad.
-9. **Test a second mic in each post for wind.** Wind noise differs between two mics 9-12 in apart and a drone's sound doesn't. A few dollars, and the board
+8. Redo the cost and 3D model pages for the new design. The overview and the design page are done (2026-12-24).
+9. Ask an export lawyer before anything goes abroad.
+10. **Test a second mic in each post for wind.** Wind noise differs between two mics 9-12 in apart and a drone's sound doesn't. A few dollars, and the board
    can take two. Only worth it if the week outdoors shows wind drowning the drone.
-10. Record a real FPV outdoors with this mic in this body, a ten-inch if anyone has one.
-11. Optional: run Meshtasticator on the relay simulator's simple cases as an independent check.
+11. Record a real FPV outdoors with this mic in this body, a ten-inch if anyone has one.
+12. Optional: run Meshtasticator on the relay simulator's simple cases as an independent check.
