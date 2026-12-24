@@ -41,7 +41,10 @@ STANDOFF = 650.0       # keep darts one hearing range short of the enemy edge AS
 ANCHOR_MIN, ANCHOR_G = 18.0, 1700.0   # Holybro's 18 min hover, no payload, 4S 5000 mAh; AUW est.
 HARNESS_G = 80.0                      # v2 plate, rotor, servo
 KIT_G = 45.0                          # optical flow + lidar, confirm radio, mounts ASSUME
-DART_G = 128.0                        # v3 dart, 4.5 oz
+CELLS = 2                             # battery cells in a dart: 1 lasts about 31 days, 2 about 62 (model)
+SHEET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cad", "onetube", "out", "sheet.json")
+DART_KITS = {n: json.load(open(SHEET, encoding="utf-8"))["kits"][k]["grams"] for n, k in ((1, "dart"), (2, "dart, two cells"))}
+DART_G = DART_KITS[CELLS]             # weighed from the drawn parts: 6.4 oz with one cell, 8.1 oz with two
 RESERVE = 0.20
 CRUISE_MPH = 22.0                     # 10 m/s, the hardware page's reach figure; the planner picks per leg
 RHO, DISK_M2 = 1.27, 0.2027          # air near freezing; four 10 in props
@@ -73,7 +76,7 @@ PLAN_FRAC = 1.0                       # plan hops at this share of the 90% hop
 COVER_DEG = 60.0                      # each position is covered for drones within this angle of straight on
 JUDGE_DEG = None                      # angle the "whole" check uses; None = COVER_DEG
 FIBRE = True                          # trunks are FPV fibre from the base box to a tip dart, not radio relays (untested)
-TIP_G = 285.0                         # tip dart with ~1.2 mi of fibre on its spool and a small laser, 10 oz ASSUME
+TIP_EXTRA_G = 157.0                   # what a tip adds to a dart: ~1.2 mi of fibre on its spool and a small laser, 5.5 oz ASSUME
 P_SNAG = 0.05                         # fibre breaks while being laid (snag, tree, wire) ASSUME
 
 
@@ -313,11 +316,11 @@ def ground_speed(d, wind, va=CRUISE_MPH):
 
 
 class Flight:
-    """Battery and clock for one sortie. Energy is a fraction of a full pack."""
+    """Battery and clock for one sortie carrying `darts` darts, the first a tip if `tip`. Energy is a fraction of a full pack."""
     def __init__(self, sec, darts, wind, low=False, tip=False):
         self.sec, self.wind, self.low, self.tip = sec, wind, low, tip
         self.agl = LOW_AGL if low else CRUISE_AGL
-        self.mass = ANCHOR_G + HARNESS_G + KIT_G + DART_G * darts + (TIP_G - DART_G if tip else 0.0)
+        self.mass = ANCHOR_G + HARNESS_G + KIT_G + DART_G * darts + (TIP_EXTRA_G if tip else 0.0)
         self.used, self.t, self.track, self.at = 0.0, 0.0, [], LAUNCH
         self.burn(self.agl / V_UP, CLIMB_K); self.mark()
 
@@ -346,7 +349,7 @@ class Flight:
 
     def drop(self):
         down = (self.agl - DROP_AGL) / V_DN; up = (self.agl - DROP_AGL) / V_UP
-        self.burn(down); self.burn(SETTLE_S); self.mass -= TIP_G if self.tip else DART_G; self.tip = False; self.mark("release")
+        self.burn(down); self.burn(SETTLE_S); self.mass -= DART_G + (TIP_EXTRA_G if self.tip else 0.0); self.tip = False; self.mark("release")
         self.burn(up, CLIMB_K); self.burn(max(0.0, LISTEN_S - up))
 
     def home_cost(self, frm=None, gust=True):
@@ -368,13 +371,21 @@ class Flight:
         self.go(LAUNCH); self.burn(self.agl / V_DN + 10); self.mark("land")
 
 
-def sortie_fits(sec, pts, darts=CAPACITY, tip=False):
-    f = Flight(sec, darts, sec.wind, tip=tip)
+def sortie_fits(sec, pts, darts=None, tip=False):
+    """Can one battery lay these points? The drone carries one dart a point unless `darts` says more (spares)."""
+    f = Flight(sec, darts or len(pts), sec.wind, tip=tip)
     for p in pts:
         if not f.can_afford(p): return False, f
         f.go(p); f.drop()
     f.land()
     return f.used <= 1 - RESERVE, f
+
+
+def load_for(sec, pts, tip=False):
+    """Darts to load for these points: one each, plus as many spares as the rack and the battery still take."""
+    n = CAPACITY
+    while n > len(pts) and not sortie_fits(sec, pts, n, tip)[0]: n -= 1
+    return n
 
 
 def tip_cap(q):
@@ -427,7 +438,8 @@ def mission(sec, darts):
     hl = to_latlon(o, LAUNCH, b)
     row(16, 0, lat=hl[0], lon=hl[1], cur=1)                              # home
     row(22, 10, alt=CRUISE_AGL * 0.3048)                                 # takeoff
-    at, mass = LAUNCH, ANCHOR_G + HARNESS_G + KIT_G + DART_G * CAPACITY
+    tip = darts[0]["kind"] == "tip"
+    at, mass = LAUNCH, ANCHOR_G + HARNESS_G + KIT_G + DART_G * len(darts) + (TIP_EXTRA_G if tip else 0.0)
     for k, d in enumerate(darts):
         la, lo = to_latlon(o, d["p"], b)
         sp = best_speed(sub(d["p"], at), sec.wind, mass)
@@ -436,7 +448,7 @@ def mission(sec, darts):
         row(16, 10, p1=SETTLE_S, lat=la, lon=lo, alt=DROP_AGL * 0.3048) # down to release height
         row(183, 0, p1=9, p2=1000 + 180 * (k + 1))                      # DO_SET_SERVO, AUX 1, rotor step
         row(16, 10, lat=la, lon=lo, alt=CRUISE_AGL * 0.3048)            # back up
-        at, mass = d["p"], mass - DART_G
+        at, mass = d["p"], mass - DART_G - (TIP_EXTRA_G if tip and k == 0 else 0.0)
     sp = best_speed(sub(LAUNCH, at), sec.wind, mass)
     row(178, 0, p1=1, p2="%.1f" % (sp[2] * 0.44704), p3=-1)
     row(20, 0)                                                           # RETURN_TO_LAUNCH
@@ -506,14 +518,15 @@ class Lay:
     def run(self):
         queue = [dict(x) for x in self.seq]
         while queue:
-            # take as many planned points as fit (confirm needs no slot reserved: a spare is the next dart)
+            # take as many planned points as fit, then fill the rack with spares if the battery still carries them
             k = tip_cap(queue); tip = queue[0]["kind"] == "tip"
             while k > 1 and not sortie_fits(self.sec, [s["p"] for s in queue[:k]], tip=tip)[0]: k -= 1
-            todo, carried = queue[:k], CAPACITY
+            todo = queue[:k]; carried = load_for(self.sec, [s["p"] for s in todo], tip)
             f = Flight(self.sec, carried, self.sec.wind, low=self.jammed, tip=tip); nav = self.nav()
             log = {"plan": [s["id"] for s in todo], "drops": []}
             if self.rng.random() < P_DRONE_LOSS:
-                self.lost_drones += 1; log["lost"] = True; self.sorties.append((log, f)); continue   # spare drone flies it again
+                self.lost_drones += 1; self.used += carried   # its darts are lost with it
+                log["lost"] = True; self.sorties.append((log, f)); continue   # spare drone flies it again
             left = carried; done = 0
             for s in todo:
                 if left == 0 or not f.can_afford(s["p"]): break
@@ -749,7 +762,7 @@ def main(argv):
     json.dump(demo, open(os.path.join(out, "demo-lay.json"), "w"), separators=(",", ":"))
     say()
     say("demo lay (seed %d): %d darts, %d sorties, %.1f h, worst warning %.0f s" % (demo["seed"], sc["darts"], sc["sorties"], sc["hours"], sc["warn"]))
-    open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    open(os.path.join(out, "summary.md"), "w", encoding="utf-8").write("\n".join(md).replace("fibre", "fiber").replace("Fibre", "Fiber") + "\n")   # US spelling on the page
 
 
 if __name__ == "__main__":

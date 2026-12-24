@@ -9,7 +9,7 @@ nav_primary: 2.1
 <p class="vz-lede">A row of listening darts about a mile out. The dart that hears a drone radios its neighbours, the alert hops along the row to one of two <strong>tip darts</strong>, and each tip sends it home down a fiber the drone laid.</p>
 
 <div class="stats">
-  <div class="stat"><p class="stat-num">15</p><p class="stat-label">darts on open, flat ground; about 22 used in laying them</p></div>
+  <div class="stat"><p class="stat-num">15</p><p class="stat-label">darts on open, flat ground; about 23 used in laying them</p></div>
   <div class="stat"><p class="stat-num">960 ft</p><p class="stat-label">between darts: the radio hop sets it, not the ear</p></div>
   <div class="stat"><p class="stat-num">1.01 mi</p><p class="stat-label">out: the front row, 5,316 ft from the unit</p></div>
   <div class="stat"><p class="stat-num">≥ 65 s</p><p class="stat-label">warning for any drone heading for the unit (est.)</p></div>
@@ -53,6 +53,95 @@ nav_primary: 2.1
 </svg>
 <figcaption>The worst case: a drone passing exactly between two front darts. Dashed circles are each dart's hearing; drawn to scale except the distance home.</figcaption>
 </figure>
+
+## Getting it there: nobody walks in
+
+<div class="vz-cards vz-2">
+  <div class="vz-card"><p class="vz-card-num">By hand</p><p><strong>Supply lanes only.</strong> People already move there, so road posts with a solar cap go in by hand (<a href="{{ site.baseurl }}{% link models/route-guard.md %}">Guarding a road</a>)</p></div>
+  <div class="vz-card"><p class="vz-card-num">By air</p><p><strong>The forward zone.</strong> Darts ride up on a supply robot that is going anyway, and a small drone lays them from the position. Nobody walks in to place, repair or re-battery one</p></div>
+</div>
+
+The row sits a mile ahead of the front, inside the [forward zone]({{ site.baseurl }}{% link research/field-conditions.md %}#the-forward-zone), where drones strike anything that moves. That zone now runs 9.3–15.5 mi back.
+
+**What a mile of front costs for a year, by what powers the dart:**
+
+<div class="vz-bars">
+  <div class="vz-bar-row"><span class="vz-bar-label">One cell, as drawn today</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:93.7%"></span></span><span class="vz-bar-val">$32,800</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Two cells</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:57.4%"></span></span><span class="vz-bar-val">$20,100</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">One cell and side panels</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:30.9%"></span></span><span class="vz-bar-val">$10,800</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Two cells and side panels <em>(the plan)</em></span><span class="vz-bar-track"><span class="vz-bar vz-bar-us" style="width:25.4%"></span></span><span class="vz-bar-val">$8,900</span></div>
+  <p class="vz-bar-note">Model, with guessed loss rates; our cost in a small batch (est.). Three darts at each point so two can agree, and 400 ft of hearing. The panels cut re-lays for flat cells from about 12 a year to about 1. What is left is darts lost to shelling. The panels aren't drawn or tested yet.</p>
+</div>
+
+<details class="layer" id="the-forward-zone-model" markdown="block">
+<summary><span class="layer-title">The forward zone, in full</span><span class="layer-sub">Ways to lay it, where the fiber ends, how high to drop from, and what is guessed</span></summary>
+
+[`forward_zone.py`](https://github.com/paulrenzi/tripwire/blob/main/tools/laymodel/forward_zone.py) runs one mile of front for a year, a day at a time: darts go flat or get lost, fibers get cut, drones don't come back, and each gap is filled within a day. It is stricter than the row drawn below: three darts at each point instead of one, and 400 ft of hearing instead of 656. **Nothing in it is measured.**
+
+### Ways to lay it
+
+One mile of front, one year:
+
+| How the darts get there | Dart | Flights | Darts | Drones lost | Our cost (est.) | Hours walking in | Hours outside, launching |
+|---|---|---|---|---|---|---|---|
+| Carried in by people, small drone | One cell | 137 | 455 | 2.7 | $23,800 | **36** | 11 |
+| By robot, small drone | One cell | 137 | 455 | 2.7 | $32,800 | 0 | 11 |
+| By robot, heavy drone | One cell | 24 | 459 | 0.6 | $35,600 | 0 | 13 |
+| Carried in by people, small drone | Two cells, side panels | 33 | 83 | 0.7 | $6,400 | **10** | 2.7 |
+| **By robot, small drone (the plan)** | **Two cells, side panels** | **33** | **83** | **0.7** | **$8,900** | **0** | **2.7** |
+| By robot, heavy drone | Two cells, side panels | 12 | 83 | 0.2 | $10,400 | 0 | 5.9 |
+
+- **Keeping people out costs about $2,500 a mile a year.** About $1,900 of it is cargo that never arrives, because the model loses a quarter of what robots carry. The rest is this load's share of the lost robots.
+- **Exposure is not zero yet.** Someone still steps outside for about 5 minutes to reload the drone, 33 times a year. Loading it under cover would end that. It isn't designed.
+- **A heavy drone is best for the first lay:** one flight instead of ten. Over a year it saves nothing, because each one lost costs about $8,600.
+- **A heavy drone can't do it from the rear.** With a whole mile of row aboard it can launch at most 2.5 mi behind the front line on a windy day, or 3.4 mi on a calm one, and still get home. The zone is 9.3–15.5 mi deep, so its crew and its darts are inside the zone too.
+
+### Where the fiber ends
+
+| The way home | Our cost a year (est.) | |
+|---|---|---|
+| **Two fibers to the position, 1.2 mi** | **$8,900** | The plan |
+| One fiber to the position | $7,900 | One cut silences the row until it is repaired |
+| Radio relays to the position | $8,400 | About the same cost, but the unit's own jammers sit at that end |
+| Two fibers to the rear, 9.3 mi back | $62,700 | No drone in the model can fly it |
+| Two fibers to the rear, 15.5 mi back | $130,800 | The same |
+
+**So the people at the position get the warning first,** about a minute out. They pass it back with the radios they already have. At 60 mph a drone crossing the row is about 4 minutes from a supply lane 3 mi behind the front, and about 10 minutes from the back of the zone.
+
+### How high to drop from
+
+The dart was sized for a 33 ft release. Heavy drones let go from 130–260 ft. Strength against load for the two-cell dart; below 1× the printed body breaks:
+
+| Release | Lands at | Hard soil | Frozen ground |
+|---|---|---|---|
+| 33 ft | 31 mph | 1.9× | 0.6× |
+| 130 ft | 58 mph | 0.5× | 0.2× |
+| 262 ft | 77 mph | 0.3× | 0.1× |
+| **Any height, 7 in cloth disc on the tail** | **31 mph** | **1.9×** | 0.6× |
+| **Any height, 10 in cloth disc** | **22 mph** | **3.9×** | **1.3×** |
+
+With the 7 in cloth, a 262 ft release in a 10 mph wind lands about 60 ft downwind. Whether a slower dart still sticks in frozen ground isn't modeled. From [`high_drop.py`](https://github.com/paulrenzi/tripwire/blob/main/tools/sensormodel/high_drop.py).
+
+### Darts at each point, and if the guesses are wrong
+
+| Case | Darts a year | Our cost a year (est.) |
+|---|---|---|
+| **The plan:** three at each point, two needed | 83 | **$8,900** |
+| Two at each point, both needed | 61 | $7,900, but 37 repair visits a year instead of 11 |
+| One at each point, no second to agree | 30 | $5,100 |
+| Hearing is 656 ft | 49 | $6,100 |
+| Hearing is 200 ft | 256 | $22,200 |
+| 1% of darts lost a day, not 0.5% | 135 | $13,800 |
+| 0.1% of darts lost a day | 44 | $5,000 |
+| 5% of fibers cut a day, not 1% | 85 | $14,000 |
+| The dart draws half as much again | 130 | $12,900 |
+| Panels in open sun, not half shade | 61 | $7,000 |
+
+**Guessed, with no source:** darts lost (0.5% a day), fibers cut (1% a day), small drones lost (2% a flight), 85% landing upright, and the time spent outside. **From public reporting:** the zone's depth, the heavy drone's load, price and losses (1.4–3.3% a flight), and the price of fiber ($48 a mile). **Partly:** the quarter of robot cargo lost is our reading of one battalion that says [over half its robot evacuations succeed](https://www.pravda.com.ua/eng/news/2026/09/27/8055273/). No published loss rate for supply runs was found.
+
+**The panels:** four small upright panels, one on each side, because nobody can aim a dropped dart. In 11 winters of eastern Ukraine sun, two cells and open sky had 1 winter with dead days; in half shade every winter did, so the model plans on one re-lay a winter ([`fin_solar.py`](https://github.com/paulrenzi/tripwire/blob/main/tools/sensormodel/fin_solar.py)).
+
+</details>
 
 ## The net
 
@@ -147,7 +236,7 @@ At 60 mph (88 ft a second), 65 s means hearing the drone **5,720 ft out**.
 <details class="layer" id="two-fibers-for-redundancy" markdown="block">
 <summary><span class="layer-title">Two fibers, for redundancy</span><span class="layer-sub">Why two tip darts, what one loss costs, and the fibers and base box</span></summary>
 
-**The net always has two fibers,** one to the second dart at each end of the front row: **15 darts** on open, flat ground, 2 of them tip darts. The last plan carried alerts home on radio trunks and needed 22 (12 in the row, 10 relays) plus a root dart placed by hand. Laying takes more than the plan: on the [lay model](#laying-the-net)'s example sector it plans 16 darts and uses about 22, after bad landings, short hops and broken fibers. The radio trunks used about 35.
+**The net always has two fibers,** one to the second dart at each end of the front row: **15 darts** on open, flat ground, 2 of them tip darts. The last plan carried alerts home on radio trunks and needed 22 (12 in the row, 10 relays) plus a root dart placed by hand. Laying takes more than the plan: on the [lay model](#laying-the-net)'s example sector it plans 16 darts and uses about 23, after bad landings, short hops and broken fibers. The radio trunks used about 35.
 
 - **No single dart can silence it.** Knocking out any one dart cuts off at most 1 other. If a tip dart dies or its fiber is cut, alerts run the other way along the row to the other fiber, and the base box says so within 30 s.
 - **One fiber is not offered.** It would save one tip, about $70 of fiber and laser, but one cut would silence the whole net.
@@ -155,10 +244,10 @@ At 60 mph (88 ft a second), 65 s means hearing the drone **5,720 ft out**.
 
 ### The fibers and the base box
 
-- **A tip dart** is a dart with a spool of about 1.2 mi of FPV fiber and a small laser, about 10 oz against a dart's 4.5 oz (est.). It still hears drones and its neighbours by radio. Light only goes one way, home, so nothing is ever sent out to the row.
+- **A tip dart** is a dart with a spool of about 1.2 mi of FPV fiber and a small laser, about 13.6 oz against 8.1 oz for a dart with two cells (est.). It still hears drones and its neighbours by radio. Light only goes one way, home, so nothing is ever sent out to the row.
 - **Laying it.** A tip is the first drop of its sortie. The fiber's home end comes with a connector fitted at the factory: before take-off the crew plugs it into the base box and ties it to a stake. The spool pays out as the drone flies, the way fiber-optic FPVs do.
 - **The heartbeat.** A tip checks in down its fiber every 10 s. Light inside a fiber can't be picked up, so this gives nothing away, unlike a radio check-in. If a fiber goes quiet for 30 s the display shows "fiber B dark: cut, or the tip is dead". The heartbeat also proves the connector before take-off and the fiber after the drop: it is how the drone's crew confirms a tip.
-- **The base box** is a dart's board with two light detectors, one per fiber, at the launch point. It decrypts each alert, drops the second copy when both tips pass on the same one, and writes the same line of text the radio receiver used to, naming the fiber it came by ([software]({{ site.baseurl }}{% link build-software.md %}#i3-serial-frame-from-the-base-box-to-the-display)). A wire carries it to a phone or tablet at each position. Nothing at the unit transmits or receives by radio.
+- **The base box** is a dart's board with two light detectors, one per fiber, at the launch point, inside the position. It decrypts each alert, drops the second copy when both tips pass on the same one, and writes the same line of text the radio receiver used to, naming the fiber it came by ([software]({{ site.baseurl }}{% link build-software.md %}#i3-serial-frame-from-the-base-box-to-the-display)). A wire carries it to a phone or tablet at each position. Nothing at the unit transmits or receives by radio.
 - **Untested:** whether a small, cheap laser can put enough light into FPV fiber, which carries light in a very thin core, without draining the dart. On paper the fiber itself loses under 1 dB over 1.2 mi. The tip's weight and the fiber-break rate (1 in 20 assumed) are also guesses. One bench test settles all three: a tip dart, a full spool and a base box ([T21]({{ site.baseurl }}{% link models/tripwire.md %}#what-has-to-be-proven)).
 
 What the package costs is on [Projected costs]({{ site.baseurl }}{% link costs.md %}).
@@ -204,25 +293,27 @@ The example sector, 1,000 lays per row. **"Whole"** means every drone track with
 
 | Case | Whole | Survives any one dart loss | Survives a fiber cut | Darts used | Darts, 9 lays in 10 | Sorties | Hours |
 |---|---|---|---|---|---|---|---|
-| The last plan: radio trunks, ±45°, GPS jammed, confirm | 99% | 93% | – | 34.9 | 40 | 9.3 | 2.2 |
-| This plan (16 darts), GPS working, no confirm | 8% | 2% | 31% | 16 | 16 | 5.1 | 1.0 |
-| This plan, GPS working, confirm | 100% | 94% | 99% | 20.3 | 23 | 6.6 | 1.3 |
-| **This plan, GPS jammed, confirm** | **98%** | **91%** | **98%** | **22.2** | **26** | **7.1** | **1.4** |
-| … if 95% of darts land upright, not 85% | 100% | 93% | 99% | 19.8 | 23 | 6.3 | 1.2 |
-| … if the radio hop is 800 ft, not 980 | 99% | 91% | 97% | 26.7 | 31 | 8.0 | 1.7 |
-| … if the compass is off 4°, not 2° | 89% | 82% | 97% | 22.7 | 27 | 7.2 | 1.5 |
-| … if 1 fiber in 5 breaks while laid, not 1 in 20 | 98% | 87% | 93% | 23.3 | 28 | 7.8 | 1.7 |
-| … in a 15 mph wind | 99% | 91% | 97% | 22.1 | 26 | 8.1 | 1.7 |
-| … at 14 °F, with packs not kept warm | 98% | 89% | 97% | 22.5 | 27 | 17.0 | 6.0 |
+| The last plan: radio trunks, ±45°, GPS jammed, confirm | 99% | 96% | – | 35.4 | 41 | 10.2 | 2.6 |
+| This plan (16 darts), GPS working, no confirm | 7% | 3% | 50% | 16.4 | 19 | 6.1 | 1.1 |
+| This plan, GPS working, confirm | 100% | 94% | 99% | 20.9 | 25 | 7.4 | 1.5 |
+| **This plan, GPS jammed, confirm** | **99%** | **90%** | **97%** | **22.8** | **27** | **8.1** | **1.7** |
+| … if 95% of darts land upright, not 85% | 100% | 94% | 99% | 20.2 | 24 | 7.3 | 1.4 |
+| … if the radio hop is 800 ft, not 980 | 100% | 92% | 97% | 27.2 | 32 | 8.9 | 2.1 |
+| … if the compass is off 4°, not 2° | 89% | 82% | 96% | 23.6 | 28 | 8.3 | 1.8 |
+| … if 1 fiber in 5 breaks while laid, not 1 in 20 | 98% | 87% | 94% | 23.8 | 29 | 8.6 | 2.0 |
+| … in a 15 mph wind | 99% | 90% | 97% | 22.9 | 28 | 9.6 | 2.4 |
+| … at 14 °F, with packs not kept warm | 99% | 88% | 98% | 22.9 | 27 | 14.5 | 4.8 |
 
-- **A lay takes about 22 darts and 7 sorties, against 35 and 9 on radio trunks.** The 16 planned darts are the floor. Darts that land badly (15%, assumed), hops that fall short and broken fibers take about 6 more.
-- **The fibers are where the saving comes from; ±60° gives some of it back.** Fiber at ±45° would plan 13 darts and use about 18 in 6 sorties. ±60° adds 3 front darts, about 5 darts used and 1.5 sorties a lay ([comparison](https://github.com/paulrenzi/tripwire/blob/main/tools/laymodel/out/fibre-summary.md)).
-- **The wider arc doesn't absorb bad drops.** With the compass 4° off, 89% of lays are whole judged at ±60°, and 94% judged at ±45°, against 92% for a net built for ±45°. Compass error opens gaps at the joins between sorties, mid-row, where the extra width doesn't reach.
+Rerun 2026-12-24 with the new dart (8.1 oz with two cells; it was 4.5 oz). The old runs also charged some flights for darts they weren't carrying, and left out the darts lost with a drone. Both are fixed.
+
+- **A lay takes about 23 darts and 8 sorties, against 35 and 10 on radio trunks.** The 16 planned darts are the floor. Darts that land badly (15%, assumed), hops that fall short and broken fibers take about 7 more.
+- **The fibers are where the saving comes from; ±60° gives some of it back.** Fiber at ±45° would plan 13 darts and use about 18 in 7 sorties. ±60° adds 3 front darts, about 5 darts used and 1 sortie a lay ([comparison](https://github.com/paulrenzi/tripwire/blob/main/tools/laymodel/out/fibre-summary.md)).
+- **The wider arc doesn't absorb bad drops.** With the compass 4° off, 89% of lays are whole judged at ±60°, and 94% judged at ±45°, against 89% for a net built for ±45°. Compass error opens gaps at the joins between sorties, mid-row, where the extra width doesn't reach.
 - **Without confirmation, the net is almost never whole.** 980 ft is the hop that works 9 times in 10. With 15 hops in the row, most lays have one that fails, and nothing on the ground says which.
-- **Losing one dart costs a little more than before:** 91% of lays survive any one loss, against 93% on radio trunks, because a tip dart now does a whole trunk's job.
-- **Wind:** 5 sorties up to 12 mph, 7 at 15 mph and 12 at 18 mph. Above about 15 mph, don't lay.
-- **Cold packs more than double the sorties.** Keep them warm until launch.
-- **The drone is a consumable.** At 2% lost per sortie (a guess), a lay costs about 0.15 drones: about 0.6 a year at 4 winter re-lays, with solar.
+- **Losing one dart costs a little more than before:** 90% of lays survive any one loss, against 96% on radio trunks, because a tip dart now does a whole trunk's job.
+- **Wind:** 6 sorties up to 12 mph, 7 at 15 mph and 8 at 18 mph. Above about 15 mph, don't lay.
+- **Cold packs nearly double the sorties.** Keep them warm until launch.
+- **The drone is a consumable.** At 2% lost per sortie (a guess), a lay costs about 0.17 drones.
 
 ### Holes found, and the fixes now in the model
 
@@ -280,7 +371,7 @@ GPS is jammed routinely at the front ([field conditions]({{ site.baseurl }}{% li
 | **Plain GPS** | Nothing extra | Where it isn't jammed. Each flight log records where GPS failed or jumped, so the unit learns its own map of jamming |
 | **Compass, barometer and optical flow** from an origin set at launch | The MTF-01P flow and lidar sensor (now in the kit), daylight, a 35 ft cruise | The model's choice under jamming. Drifts with distance, but darts in one sortie drift together, and drop, then confirm repairs the joins ([ArduPilot](https://ardupilot.org/copter/docs/common-non-gps-navigation-landing-page.html)) |
 | **Computer vision: matching the camera's view to satellite maps** | A downward camera, a Jetson Orin NX-class computer (several hundred dollars, est.) and stored map tiles | Not used yet; the upgrade if T14 shows a compass error well over 2°. Best open candidate: [NGPS](https://github.com/snktshrma/ngps_flight) (MIT licence, ROS 2, feeds ArduPilot), whose author reports about 10–20 ft error over 5 real flights at 200–490 ft up ([paper](https://arxiv.org/abs/2607.18936)). [gnss-denied-nav](https://github.com/koksalan/gnss-denied-nav) (MIT) reports a 79 ft median on unseen regions and refuses to fix when seasons change the ground; simulation and datasets only. [WildNav](https://github.com/TIERS/wildnav) relies on SuperGlue, whose licence bars commercial use. Ukrainian systems doing this are reported but proprietary |
-| **By hand** | Troops walking in at night | The base box and the wire to the positions |
+| **By hand** | Nobody walks in. People already at the position | Only what stays inside it: the base box and the wire |
 
 </details>
 
@@ -302,8 +393,8 @@ How close a drop lands is test T13. The tripwire page's working figure, that dro
 
 - **Land upright, point first, in soil.** The tip goes in about 2.8 in, holding the microphone about 20 in up. Whether the fins turn a dart nose-down in time is the first drop test ([dart model]({{ site.baseurl }}{% link build-3d.md %}#why-it-should-fall-point-first)).
 - **Nothing solid between neighbours.** A ridge, a building or a thick tree belt between two darts can break a hop. Plan hops along open ground and shorten them under trees, which also shortens hearing.
-- **Every dart keeps its radio listening.** It has to be awake to catch its neighbours' alerts and pass them on. That costs about 105 mAh a day (est.). A 2.4 in solar panel lying flat on top of the pod, so it works whichever way the dart faces, collects about that much in November and more from March to October, but only about half of it in December. So cells still run flat in midwinter, and the net is re-laid 2–4 times a year instead of 13 (est.). A charger chip stops charging below 32°F, when charging would damage the cell. How long a cell lasts in the cold, and how much the panel collects through a winter, are unknown until the battery test (T12). Tip darts also flash a laser every 10 s for the heartbeat, about 25 µA averaged, a negligible drain (est.).
-- **A base box and a wire.** Both fibers end at the base box, placed by hand at the launch point and run on the unit's power. A wire carries alerts from it to a phone or tablet at each position. If the box dies, the unit hears nothing, so it is the first thing the crew checks, and a spare is cheap.
+- **Every dart keeps its radio listening.** It has to be awake to catch its neighbors' alerts and pass them on. The whole dart uses about 91 mAh a day (est.), so one cell lasts about 31 days and two about 62. A panel lying flat failed every winter in the sun model. Four small upright panels on the sides cover a dart from about February to October, which leaves about one re-lay a winter ([the forward zone](#the-forward-zone-model)). A charger must be held back below 32°F, when fast charging damages the cell. None of this is measured (T12). Tip darts also flash a laser every 10 s for the heartbeat, about 25 µA averaged, a negligible drain (est.).
+- **A base box and a wire.** Both fibers end at the base box, which stays inside the position and runs on the unit's power. A wire carries alerts from it to a phone or tablet at each position. If the box dies, the unit hears nothing, so it is the first thing the crew checks, and a spare is cheap.
 - **Keep the unit's own drones out of the alarm.** Ukrainian FPVs sound like Russian ones. The proposed answer is to alarm only on drones heading inbound, outside the unit's own flight times (test T15).
 - **Re-lay before the cells run out,** in practice in midwinter, and replace darts lost to shelling. The darts' battery reports forecast when.
 
@@ -326,11 +417,11 @@ Same map, with time compressed. A shell cuts a fiber, the base box misses the ti
 
 | Failure | What the unit loses | Fix | Our cost |
 |---|---|---|---|
-| **A front dart** | A blind gap about 660 ft wide: its neighbours end up 1,926 ft apart and each hears 635 ft | One sortie drops a dart on its point | ~$27–31 |
-| **A tip dart, or its fiber** | No coverage, but the net is down to one fiber. The base box shows it within 30 s | One sortie from the base box lays a new tip and fiber, first | ~$90–100 (est.) |
+| **A front dart** | A blind gap about 660 ft wide: its neighbours end up 1,926 ft apart and each hears 635 ft | One sortie drops a dart on its point | ~$50 (est.) |
+| **A tip dart, or its fiber** | No coverage, but the net is down to one fiber. The base box shows it within 30 s | One sortie from the base box lays a new tip and fiber, first | ~$122 (est.) |
 | **Two darts** | Both tips, or both fibers, silence the net. Any other two cut off the darts between them | Repair after the first loss | Per dart |
-| **The base box** | Everything, until swapped | By hand, at the launch point | ~$60 (est.) |
-| **Cells run down** | Darts drop out one by one | A re-lay: about 22 darts, 7 sorties | ~$1,020, with drone wear |
+| **The base box** | Everything, until swapped | By hand, inside the position | ~$60 (est.) |
+| **Cells run down** | Darts drop out one by one | A re-lay: about 23 darts, 8 sorties | ~$1,470, with drone wear (est.) |
 | **The drone** | Any repair or re-lay | A new quad | ~$850–920 |
 | **The unit's own jammer on** | Nothing on the main estimate: no link at the unit uses radio. In the worst case it reaches the front row too ([Jamming](#jamming)) | Nothing more to add; T19 decides | none |
 | **An enemy jammer near the front row** | Darts within a few hundred feet of it can't relay; a LoRa hunter would open a gap | Pull the row back from it; a second band, 433 MHz (untested) | none |

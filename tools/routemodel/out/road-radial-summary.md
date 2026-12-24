@@ -22,31 +22,30 @@ worst single fiber cut leaves 100% of tracks with a minute (the tip still relays
 dead at a time: mean 0.6; tracks with a minute: mean 100%, worst day 83%; landings heard: mean 99%
 
 ## Laying the fence
-planned: 58 darts in 22 sorties; 8.4 h with 6 packs and 2 charger channels, 4.2 h with 12 packs and 4
-simulated, GPS jammed, confirm, 200 lays: darts 76.0 (9 in 10 within 82), 8.5 of them tip darts (9 in 10 within 10), sorties 28.4, 11.7 h (6 packs) / 5.1 h (12 packs), drones lost 0.59, points left for repair 0.23
+planned: 58 darts in 22 sorties; 8.4 h with 6 packs and 2 charger channels, 4.3 h with 12 packs and 4
+simulated, GPS jammed, confirm, 200 lays: darts 78.1 (9 in 10 within 86), 8.9 of them tip darts (9 in 10 within 11), sorties 29.1, 12.0 h (6 packs) / 5.2 h (12 packs), drones lost 0.54, points left for repair 0.32
 tracks with a minute after the lay: mean 100%, lays with at least 97%: 100%
 
 ## Costs, ours, small batch (est.)
-package: 80 air-dropped darts, 11 tip darts and 7 fiber ends, 25 posts, 14 receivers, outfitted drone with 12 packs and 4 channels: $7938 ($1969 a mile)
-one re-lay of the fence: $4135 (76 darts, 8.5 of them tip darts, 0.59 drones, pack wear)
+package: 80 air-dropped darts, 12 tip darts and 7 fiber ends, 25 posts, 14 receivers, outfitted drone with 12 packs and 4 channels: $8880 ($2203 a mile)
+one re-lay of the fence: $4980 (78 darts, 8.9 of them tip darts, 0.54 drones, pack wear)
 | Power | Fence re-lays a year | Fence | Post cell swaps | Repairs between re-lays | A year | A mile a year |
 |---|---|---|---|---|---|---|
-| Solar, 4 winter re-lays | 4.0 | $16540 | $0 | $13052 | $29592 | $7341 |
-| Solar, 2 winter re-lays | 2.0 | $8270 | $0 | $13052 | $21322 | $5289 |
-| No solar, 2-week cells | 26.0 | $107510 | $6688 | $13052 | $127250 | $31567 |
-| No solar, 4-week cells | 13.0 | $53755 | $3344 | $13052 | $70151 | $17402 |
-| No solar, 12-week cells | 4.3 | $17918 | $1115 | $13052 | $32085 | $7959 |
-posts only, solar: $3756 a year in lost posts ($932 a mile); package 25 posts and 14 receivers $1533
+| Two cells and side panels | 1.0 | $4980 | $0 | $13712 | $18692 | $4637 |
+| One cell and side panels | 2.0 | $9023 | $0 | $12924 | $21947 | $5444 |
+| Two cells, no panels | 6.0 | $26833 | $0 | $12858 | $39692 | $9846 |
+| One cell, no panels | 12.0 | $48043 | $0 | $12070 | $60113 | $14912 |
+posts only, solar: $3526 a year in lost posts ($875 a mile); package 25 posts and 14 receivers $1458
 
 ## If the planning numbers are wrong (50 lays each)
 | Case | Posts | Air-dropped darts | Per mile | Tracks with a minute, plan | Darts used a lay | Sorties |
 |---|---|---|---|---|---|---|
-| Plan | 21 | 58 | 19.6 | 100% | 75.2 | 28.1 |
-| Drones come within 45 degrees, not 60 | 21 | 53 | 18.4 | 100% | 68.8 | 25.6 |
-| Drones come within 75 degrees | 21 | 61 | 20.3 | 100% | 80.2 | 29.5 |
-| Radio hop 800 ft, not 980 | 21 | 69 | 22.3 | 100% | 91.8 | 32.0 |
-| Hearing 500 ft, not 656 | 31 | 66 | 24.1 | 100% | 82.6 | 30.3 |
-| A trunk every 3 mi, not 2 | 21 | 58 | 19.6 | 100% | 76.0 | 26.7 |
-| Landings 95% upright, not 85% | 21 | 58 | 19.6 | 100% | 68.8 | 26.1 |
-| 1 fiber in 5 breaks while laid, not 1 in 20 | 21 | 58 | 19.6 | 100% | 77.3 | 29.7 |
-| The last plan: radio relay trunks | 21 | 93 | 28.3 | 100% | 120.4 | 34.9 |
+| Plan | 21 | 58 | 19.6 | 100% | 77.7 | 29.0 |
+| Drones come within 45 degrees, not 60 | 21 | 53 | 18.4 | 100% | 72.3 | 26.8 |
+| Drones come within 75 degrees | 21 | 61 | 20.3 | 100% | 82.6 | 30.4 |
+| Radio hop 800 ft, not 980 | 21 | 69 | 22.3 | 100% | 92.3 | 32.8 |
+| Hearing 500 ft, not 656 | 31 | 66 | 24.1 | 100% | 84.9 | 31.5 |
+| A trunk every 3 mi, not 2 | 21 | 58 | 19.6 | 100% | 77.5 | 26.7 |
+| Landings 95% upright, not 85% | 21 | 58 | 19.6 | 100% | 70.7 | 26.4 |
+| 1 fiber in 5 breaks while laid, not 1 in 20 | 21 | 58 | 19.6 | 100% | 83.6 | 31.9 |
+| The last plan: radio relay trunks | 21 | 93 | 28.3 | 100% | 122.9 | 36.3 |

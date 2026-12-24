@@ -120,7 +120,7 @@ Don't try to make a microphone hear farther. Drop cheap ones about a mile forwar
 **The same darts can guard a supply road,** where about half of casualties happen:
 
 <div class="vz-cards">
-  <div class="vz-card"><p class="vz-card-num">Posts</p><p>along the verge, about 5 a mile, hear drones that land to wait in ambush. Alone, about $940 a mile a year</p></div>
+  <div class="vz-card"><p class="vz-card-num">Posts</p><p>along the verge, about 5 a mile, hear drones that land to wait in ambush. Alone, about $880 a mile a year</p></div>
   <div class="vz-card"><p class="vz-card-num">A fence</p><p>of darts a mile out, home on fiber, gives every drone flying in at least 60 s in the model</p></div>
   <div class="vz-card"><p class="vz-card-num">With the troops</p><p>receivers in vehicles, lamps on posts, and partners' phone systems (<a href="{{ site.baseurl }}{% link models/route-guard.md %}">Guarding a road</a>)</p></div>
 </div>
@@ -128,7 +128,7 @@ Don't try to make a microphone hear farther. Drop cheap ones about a mile forwar
 <details class="layer" markdown="block">
 <summary><span class="layer-title">The idea in full</span><span class="layer-sub">The four steps with their numbers and links, and the road guard</span></summary>
 
-1. **Lay a line.** A small drone with no pilot drops 4 throwaway listeners per flight in a row across the enemy's approach, about 1 mi out, and two FPV fibers from the row back to the unit ([How it works]({{ site.baseurl }}{% link models/line-layout.md %})): about 22 darts a lay.
+1. **Lay a line.** A small drone with no pilot drops 4 throwaway listeners per flight in a row across the enemy's approach, about 1 mi out, and two FPV fibers from the row back to the unit ([How it works]({{ site.baseurl }}{% link models/line-layout.md %})): about 23 darts a lay.
 2. **Listen quietly.** Each listener sleeps until it hears something drone-like, and transmits nothing while it waits.
 3. **Report back.** A few-byte alert hops listener to listener to one of two tip darts, which flash it home down the fiber to a base box behind the unit, and a wire takes it to each position. Nothing at the unit transmits or receives by radio, so the unit's own jammers can't deafen it ([jamming]({{ site.baseurl }}{% link models/line-layout.md %}#jamming)).
 4. **Warn.** Warning time is distance ÷ drone speed. A row about 1 mi out gives about 45–60 seconds against an FPV at top speed, and 1.3–1.8 minutes at the 37–50 mph it usually flies with a warhead ([the drones]({{ site.baseurl }}{% link research/threat-profile.md %})); a ring of microphones 980 ft out gives 8–10 (both estimates).
@@ -137,7 +137,7 @@ The idea is to buy warning with distance rather than with sensitivity. A better 
 
 **The same darts can guard a supply road,** where about half of casualties happen ([Guarding a road]({{ site.baseurl }}{% link models/route-guard.md %})):
 
-- **Posts along the verge,** about 5 a mile, hear drones that land to wait in ambush, which nothing else on sale does. On their own they cost about $940 a mile a year.
+- **Posts along the verge,** about 5 a mile, hear drones that land to wait in ambush, which nothing else on sale does. On their own they cost about $880 a mile a year.
 - **A fence of darts a mile out,** home on fiber like a position's line, gives every drone flying in at least 60 s in the model.
 - **The alert travels with the troops:** receivers in their vehicles, lamps on the posts, and, if a partner takes it, the phone systems they already carry ([Partners]({{ site.baseurl }}{% link research/partners.md %})).
 
@@ -213,19 +213,19 @@ Full evidence: [Is the problem worth solving?]({{ site.baseurl }}{% link researc
 <span class="assess-num">04</span>
 <span class="assess-title">How it works</span>
 <span class="assess-q">How many darts give a unit a minute, and how do alerts get home?</span>
-<span class="assess-body">About 22 darts a lay, a row a mile out, and two FPV fibers to a base box behind the unit, wired to each position.</span>
+<span class="assess-body">About 23 darts a lay, a row a mile out, and two FPV fibers to a base box inside the position, wired to each position.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link models/route-guard.md %}">
 <span class="assess-num">05</span>
 <span class="assess-title">Guarding a road</span>
 <span class="assess-q">Can the same darts protect a supply road?</span>
-<span class="assess-body">Posts on the verge hear drones waiting in ambush; a fence a mile out gives a minute. About $4.7–6.7k a mile a year in full with solar, $940 for posts alone.</span>
+<span class="assess-body">Posts on the verge hear drones waiting in ambush; a fence a mile out gives a minute. About $3.3–4.6k a mile a year in full, $880 for posts alone.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link costs.md %}">
 <span class="assess-num">06</span>
 <span class="assess-title">Projected costs</span>
 <span class="assess-q">What does it cost to buy, and to keep laid?</span>
-<span class="assess-body">Parts per dart, a unit's package at about $2.0–3.1k, and re-lays at about $3–5k a year with solar: lines are ammunition.</span>
+<span class="assess-body">Parts per dart, a unit's package at about $2.0–3.1k, and about $8.9k a year to keep a mile of the forward zone covered with nobody walking in: lines are ammunition.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link research/competitors.md %}">
 <span class="assess-num">07</span>

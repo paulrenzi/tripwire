@@ -227,7 +227,7 @@ Covering a whole area against small drones would take thousands of nodes ([the d
 - **Where it crossed, for free:** the alert names the dart that heard it, and comparing loudness with its neighbours places the crossing between two darts: about ±5° as seen from the unit (estimate).
 - **Which way it's heading, for free in firmware:** each dart notes the moment the drone passed closest, from the loudness peak and the drop in pitch as it goes by. A drone flying straight in passes neighbouring darts at the same moment; one at an angle passes them seconds apart, so 1 s of timing error is about ±5° of heading (estimate). It costs a few bytes an alert and clocks that agree to about 0.1 s, not 1–2 s. Untested on an FPV, whose changing throttle blurs the pitch; T11 measures it.
 - **A second row** a few hundred yards behind adds in-or-out, speed and heading when only one dart heard it, for about a dozen more darts. It is an option, not in the model, and worth it only if T11 shows the timing method doesn't hold up.
-- A listener only has to hear the drone, not locate it, so listeners sit about one detection range apart: every 660–980 ft against FPVs, or closer under trees. A 1.9 mi front takes about 12 per line ([How it works]({{ site.baseurl }}{% link models/line-layout.md %}) works out a net for one unit: 15 listening darts a mile out with two fibers home, 16 on real ground and about 22 used in laying them; [Projected costs]({{ site.baseurl }}{% link costs.md %}) prices it).
+- A listener only has to hear the drone, not locate it, so listeners sit about one detection range apart: every 660–980 ft against FPVs, or closer under trees. A 1.9 mi front takes about 12 per line ([How it works]({{ site.baseurl }}{% link models/line-layout.md %}) works out a net for one unit: 15 listening darts a mile out with two fibers home, 16 on real ground and about 23 used in laying them; [Projected costs]({{ site.baseurl }}{% link costs.md %}) prices it).
 - Pinpointing the drone is left to the dense ring near the unit ([M1]({{ site.baseurl }}{% link models/m01-ground-array-mesh.md %}) on [M4]({{ site.baseurl }}{% link models/m04-elevated-nodes.md %}) placements).
 
 ### Throwaway listeners
@@ -335,7 +335,7 @@ A reader suggested one central node with a known position, and listeners that me
 | LoRa radio | SX1262, 915 MHz in the US | $6–25 | Sends alerts and relays neighbours' alerts toward the unit |
 | GPS | none | $0 (was $8–15) | Dropped: it would be jammed where it matters most ([why](#solving-the-field-limits-at-no-extra-cost)) |
 | Battery | small LiPo cell | ~$3–8 (estimate) | Weeks, not days, only if the listener sleeps until it hears something |
-| Solar | a 2.4 × 2.4 in panel lying flat on the pod, and a charger chip that stops charging below 32°F | ~$2–4 (estimate) | Covers a dart's daily use from March to October, so cells run flat only in midwinter ([running cost](#the-running-cost-lines-are-ammunition)) |
+| Solar | four small upright panels, one on each side, and a charger chip that stops charging below 32°F (not drawn yet) | ~$6.50 (estimate) | Covers a dart's daily use from about February to October in the open, so cells run flat only in midwinter ([running cost](#the-running-cost-lines-are-ammunition)) |
 | One printed body and a head pod on a fiberglass rod | 3D-printed, plus a ~$1.10 rod | $1–2 in filament | Sticks upright and holds the mic about 20 in up |
 | Windscreen | fur or foam cover | ~$1–3 (estimate) | Wind is the biggest range-killer in [VolAnti's tests]({{ site.baseurl }}{% link research/open-source-builds.md %}#volanti) |
 | **Total** | | **~$21–59** | Against a **$30–60 target** (~$25–65 with GPS) |
@@ -345,12 +345,12 @@ A reader suggested one central node with a known position, and listeners that me
 
 ### The running cost: lines are ammunition
 
-The package price is only the start. Listeners aren't recovered, so every net is re-laid when its batteries run out. A small solar panel on every dart keeps that to midwinter. All figures below are estimates from [Projected costs]({{ site.baseurl }}{% link costs.md %}#keeping-it-up), built on an unmeasured battery life and winter solar harvest (T12):
+The package price is only the start. Listeners aren't recovered, so every net is re-laid when its batteries run out. Small solar panels on every dart's sides keep that to midwinter. All figures below are estimates from [Projected costs]({{ site.baseurl }}{% link costs.md %}#keeping-it-up), built on an unmeasured battery life and winter solar harvest (T12):
 
-- **One re-lay** of a unit's net: about 22 darts and 7 drone sorties at up to 4 darts each ([lay model]({{ site.baseurl }}{% link models/line-layout.md %}#laying-the-net)), **≈ $810–1,590** at our cost with drone wear.
-- **With solar:** a dart's panel covers its daily use from March to October, and about half to two-thirds of it from December to January, so the net goes flat only in midwinter: about 2–4 re-lays a year, **≈ $1.6–6.3k a year** per unit. A second cell in every dart might cut that to 0–1 re-lays (an option, [costs]({{ site.baseurl }}{% link costs.md %}#keeping-it-up)).
-- **Without solar,** at four weeks per battery, it would be 13 re-lays and **≈ $10.6–20.6k a year**.
-- **Plus** listeners lost to shelling, and the occasional delivery drone.
+- **One re-lay** of a unit's net: about 23 darts and 8 drone sorties at up to 4 darts each ([lay model]({{ site.baseurl }}{% link models/line-layout.md %}#laying-the-net)), **≈ $1,470** at our cost with drone wear.
+- **With two cells and side panels:** the net goes flat about once a winter, **≈ $1,470 a year** per unit before losses.
+- **Without panels:** 6 re-lays a year with two cells, **≈ $7,900**, or 12 with one, **≈ $14,200**.
+- **Plus** listeners lost to shelling, and the occasional delivery drone. Counting those, with three darts at each point, a mile of front is **≈ $8,900 a year** ([the forward zone]({{ site.baseurl }}{% link models/line-layout.md %}#the-forward-zone-model)).
 
 So the tripwire is a consumable, not a one-off purchase. It costs less than a radar but more than a radio detector bought once. What shrinks the bill now is a panel that collects more in winter, a cell that lasts longer in the cold, and fewer listeners lost. Test T12 decides which bill is real.
 
@@ -384,7 +384,7 @@ The claim is narrow: **for early warning of low drones approaching a unit, inclu
 
 | | Fiber-optic FPV | Behind trees or a ridge | Warning time vs FPV | Emits while watching | Rough cost | A unit can carry it |
 |---|:-:|:-:|---|:-:|---|:-:|
-| **Drone-laid tripwire** | ✅ | ✅ | **~1–2 min** | ❌ | **~$2.0–3.1k package, then ≈ $3–5k a year in re-lays with solar** ([est.](#the-running-cost-lines-are-ammunition)) | ✅ |
+| **Drone-laid tripwire** | ✅ | ✅ | **~1–2 min** | ❌ | **~$2.0–3.1k package, then ≈ $1.5k a year in re-lays with side panels, before losses** ([est.](#the-running-cost-lines-are-ammunition)) | ✅ |
 | Hand-placed acoustic ring | ✅ | ✅ | ~10 s | ❌ | similar | ✅ |
 | Radio detector (e.g. Chuyka) | ❌ | partly | long, if it emits | ❌ | ~$584–701 | ✅ |
 | Camera (e.g. WISP) | ✅ if in sight | ❌ | depends on sight lines | ❌ | far higher | ❌ |
@@ -404,7 +404,7 @@ Phones are the [best-proven acoustic sensor there is]({{ site.baseurl }}{% link 
 | **Emissions** | Silent until it hears something, then one short burst | Keeps checking in with the cell network, so it can be located; with radios off it can't report |
 | **Network** | Its own mesh; no cell towers | Needs cell coverage, which near the front is jammed, destroyed or watched |
 | **Battery** | Wake-on-sound: weeks (target) | Running a mic and classifier non-stop: about a day (estimate) |
-| **Weight** | Target well under 3.5 oz, so a small drone carries 3–4 | ~4.5 oz with its rod (v3 estimate) |
+| **Weight** | Target well under 3.5 oz, so a small drone carries 3–4 | ~8.1 oz with two cells, 6.4 oz with one (drawn, not weighed) |
 | **Cost** | $17–50 (estimate) | ~$50–100 for the cheapest phone, plus mount and protection |
 | **Survives a drop** | Designed for it | Isn't |
 | **Brains** | Only needs "drone-like sound: yes or no" | Can run much bigger classifiers |
@@ -420,7 +420,7 @@ The phone's one real advantage is computing power. A listener only has to answer
 
 **For the first builds, they should.** Placing listeners by hand tests what decides everything (radio range, detection range and battery: T9, T11, T12) without also depending on the drop and no-GPS flights (T13, T14). People also place them better: upright, hidden, and at belt edges where the radio carries.
 
-The drone earns its place later. A row a mile out sits inside the forward zone, the band beside the front where drones strike anything that moves. Units describe it as 3.1–4.3 mi deep or more ([source]({{ site.baseurl }}{% link research/field-conditions.md %}#the-forward-zone)). Every walk out risks people and takes hours, and lines need re-laying as listeners die. A drone sortie takes minutes and risks a drone. Placing by hand stays the right tool near the unit: the inner ring, the [edge receiver](#getting-alerts-out-of-the-trees), and nights when the drone can't fly.
+**In the field, nobody should.** A row a mile out sits inside the forward zone, the band beside the front where drones strike anything that moves. It is 9.3–15.5 mi deep in 2026 reports ([source]({{ site.baseurl }}{% link research/field-conditions.md %}#the-forward-zone)). Every walk out risks people and takes hours, and lines need re-laying as listeners die. A drone sortie takes minutes and risks a drone. Placing by hand is for supply lanes, where people already move, and for what stays inside the position, such as the [edge receiver](#getting-alerts-out-of-the-trees).
 
 ### Is it worth it if it works exactly as specified?
 

@@ -13,7 +13,8 @@ nav_tripwire: 5
 ### Distance behind the front line
 
 <div class="vz-bars">
-  <div class="vz-bar-row"><span class="vz-bar-label">Forward zone, most intense part</span><span class="vz-bar-track"><span class="vz-bar" style="width:15.5%;background:transparent"></span><span class="vz-bar vz-bar-us" style="width:15.5%"></span></span><span class="vz-bar-val">3.1–6.2 mi</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Forward zone, 2026</span><span class="vz-bar-track"><span class="vz-bar vz-bar-us" style="width:46.5%"></span><span class="vz-bar vz-bar-us-light" style="width:31.0%"></span></span><span class="vz-bar-val">9.3–15.5 mi</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Its most intense part, Dec 2025</span><span class="vz-bar-track"><span class="vz-bar" style="width:15.5%;background:transparent"></span><span class="vz-bar vz-bar-us" style="width:15.5%"></span></span><span class="vz-bar-val">3.1–6.2 mi</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">Strikes still reach</span><span class="vz-bar-track"><span class="vz-bar" style="width:0.0%;background:transparent"></span><span class="vz-bar vz-bar-us-light" style="width:95.0%"></span></span><span class="vz-bar-val">to ~19 mi</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">Infantry walk in from their vehicles</span><span class="vz-bar-track"><span class="vz-bar" style="width:10.0%;background:transparent"></span><span class="vz-bar vz-bar-them" style="width:35.0%"></span></span><span class="vz-bar-val">2–9 mi</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">How far a fiber-optic FPV reaches</span><span class="vz-bar-track"><span class="vz-bar" style="width:31.0%;background:transparent"></span><span class="vz-bar vz-bar-them" style="width:29.0%"></span></span><span class="vz-bar-val">6.2–12 mi</span></div>
@@ -73,13 +74,17 @@ What the ground actually looks like for Ukrainian infantry in 2024–2026, and w
 
 The forward zone is the band on both sides of the front line where drones watch the ground and strike anything that moves. Soldiers and reporters call it the "kill zone".
 
-- **It is miles deep, and growing.** Estimates vary by source and sector:
+- **It is 9.3–15.5 mi deep in 2026 reports, and growing.** Estimates vary by source and sector. The newest first:
+  - Ukraine's drone forces commander: 15.5 mi on both sides of the front line ([Ukrainska Pravda, May 2026](https://www.pravda.com.ua/eng/news/2026/05/14/8034645/)).
+  - A brigade commander: on the most active sections it is crossed on foot for at least 9.3 mi, and supply is hard out to 12.4 mi ([RBC-Ukraine, 2026](https://newsukraine.rbc.ua/news/ukraine-s-frontline-kill-zone-expands-to-1786615823.html)).
+  - A think tank: 9.3–12.4 mi into Ukrainian-held ground, and 6.2–18.6 mi on the Russian side. Convoys can't move safely within 3.1 mi of the front ([EPIK, 2026](https://epik.eu/publication/robots-take-risk/)).
+  - Soldiers have walked as far as 15 mi to reach or leave a position ([War on the Rocks, 2026](https://warontherocks.com/ukraines-ground-robots-and-the-economics-of-survival/)).
   - A sergeant of the 24th Brigade: the grey zone grew from 0.31–1.2 mi to about 3.1–4.3 mi ([Militarnyi](https://militarnyi.com/en/articles/the-kill-zone-of-modern-warfare-size-and-structure-control-and-means-of-destruction-survival-and-shifting-the-lines/)).
   - A National Guard spokesman: the most intense zone is 3.1–6.2 mi, with strikes reaching about 19 mi ([Euromaidan Press, Dec 2025](https://euromaidanpress.com/2025/12/24/kill-zones-everywhere-ukrainian-military-describes-new-combination-replacing-mass-assaults-across-main-fronts/)).
   - A ground-robot commander: even 9 miles out is a zone of extreme danger ([LRT](https://www.lrt.lt/en/news-in-english/19/2869171/inside-ukraine-s-kill-zone-you-can-be-killed-very-quickly-and-out-of-nowhere)).
 - **Infantry walk in, at night.** Account: after leaving vehicles, infantry walk 2 to 4 miles, and often 5 to 9, to positions; vehicles that drive up are destroyed ([Texty](https://texty.org.ua/articles/117451/why-ukrainians-soldiers-havent-left-their-combat-positions-for-months/)).
 - **They stay a long time.** Units have held positions for 90, 200 and sometimes 240–280 days (same source). A newer order caps infantry time on the front line at two months, with up to a month more to complete a rotation ([Kyiv Post](https://www.kyivpost.com/amp/post/75270)).
-- **Resupply comes by drone and ground robot**, including heavy bomber drones delivering to positions ([Texty](https://texty.org.ua/articles/117451/why-ukrainians-soldiers-havent-left-their-combat-positions-for-months/)).
+- **Resupply comes by drone and ground robot**, including heavy bomber drones delivering to positions ([Texty](https://texty.org.ua/articles/117451/why-ukrainians-soldiers-havent-left-their-combat-positions-for-months/)). Ground robots made 31,398 checked supply and evacuation runs in October 2026, up from 7,511 in January ([Project Leaflet](https://www.projectleaflet.com/post/ukraine-ground-drones-record)). They cost $8,000–20,000 each and bring up to 90% of supply in the best battalions ([EPIK](https://epik.eu/publication/robots-take-risk/)). **Not found:** how often a supply run is lost.
 - **Fiber-optic FPVs reach 6.2–12 mi.** A Ukrainian drone-team commander: most spools are 6.2 mi, some 9.3 mi, and 12 mi spools are in testing. They help most in forests and among buildings ([Kyiv Independent, May 2025](https://kyivindependent.com/as-russias-fiber-optic-drones-flood-the-battlefield-ukraine-is-racing-to-catch-up/)).
 - **Some wait in ambush.** Analysts quoted by Trench Art say Russian fiber-optic FPVs land on or beside roads and wait, up to 12 hours by one estimate, then strike passing vehicles; one unit saturates 330–980 ft stretches of road ([Trench Art](https://www.trenchart.us/p/russias-best-drones-lie-in-wait-beside)). A drone sitting silent on the ground makes no sound until it takes off.
 
@@ -124,6 +129,7 @@ These are our inferences from the sources above, not findings in them.
 | Friendly drones fill the same sky | A detector that alarms on every drone is useless. Friend-or-foe needs a plan: friendly flight schedules, known friendly sound signatures, or both | T15 |
 | Detection range near 330 ft in real noise | Supports node spacing toward the low end of the 660–980 ft planning figure, or closer in wind | T11 |
 | Cold winters | Hobby-grade batteries and boards need a winter derating; choose cells rated for −4 °F | T12 |
+| The forward zone is 9.3–15.5 mi deep and people can't safely walk in it | No listener is placed, repaired or re-batteried by hand there. Darts ride up on supply robots and a small drone lays them. Hand-placed posts are for supply lanes only | [How it works]({{ site.baseurl }}{% link models/line-layout.md %}#getting-it-there-nobody-walks-in) |
 | Months-long holds, resupply by drone | Nodes must need no maintenance and be re-laid by drone, which is how the tripwire is designed | Tripwire |
 
 </details>

@@ -13,8 +13,8 @@ by radio and sends alerts home down the fibre. Every number marked ASSUME in lay
 import json, os, random, sys
 import lay_model as lm
 
-DART_USD = 37.5          # a dart with its solar panel and 4-mic array, small batch (Projected costs)
-TIP_EXTRA_USD = 90.0     # ~1.2 mi of fibre at $55-80 a mile, plus spool and laser, est.
+DART_USD = 49.5          # a dart with two cells and side panels, small batch, est. (as in route_model.py)
+TIP_EXTRA_USD = 72.6     # 1.2 mi of fibre at $48 a mile, plus spool, laser and driver, est.
 
 
 def one(sec, P, rng):
@@ -84,7 +84,7 @@ def main(argv):
     row("Radio trunks, +/-60, compass 4 deg", {"FIBRE": False, "COVER_DEG": 60.0, "COMPASS_DEG": 4.0, "COMPASS_SORTIE_DEG": 1.4})
     os.makedirs(os.path.join(here, "out"), exist_ok=True)
     p = os.path.join(here, "out", "fibre-summary.md")
-    open(p + ".new", "w", encoding="utf-8").write("\n".join(md) + "\n"); os.replace(p + ".new", p)
+    open(p + ".new", "w", encoding="utf-8").write("\n".join(md).replace("fibre", "fiber").replace("Fibre", "Fiber") + "\n"); os.replace(p + ".new", p)
 
 
 if __name__ == "__main__":

@@ -6,14 +6,34 @@ nav_primary: 2.2
 # Projected costs
 {: .no_toc }
 
-<p class="vz-lede">What one unit's package costs us at three scales, what it costs to keep up, and what it sells for with our markup. <strong>The drone is about half the package; solar sets the yearly bill.</strong></p>
+<p class="vz-lede">What one unit's package costs us at three scales, what it costs to keep up, and what it sells for with our markup. <strong>What powers the dart sets the yearly bill.</strong></p>
 
 <div class="stats">
   <div class="stat"><p class="stat-num">$2,900</p><p class="stat-label">one unit's package, small batch (est.); $3,510 at today's prices</p></div>
-  <div class="stat"><p class="stat-num">22</p><p class="stat-label">darts used per lay, 4 of them tips with fiber</p></div>
-  <div class="stat"><p class="stat-num">$1.6–6.3k</p><p class="stat-label">a year to keep it up with solar: 2–4 winter re-lays (est.)</p></div>
+  <div class="stat"><p class="stat-num">$8,900</p><p class="stat-label">a year for a mile of front in the forward zone, nobody walking in (est.)</p></div>
+  <div class="stat"><p class="stat-num">$1.5k</p><p class="stat-label">to re-lay one unit's row, about once a winter with side panels (est.)</p></div>
   <div class="stat"><p class="stat-num">$6.3–7.8k</p><p class="stat-label">the package's price: darts +200–300%, the drone kit +30%</p></div>
 </div>
+
+### Two jobs, two bills
+
+<div class="vz-cards vz-2">
+  <div class="vz-card"><p class="vz-card-num">$880</p><p><strong>Supply lanes, by hand:</strong> a mile of road posts for a year. The <a href="#guarding-a-road">full guard</a>, with an air-laid fence, is $3,300–4,600</p></div>
+  <div class="vz-card"><p class="vz-card-num">$8,900</p><p><strong>Forward zone, by robot and drone:</strong> a mile of front for a year. <a href="{{ site.baseurl }}{% link models/line-layout.md %}#the-forward-zone-model">How it is worked out</a></p></div>
+</div>
+
+**A mile of the forward zone for a year, by what powers the dart:**
+
+<div class="vz-bars">
+  <div class="vz-bar-row"><span class="vz-bar-label">One cell, as drawn today</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:93.7%"></span></span><span class="vz-bar-val">$32,800</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Two cells</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:57.4%"></span></span><span class="vz-bar-val">$20,100</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">One cell and side panels</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:30.9%"></span></span><span class="vz-bar-val">$10,800</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Two cells and side panels <em>(the plan)</em></span><span class="vz-bar-track"><span class="vz-bar vz-bar-us" style="width:25.4%"></span></span><span class="vz-bar-val">$8,900</span></div>
+  <p class="vz-bar-note">Model, with guessed loss rates; our cost in a small batch (est.). Three darts at each point so two can agree, and 400 ft of hearing. The panels cut re-lays for flat cells from about 12 a year to about 1. What is left is darts lost to shelling. The panels aren't drawn or tested yet.</p>
+</div>
+
+{: .note }
+> The package and parts prices below are for the older dart, with four mics and a flat panel, at about $38. The new dart is about $50 with two cells and side panels (est.). The yearly figures use the new one.
 
 ### What's in the package
 
@@ -24,15 +44,14 @@ nav_primary: 2.2
   <p class="vz-bar-note vz-legend"><span class="vz-key vz-seg-drone"></span>delivery drone and kit <span class="vz-key vz-seg-darts"></span>22 darts <span class="vz-key vz-seg-tips"></span>4 tip darts <span class="vz-key vz-seg-box"></span>base box and wire</p>
 </div>
 
-### A year of upkeep, per unit
+### Re-laying one unit's row when its cells run flat
 
 <div class="vz-bars">
-  <div class="vz-bar-row"><span class="vz-bar-label">Solar, 4 winter re-lays <em>(the plan)</em></span><span class="vz-bar-track"><span class="vz-bar vz-bar-us" style="width:7.9%"></span><span class="vz-bar vz-bar-us-light" style="width:7.5%"></span></span><span class="vz-bar-val">$3.3–6.3k</span></div>
-  <div class="vz-bar-row"><span class="vz-bar-label">Solar, 2 winter re-lays</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:3.9%"></span><span class="vz-bar vz-bar-them-light" style="width:3.7%"></span></span><span class="vz-bar-val">$1.6–3.2k</span></div>
-  <div class="vz-bar-row"><span class="vz-bar-label">Solar and a second cell, 0–1 re-lays <em>(option)</em></span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:2.1%"></span><span class="vz-bar vz-bar-them-light" style="width:2.0%"></span></span><span class="vz-bar-val">$0–1.7k</span></div>
-  <div class="vz-bar-row"><span class="vz-bar-label">No solar, 4-week cells</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:25.6%"></span><span class="vz-bar vz-bar-them-light" style="width:24.4%"></span></span><span class="vz-bar-val">$10.6–20.6k</span></div>
-  <div class="vz-bar-row"><span class="vz-bar-label">No solar, 2-week cells</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:51.3%"></span><span class="vz-bar vz-bar-them-light" style="width:48.7%"></span></span><span class="vz-bar-val">$21.2–41.3k</span></div>
-  <p class="vz-bar-note">Darts aren't recovered: a net is re-laid when its cells run flat, about 22 darts and 7 sorties. Dark: production prices; light: up to prototype prices. Repairs between re-lays aren't included. Winter sunlight (T12) is the biggest unknown in the budget.</p>
+  <div class="vz-bar-row"><span class="vz-bar-label">Two cells and side panels, 1 a year <em>(the plan)</em></span><span class="vz-bar-track"><span class="vz-bar vz-bar-us" style="width:9.8%"></span></span><span class="vz-bar-val">$1,470</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">One cell and side panels, 2 a year</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:17.8%"></span></span><span class="vz-bar-val">$2,670</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Two cells, no panels, 6 a year</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:52.9%"></span></span><span class="vz-bar-val">$7,940</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">One cell, no panels, 12 a year</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:94.9%"></span></span><span class="vz-bar-val">$14,240</span></div>
+  <p class="vz-bar-note">The 16-dart row on <a href="{{ site.baseurl }}{% link models/line-layout.md %}">How it works</a>, one dart at each point: about 23 darts and 8 sorties a re-lay. Our cost, small batch (est.). Darts lost to shelling between re-lays aren't in these bars; they are in the forward-zone figures above. Winter sunlight (T12) is the biggest unknown in the budget.</p>
 </div>
 
 <p class="vz-done"><span class="vz-chip vz-chip-done">checked</span> prototype prices are real listings · <span class="vz-chip vz-chip-open">est.</span> small-batch and production prices are our estimates until a supplier quotes</p>
@@ -55,11 +74,11 @@ What one unit's package costs us at three scales, what it costs to keep up, and 
 <details class="layer" id="short-answer" markdown="block">
 <summary><span class="layer-title">Short answer</span><span class="layer-sub">The package, fiber, the price, solar, roads and the next lever, in six bullets</span></summary>
 
-- **One unit's package costs us about $3,510 today,** about $2,900 in a small batch and about $2,060 in production. That is 22 darts, 4 tip darts with their fiber, a base box wired to the positions, and a delivery drone with its navigation and confirm kit, 6 packs and a 2-channel charger. Every dart carries a small solar panel and a 4-mic array that takes its own bearing.
-- **Fiber made it smaller.** A lay takes about 22 darts, against about 35 on radio trunks: 16 planned on real ground, plus about 6 for bad landings, short hops and broken fibers. The drone is now about half the package.
+- **One unit's package costs us about $3,510 today,** about $2,900 in a small batch and about $2,060 in production. That is 22 darts, 4 tip darts with their fiber, a base box wired to the positions, and a delivery drone with its navigation and confirm kit, 6 packs and a 2-channel charger. It is priced on the older dart, with a flat panel and a 4-mic array.
+- **Fiber made it smaller.** A lay takes about 23 darts, against about 35 on radio trunks: 16 planned on real ground, plus about 7 for bad landings, short hops and broken fibers. The drone is now about half the package.
 - **The price is our cost plus our markup:** +200–300% on the darts, tip darts, base box and wire, which are ours, and +30% on the off-the-shelf drone kit. The package sells for about $6,340–7,840 in a small batch, about $2,110–2,610 per position.
-- **Solar makes re-lays a winter job.** A dart's panel covers its daily use from March to October, so cells run flat only in midwinter. We plan on 4 winter re-lays a year, 2 if winters are kind: about $1,600–6,300 a year per unit at our cost, against about $10,600–20,600 at four-week cells without solar. A second cell in every dart might cut winter re-lays to 0–1 ([below](#keeping-it-up)). How much a panel collects in a Ukrainian winter (T12) is now the biggest number in the budget.
-- **A road costs more than a position.** Guarding 4 mi of supply road takes a package of about $6,500–7,900 and about $20–30k a year with solar, $5,000–7,300 a mile ([below](#guarding-a-road)).
+- **Panels on the dart's sides make re-lays a winter job.** With two cells and four small side panels, cells run flat about once a year: about $1,470 a re-lay for a unit's row. With one cell and no panel it is 12 re-lays, about $14,200 ([below](#keeping-it-up)). How much a panel collects in a Ukrainian winter (T12) is the biggest number in the budget.
+- **A road.** Guarding 4 mi of supply road takes a package of about $7,000–8,900 and about $13–19k a year, $3,300–4,600 a mile ([below](#guarding-a-road)).
 - **Landing reliability (T10) is the next lever:** at 95% upright instead of 85%, each lay uses about 2 fewer darts.
 
 </details>
@@ -100,7 +119,7 @@ The small batch costs about the same per dart as the prototype because it pays f
 <details class="layer" id="one-units-package" markdown="block">
 <summary><span class="layer-title">One unit's package</span><span class="layer-sub">Darts planned and used, the package at three scales, and what solar and fiber changed</span></summary>
 
-The lay model plans **16 darts** on its example sector, all in the front row, 2 of them tips. That is 1 more than open ground needs, because a hop that crosses a windbreak is shorter. Laying them takes **about 22 darts, and 26 in 9 lays out of 10**, because the drone confirms every link and re-drops darts that land badly or out of reach, and a tip whose fiber breaks is laid again. The package carries 22 darts and 4 tip darts.
+The lay model plans **16 darts** on its example sector, all in the front row, 2 of them tips. That is 1 more than open ground needs, because a hop that crosses a windbreak is shorter. Laying them takes **about 23 darts, and 27 in 9 lays out of 10**, because the drone confirms every link and re-drops darts that land badly or out of reach, and a tip whose fiber breaks is laid again. The package carries 22 darts and 4 tip darts.
 
 | Part of the package | Prototype | Small batch (est.) | Production (est.) |
 |---|---|---|---|
@@ -112,7 +131,7 @@ The lay model plans **16 darts** on its example sector, all in the front row, 2 
 
 Darts are costed at the middle of each range. **What the lay model added to the drone:** the flow-and-lidar sensor ($42), the confirm radio ($20), 4 more packs and a second charger ($340) and a pack bag ($20), about $420 in all. A unit that already flies an ArduPilot quad can take the package without the drone and its packs: darts, tip darts, base box and wire, harness, flow sensor and confirm radio, about $1,570 in a small batch.
 
-**What solar and the fiber price changed:** solar adds about $3 a dart in a small batch, and the fiber's rise adds about $28 a tip dart. Together they put about $180 on the package, and they cut the yearly bill by two-thirds ([below](#keeping-it-up)).
+**What solar and the fiber price changed:** solar adds about $3 a dart in a small batch, and the fiber's rise adds about $28 a tip dart. Together they put about $180 on the package, and solar cuts the yearly bill ([below](#keeping-it-up)).
 
 **What the mic array changed:** four mics, an audio chip and a compass in place of one mic add about $5.50 a dart in a small batch and about $2 in production, about $145 on a small-batch package. At prototype prices it is about $18 a dart, because the audio board is ordered a few at a time. The three extra mics wake only when the first hears a drone, so the daily power budget is unchanged (est.).
 
@@ -121,51 +140,47 @@ Darts are costed at the middle of each range. **What the lay model added to the 
 </details>
 
 <details class="layer" id="keeping-it-up" markdown="block">
-<summary><span class="layer-title">Keeping it up</span><span class="layer-sub">Re-lays, solar through a Donetsk winter, repairs, and what T10 and T12 decide</span></summary>
+<summary><span class="layer-title">Keeping it up</span><span class="layer-sub">Re-lays, side panels through a Ukrainian winter, repairs, and what T10 and T12 decide</span></summary>
 
-Darts aren't recovered. Every net is re-laid when its cells run down, and darts lost to shelling are replaced. **A re-lay is about 22 darts and 7 sorties:** about 20 darts and 2.6 tip darts on average. The drone comes home, except about 0.15 times a lay, at the model's guess of 2% lost per sortie. The base box and the wire stay.
+Darts aren't recovered. Every net is re-laid when its cells run down, and darts lost to shelling are replaced. **A re-lay is about 23 darts and 8 sorties,** 2.5 of them tip darts on average. The drone comes home, except about 0.17 times a lay, at the model's guess of 2% lost per sortie. The base box and the wire stay.
 
-**Solar sets how often.** A dart listens all the time to relay its neighbours, about 105 mAh a day. A 2.4 in panel lying flat on its pod collects about that much in November and more from March to October, but only about half of it in December and two-thirds in January (PVGIS sunlight records for Donetsk oblast, 2015–2020, est.). Over November to January a dart falls about 3,200 mAh short, more than its cell holds, so the net still goes flat in midwinter. Snow, shade in tree belts and frost, when the charger must not charge, make it worse.
+**What powers the dart sets how often.** A dart listens all the time, about 91 mAh a day (data sheets, not measured). One 3,500 mAh cell lasts about 31 days and two about 62. A flat panel failed every winter in the [sun model](https://github.com/paulrenzi/tripwire/blob/main/tools/sensormodel/solar_sim.py), and a tilted one has to be aimed south, which nobody can do for a dropped dart. So the plan is four small upright panels, one on each side ([`fin_solar.py`](https://github.com/paulrenzi/tripwire/blob/main/tools/sensormodel/fin_solar.py)). In the open in eastern Ukraine they collect about 170 mAh a day in October, 56 in December and 116 in February. In half shade they fall behind from about October to February, so the plan is one re-lay a winter.
 
-| Power | Re-lays a year | Our cost at prototype (~$1,590 a re-lay) | Our cost in production (~$810 a re-lay, est.) |
+| Power | Re-lays a year | A re-lay (est.) | A year (est.) |
 |---|---|---|---|
-| **Solar, 4 winter re-lays (the plan)** | 4 | **~$6,350** | **~$3,260** |
-| Solar, 2 winter re-lays | 2 | ~$3,170 | ~$1,630 |
-| Solar and a second cell in every dart (option) | 0–1 | ~$0–1,710 | ~$0–880 |
-| No solar, 4-week cells | 13 | ~$20,600 | ~$10,600 |
-| No solar, 2-week cells | 26 | ~$41,300 | ~$21,200 |
+| **Two cells and side panels (the plan)** | 1 | ~$1,470 | **~$1,470** |
+| One cell and side panels | 2 | ~$1,340 | ~$2,670 |
+| Two cells, no panels | 6 | ~$1,320 | ~$7,940 |
+| One cell, no panels (as drawn today) | 12 | ~$1,190 | ~$14,240 |
 
-A re-lay's cost is about 22 darts, plus 0.15 of a drone (about $140 at prototype prices, $80 in production), plus about $2 of pack wear. **Repairs between re-lays** cost one dart each, about $35–40, or one tip dart, about $128, plus about $0.30 of pack wear a sortie; up to 4 darts go on one sortie ([When it breaks]({{ site.baseurl }}{% link models/line-layout.md %}#when-it-breaks)). With solar, losses to shelling are a bigger share of the bill than before.
+A re-lay's cost is about 23 darts at $37–50, fiber and a laser for 2.5 tips ($73 each), 0.17 of a drone (about $160) and about $2 of pack wear. **Repairs between re-lays** cost one dart each, about $50, or one tip dart, about $122, plus about $0.30 of pack wear a sortie; up to 4 darts go on one sortie ([When it breaks]({{ site.baseurl }}{% link models/line-layout.md %}#when-it-breaks)). At the guessed 0.5% of darts lost a day, repairs are most of the bill once darts have panels. The [forward-zone figures]({{ site.baseurl }}{% link models/line-layout.md %}#the-forward-zone-model) include them.
 
-**A second cell could end winter re-lays (an option, not in the package).** Over November to January a dart falls about 3,200 mAh short, and one 18650 holds about 2,500. A second cell and holder, about $3–5.50 a dart and 1.6 oz, doubles that to about 5,000 mAh, or about 3,500–4,000 mAh if the cells keep 70–80% of their capacity in the cold (est.). That just covers the shortfall on paper, so the net might need 0–1 winter re-lays, and the yearly bill becomes mostly darts lost to shelling, which this table doesn't price for a position. It adds about $80–145 to a package. Not yet checked: the heavier dart (4.5 oz to about 6.1 oz) in the lay model, its fit in the 3D model, and whether the margin holds through a real winter.
-
-None of this is measured. T12 now has two halves: how long a cell lasts, and how much a panel collects through a winter, with the cold-charging cutoff. It is the biggest number in the whole budget. **T10 is next:** each dart that lands upright instead of tilted saves one re-drop, and at 95% upright a lay uses about 20 darts instead of 22, about $300 a year at small-batch prices and 4 re-lays.
+None of this is measured. The panels aren't drawn, bought or fitted to the dart. T12 has two halves: how long a cell lasts, and how much a panel collects through a winter, with the cold-charging cutoff. **T10 is next:** each dart that lands upright instead of tilted saves one re-drop, and at 95% upright a lay uses about 20 darts instead of 23.
 
 </details>
 
 <details class="layer" id="guarding-a-road" markdown="block">
-<summary><span class="layer-title">Guarding a road</span><span class="layer-sub">A road's package and a year's bill, posts alone or with the fence</span></summary>
+<summary><span class="layer-title">Guarding a road</span><span class="layer-sub">Posts by hand, a fence by drone: the package and a year's bill</span></summary>
 
-From the [route model]({{ site.baseurl }}{% link models/route-guard.md %}), run on two invented 4 mi roads. Small-batch costs to us (est.). A **post** is about $49 and keeps a single mic, since it only has to hear a landing close by: the dart's board, 4 cells, a 2 ft whip, a stake and a 1 W solar panel tilted toward the sun. The drone is the position package's, with 6 more packs and 2 more charger channels so a fence goes in in a day. The fence comes home on FPV fiber: every 2 mi a **tip dart** (about $122) sends its alerts down a fiber to a post, which carries a **fiber end** (a light detector, connector and box, about $20, est.).
+From the [route model]({{ site.baseurl }}{% link models/route-guard.md %}), run on two invented 4 mi roads. Small-batch costs to us (est.). **Posts go in by hand on the lane; the fence beyond it goes in by drone.** A **post** is about $46: the dart's printed body and board, two cells and a tilted solar cap. A fence **dart** is about $50, with two cells and side panels. The drone is the position package's, with 6 more packs and 2 more charger channels so a fence goes in in a day. The fence comes home on FPV fiber: every 2 mi a **tip dart** (about $122) sends its alerts down a fiber to a post, which carries a **fiber end** (a light detector, connector and box, about $20, est.).
 
 | | Road along the front | Road toward the front |
 |---|---|---|
-| **Package:** 25 posts, 50 or 80 air-dropped darts, 9 or 11 tip darts, 5 or 7 fiber ends, 14 receivers (12 vehicles, 2 checkpoints), the outfitted drone with 12 packs and 4 charger channels | **~$6,520** | **~$7,940** |
+| **Package:** 25 posts, 50 or 80 air-dropped darts, 9 or 12 tip darts, 5 or 7 fiber ends, 14 receivers (12 vehicles, 2 checkpoints), the outfitted drone with 12 packs and 4 charger channels | **~$6,990** | **~$8,880** |
 | Cable and a hooded lamp on every post (proposed, [why]({{ site.baseurl }}{% link models/route-guard.md %}#jamming-and-a-wire-along-the-road)) | ~$800 | ~$800 |
-| One re-lay of the fence: about 46 or 76 darts (6 or 9 of them tip darts), 0.3–0.6 of a lost drone, pack wear | ~$2,550 | ~$4,140 |
-| **A year with solar, 4 winter re-lays:** no post cell swaps, repairs between re-lays and cut fibers | **~$20,100** | **~$29,600** |
-| A year with solar, 2 winter re-lays | ~$15,000 | ~$21,300 |
-| A year without solar, four-week cells: 13 re-lays, post cells every 16 weeks | ~$46,400 | ~$70,200 |
-| **A mile a year with solar, 4 winter re-lays** | **~$5,000** | **~$7,300** |
-| Package at our markup: +200–300% on ours, +30% on the drone kit | ~$16,400–21,100 | ~$20,700–26,700 |
+| One re-lay of the fence: about 48 or 78 darts (6 or 9 of them tip darts), about half a lost drone, pack wear | ~$3,200 | ~$4,980 |
+| **A year, two cells and side panels:** 1 winter re-lay, repairs and cut fibers | **~$13,400** | **~$18,700** |
+| A year, two cells and no panels: 6 re-lays | ~$27,000 | ~$39,700 |
+| A year, one cell and no panels: 12 re-lays | ~$40,400 | ~$60,100 |
+| **A mile a year, two cells and side panels** | **~$3,300** | **~$4,600** |
+| Package at our markup: +200–300% on ours, +30% on the drone kit | ~$17,800–22,900 | ~$23,500–30,500 |
 
-- **Solar cut the bill by more than half.** Re-lays fall from 13 a year to 2–4, and posts stop needing cell swaps: a post's tilted 1 W panel collects about twice its daily use even in December, and its 4 cells hold about 100 days in reserve (est.).
-- **Repairs are now half the bill,** about $9,900–13,100 a year: darts and posts lost to shelling, and cut fibers. Battery life no longer dominates; losses do, and those guesses (0.5% of darts and 1% of posts a day) are now the numbers to check.
-- **The fence is 81–87% of the bill.** Lost posts are the rest.
-- **Fiber made it cheaper.** Each fiber replaces about 5 relay darts. Its price rose in 2026, but at $55–80 a mile it is still the cheaper trunk.
-- **Cut fibers are a running cost:** at a guessed 1% of days each, about 18–26 new tip darts a year, about $2,600–3,800.
-- **The drone is the hidden cost again:** at 2% lost per sortie, a re-lay loses about $270–500 of drone.
-- **Posts only,** with no fence: about $1,530 for 25 posts and 14 receivers, and about $3,800 a year, all of it posts lost (about $940 a mile). It hears drones land by the road but gives only 4–9 s of warning of a strike.
+- **Repairs are about three-quarters of the bill,** about $10,200–13,700 a year: darts and posts lost to shelling, and cut fibers. Those guesses (0.5% of darts and 1% of posts a day) are the numbers to check.
+- **The fence is 74–81% of the bill.** Lost posts are the rest.
+- **Fiber made it cheaper.** Each fiber replaces about 5 relay darts.
+- **Cut fibers are a running cost:** at a guessed 1% of days each, about 18–26 new tip darts a year, about $2,500–3,600.
+- **The drone is the hidden cost again:** at 2% lost per sortie, a re-lay loses about $380–460 of drone.
+- **Posts only,** with no fence: about $1,460 for 25 posts and 14 receivers, and about $3,500 a year, all of it posts lost (about $880 a mile). It hears drones land by the road but gives only 4–9 s of warning of a strike.
 - **Zvook's NW0** is pitched for roads at 1,300–2,000 ft spacing, which is about 11–17 sensors on 4 mi, about $9–16k before power, with no fence ([competitors]({{ site.baseurl }}{% link research/competitors.md %})).
 
 </details>
@@ -197,7 +212,7 @@ From the [route model]({{ site.baseurl }}{% link models/route-guard.md %}), run 
 
 At these markups the package is about $2,110–2,610 per position, two to three NW0s, for about a minute of warning instead of seconds. A dart at $105–160 still sells for less than one DroneAlert module. We have no figures for what any competitor's parts cost, so their margins are unknown.
 
-**A unit's first year** with solar is the package plus 3 winter re-lays, with about half a replacement drone in them: about **$17,100 at +200% and $22,000 at +300%** (small batch). If winters need only 2 re-lays (the package plus 1), about $9,900–12,500. With a second cell in every dart, if it ends winter re-lays, about $6,650–8,260 plus repairs; with one re-lay, about $10,500–13,300. Without solar, at four-week cells, about $49,000–64,000. **At these markups re-lays are most of what a unit pays**, so the second cell and T12 matter more to a buyer than they did at 50%. Quote the range, as [the competitor analysis]({{ site.baseurl }}{% link research/competitors.md %}#how-to-position) recommends.
+**A unit's first year** hasn't been repriced for the new dart. **Re-lays and repairs, not the package, are most of what a unit pays over time**, so side panels and T12 matter as much to a buyer as the price. Quote a range, as [the competitor analysis]({{ site.baseurl }}{% link research/competitors.md %}#how-to-position) recommends.
 
 **Sell like Chuyka:** a defence price without VAT with an end-user certificate, a Brave1 Market listing, then e-point eligibility.
 

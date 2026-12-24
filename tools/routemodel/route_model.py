@@ -51,18 +51,17 @@ P_LOSS_DART_DAY, P_LOSS_POST_DAY, REPAIR_DAYS = 0.005, 0.01, 1.0
 derive()
 
 # ---- costs, small batch, ours (Projected costs) ASSUME ------------------------------------------
-DART_USD, POST_USD, RX_USD = 37.5, 49.0, 22.0   # with solar and the 4-mic array: a dart's 2.4 in panel and charger ~$3, the array ~$6-8 for the old mic's $1-2; posts keep one mic; a post: the dart's board, 4 cells, a 2 ft whip, a stake and a 1 W panel (est.)
-TIP_USD = 128.0                                  # a tip dart: a dart plus ~1.2 mi of fibre at $55-80 a mile and a laser (costs.md, small batch)
+DART_USD, POST_USD, RX_USD = 49.5, 46.0, 22.0    # a dart with two cells and side panels: $43 + $6.50; a road post with two cells and its solar cap (cad/onetube, plus $5 to assemble)
+TIP_EXTRA_USD = 72.6                             # what a tip adds: 1.2 mi of fibre at $48 a mile, a spool, laser and driver $15 (costs.md)
+TIP_USD = DART_USD + TIP_EXTRA_USD
 END_USD = 20.0                                   # a fibre's end at its post: light detector, connector, box (est.)
 DRONE_USD, PACK_WEAR_USD = 850.0, 0.30
 KIT_USD = 1397.0 + 360.0 + 100.0                 # the outfitted drone, plus 6 more packs and 2 more charger channels
 RECEIVERS = 14                                   # 12 vehicles and 2 checkpoints
-POST_LIFE_X = 4.0                                # without solar, 4 cells: a post lasts 4 times as long as a dart ASSUME (T12)
-# Solar: darts run flat only in midwinter, so the fence is re-laid 2-4 times a year, not every cell life;
-# a post's tilted 1 W panel carries it through December, so posts get no scheduled cell swaps ASSUME (T12)
-YEARS = (("Solar, 4 winter re-lays", 4.0, 0.0), ("Solar, 2 winter re-lays", 2.0, 0.0),
-         ("No solar, 2-week cells", 26.0, 26.0 / POST_LIFE_X), ("No solar, 4-week cells", 13.0, 13.0 / POST_LIFE_X),
-         ("No solar, 12-week cells", 52.0 / 12, 52.0 / 12 / POST_LIFE_X))
+# How often flat cells force a whole re-lay (tools/laymodel/forward_zone.py with no losses), and the dart that goes with it.
+# A road post's tilted panel carries it through the winter in the open, so posts get no scheduled cell swaps ASSUME (T12)
+YEARS = (("Two cells and side panels", 1.0, 0.0, 49.5), ("One cell and side panels", 2.0, 0.0, 43.5),
+         ("Two cells, no panels", 6.0, 0.0, 43.0), ("One cell, no panels", 12.0, 0.0, 37.0))
 
 
 # ---- the road -------------------------------------------------------------------------------
@@ -297,11 +296,13 @@ class RouteLay(lm.Lay):
                 k -= 1
             todo = queue[:k]
             lm.LAUNCH = launch_for(self.P["posts"], todo)
-            f = lm.Flight(self.sec, lm.CAPACITY, self.sec.wind, low=self.jammed, tip=tip); nav = self.nav()
+            carried = lm.load_for(self.sec, [s["p"] for s in todo], tip)
+            f = lm.Flight(self.sec, carried, self.sec.wind, low=self.jammed, tip=tip); nav = self.nav()
             log = {"plan": [s["id"] for s in todo], "drops": [], "launch": lm.LAUNCH}
             if self.rng.random() < lm.P_DRONE_LOSS:
-                self.lost_drones += 1; log["lost"] = True; self.sorties.append((log, f)); continue
-            left, done = lm.CAPACITY, 0
+                self.lost_drones += 1; self.used += carried; self.tips_used += tip   # its darts are lost with it
+                log["lost"] = True; self.sorties.append((log, f)); continue
+            left, done = carried, 0
             for s in todo:
                 if left == 0 or not f.can_afford(s["p"]): break
                 anchor = self.resolve(s["anchor"])
@@ -600,21 +601,22 @@ def main(argv):
     carry_tips = stats["lay_tips90"] + (1 if FIBRE else 0)                      # one spare for a cut fibre
     carry_air, carry_posts = 10 * math.ceil((stats["lay_darts90"] - stats["lay_tips90"]) / 10), len(P["posts"]) + 4
     pkg = carry_air * DART_USD + carry_tips * TIP_USD + len(tips) * END_USD + carry_posts * POST_USD + RECEIVERS * RX_USD + KIT_USD
-    relay_cost = ((stats["lay_darts"] - stats["lay_tips"]) * DART_USD + stats["lay_tips"] * TIP_USD
+    relay_at = lambda usd: (stats["lay_darts"] * usd + stats["lay_tips"] * TIP_EXTRA_USD
                   + stats["lay_lost"] * DRONE_USD + stats["lay_sorties"] * PACK_WEAR_USD)
+    relay_cost = relay_at(DART_USD)
     say("package: %d air-dropped darts, %d tip darts and %d fibre ends, %d posts, %d receivers, outfitted drone with 12 packs and 4 channels: $%.0f ($%.0f a mile)"
         % (carry_air, carry_tips, len(tips), carry_posts, RECEIVERS, pkg, pkg / miles))
     say("one re-lay of the fence: $%.0f (%.0f darts, %.1f of them tip darts, %.2f drones, pack wear)" % (relay_cost, stats["lay_darts"], stats["lay_tips"], stats["lay_lost"]))
     say("| Power | Fence re-lays a year | Fence | Post cell swaps | Repairs between re-lays | A year | A mile a year |")
     say("|---|---|---|---|---|---|---|")
     yearly = {}
-    for lab, n, swaps in YEARS:
-        fence = n * relay_cost
+    for lab, n, swaps, usd in YEARS:
+        fence = n * relay_at(usd)
         posts = swaps * len(P["posts"]) * POST_USD
         lost_d = stats["air"] * P_LOSS_DART_DAY * 365; lost_p = len(P["posts"]) * P_LOSS_POST_DAY * 365
         lost_t = len(tips) * P_LOSS_DART_DAY * 365; cuts = len(tips) * P_CUT_DAY * 365   # a cut fibre: a new tip, on its own sortie
-        rep = (lost_d * DART_USD + lost_p * POST_USD + lost_d / lm.CAPACITY * (lm.P_DRONE_LOSS * DRONE_USD + PACK_WEAR_USD)
-               + lost_t * (TIP_USD - DART_USD) + cuts * (TIP_USD + lm.P_DRONE_LOSS * DRONE_USD + PACK_WEAR_USD))
+        rep = (lost_d * usd + lost_p * POST_USD + lost_d / lm.CAPACITY * (lm.P_DRONE_LOSS * DRONE_USD + PACK_WEAR_USD)
+               + lost_t * TIP_EXTRA_USD + cuts * (usd + TIP_EXTRA_USD + lm.P_DRONE_LOSS * DRONE_USD + PACK_WEAR_USD))
         tot = fence + posts + rep; yearly[lab] = tot
         say("| %s | %.1f | $%.0f | $%.0f | $%.0f | $%.0f | $%.0f |" % (lab, n, fence, posts, rep, tot, tot / miles))
     po = len(P["posts"]) * P_LOSS_POST_DAY * 365 * POST_USD
@@ -637,7 +639,7 @@ def main(argv):
                         ("The last plan: radio relay trunks", {"FIBRE": False})):
             r = case_row(cfg, kv, max(10, runs // 4), seed)
             say("| %s | %d | %d | %.1f | %.0f%% | %.1f | %.1f |" % (lab, r["posts"], r["air"], (r["posts"] + r["air"]) / miles, 100 * r["share55"], r["darts"], r["sorties"]))
-    open(os.path.join(out, "%s-summary.md" % tag), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    open(os.path.join(out, "%s-summary.md" % tag), "w", encoding="utf-8").write("\n".join(md).replace("fibre", "fiber").replace("Fibre", "Fiber") + "\n")   # US spelling on the page
 
 
 def case_row(cfg, kv, runs, seed):

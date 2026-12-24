@@ -47,7 +47,7 @@ nav_primary: 2.15
   <div class="stat"><p class="stat-num">≥ 60 s</p><p class="stat-label">warning of every drone flying in to strike, in the model; median 72–102 s</p></div>
   <div class="stat"><p class="stat-num">4–9 s</p><p class="stat-label">from posts alone, without the fence</p></div>
   <div class="stat"><p class="stat-num">14–20</p><p class="stat-label">darts and posts a mile of road</p></div>
-  <div class="stat"><p class="stat-num">$4.7–6.7k</p><p class="stat-label">a mile a year, with solar (est.)</p></div>
+  <div class="stat"><p class="stat-num">$3.3–4.6k</p><p class="stat-label">a mile a year, with panels on the darts (est.)</p></div>
 </div>
 
 ### The two alerts
@@ -57,12 +57,19 @@ nav_primary: 2.15
   <div class="vz-card"><p class="vz-card-num">Waiting</p><p>A post hears a drone close by, then nothing. Says <strong>"Drone waiting near post 17"</strong>. Stays up until a team clears it. Nothing else on sale gives this.</p></div>
 </div>
 
+### Who places what
+
+<div class="vz-cards vz-2">
+  <div class="vz-card"><p class="vz-card-num">By hand</p><p><strong>Posts, on the lane itself.</strong> People and vehicles already move there. Each post has a solar cap turned to the south</p></div>
+  <div class="vz-card"><p class="vz-card-num">By air</p><p><strong>The fence, beyond the lane.</strong> That is the <a href="{{ site.baseurl }}{% link models/line-layout.md %}#getting-it-there-nobody-walks-in">forward zone</a>. A drone launched from the road lays it, and nobody walks out to repair it</p></div>
+</div>
+
 ### What it is made of
 
 <div class="vz-cards vz-4">
-  <div class="vz-card"><p class="vz-card-num">$38</p><p><strong>Dart:</strong> four mics, a LoRa radio and a cell in a finned body, dropped point-first in the fence</p></div>
-  <div class="vz-card"><p class="vz-card-num">$128</p><p><strong>Tip dart:</strong> a dart with 1.2 mi of FPV fiber and a small laser, sending alerts to a post</p></div>
-  <div class="vz-card"><p class="vz-card-num">$49</p><p><strong>Post:</strong> a dart's board on a stake by the road, 4 cells, a tilted solar panel, a 2 ft whip</p></div>
+  <div class="vz-card"><p class="vz-card-num">$50</p><p><strong>Dart:</strong> a mic, a LoRa radio, two cells and small side panels in a finned body, dropped point-first in the fence (est.)</p></div>
+  <div class="vz-card"><p class="vz-card-num">$122</p><p><strong>Tip dart:</strong> a dart with 1.2 mi of FPV fiber and a small laser, sending alerts to a post (est.)</p></div>
+  <div class="vz-card"><p class="vz-card-num">$46</p><p><strong>Post:</strong> the same printed body with a tilted solar cap and two cells, pushed in by the road (est.)</p></div>
   <div class="vz-card"><p class="vz-card-num">Listen only</p><p><strong>Receivers</strong> in every vehicle and at checkpoints only listen, so a truck gives nothing away</p></div>
 </div>
 
@@ -109,9 +116,9 @@ A net in front of a position protects people who are a few yards from a dugout, 
 <details class="layer" id="the-parts" markdown="block">
 <summary><span class="layer-title">The parts</span><span class="layer-sub">Darts, tip darts, posts, what each is connected to, and where alerts go</span></summary>
 
-- **A dart** is a small listening sensor: four microphones on its fins that hear drone motors and take a bearing, a LoRa radio and one battery cell, in a finned body dropped from a drone so it sticks point-first in the ground ([dart model]({{ site.baseurl }}{% link build-3d.md %}#why-it-should-fall-point-first)). It only says "I heard a drone", and its neighbours relay that along the row. A small solar panel on its head keeps the cell topped up from March to October. About $32.
-- **A tip dart** is a dart with a spool of FPV fiber, about 1.2 mi, and a small laser. It is dropped first, paying the fiber out from a post, and sends every alert it hears or is passed home as light. About $128, most of it fiber.
-- **A post** is a dart's board on a stake, set in by hand from a vehicle at night, 40 ft off the road and at most 1,100 ft apart: about 5 a mile. It has 4 cells instead of 1 and a 1 W solar panel tilted toward the sun, so it should run through winter without a cell swap, and a 2 ft whip antenna, so its radio should reach about 2,500 ft, past the next post (est., T9, T12). About $49.
+- **A dart** is a small listening sensor: one microphone that hears drone motors, a LoRa radio and two battery cells, in a finned body dropped from a drone so it sticks point-first in the ground ([dart model]({{ site.baseurl }}{% link build-3d.md %}#why-it-should-fall-point-first)). It only says "I heard a drone", and its neighbours relay that along the row. Small solar panels on its sides keep the cells topped up from about February to October. About $50 (est.).
+- **A tip dart** is a dart with a spool of FPV fiber, about 1.2 mi, and a small laser. It is dropped first, paying the fiber out from a post, and sends every alert it hears or is passed home as light. About $122, half of it fiber.
+- **A post** is the dart's printed body with a [solar cap]({{ site.baseurl }}/cad/onetube/) in place of the fins, set in by hand from a vehicle at night, 40 ft off the road and at most 1,100 ft apart: about 5 a mile. It has two cells and a panel tilted toward the sun, so in the open it should run through winter without a cell swap. With a 2 ft whip antenna its radio should reach about 2,500 ft, past the next post (est., T9, T12). About $46.
 - **What a post is connected to:** its neighbour posts, by radio and, as proposed, by a twisted-pair cable along the verge ([below](#jamming-and-a-wire-along-the-road)); and, at 5–7 of a road's 21 posts, a tip dart's fiber. Nothing else: no mains power, no network.
 - **Where the alerts go:** there is no central box. Every post repeats every alert along the whole road, so anything listening anywhere on it hears all of it. Each vehicle carries a receiver that never transmits. Each checkpoint has one wired to a phone, tablet or laptop that shows the road's map and which stretches are hot. A laptop sees the whole road from a checkpoint within radio reach of the end post, or plugged into the end of the cable. Anywhere further back needs a link this page doesn't design. To put the alert on the phones and radios troops already carry, see [Partners for the alert]({{ site.baseurl }}{% link research/partners.md %}).
 
@@ -124,9 +131,9 @@ A net in front of a position protects people who are a few yards from a dugout, 
 - **The fence gives the minute.** In the model, every drone flying in to strike the road, from anywhere within 60° of the enemy, is heard at least 60 s before it can reach the road; the median is 72–102 s. Posts alone give 4–9 s.
 - **The posts catch drones landing to wait.** Every landing within 300 ft of the road is heard, about 340 ft from the post that hears it loudest. The alert, "drone waiting near post 17", stays up until someone clears it.
 - **How many:** 21 posts and 35–58 darts for 4 mi of road, **about 14–20 a mile**. A road running toward the front costs more than one running along it, because the fence has to wrap both sides and the forward end. Fiber took out the 25–35 relay darts the radio trunks needed.
-- **What it costs us:** a package of about **$6,500–7,900**, then about **$20–30k a year** with solar, **$5,000–7,300 a mile**. Without solar, at four-week cells, it would be $46–70k. Posts alone cost about $1,500 and $3,800 a year; they find landings but give no minute.
+- **What it costs us:** a package of about **$7,000–8,900**, then about **$13–19k a year**, **$3,300–4,600 a mile**, with two cells and side panels in every dart. With one cell and no panel it would be $40–60k a year. Posts alone cost about $1,460 and $3,500 a year; they find landings but give no minute.
 - **Jamming: the trucks' own jammers are the threat, and a wire answers it.** A truck's jammer deafens its own receiver and the posts near it, so a radio-only guard tells a jamming truck nothing on the move. Posts on a cable along the verge, each with a hooded lamp facing the road, keep the warning in the model (100% of tracks with a minute) for about $200 a mile more (est.). In the worst case for jamming, the truck's jammer reaches the fence too, and the fibers only partly save it.
-- **Against nets and the rest: lead with the posts.** At about $940 a mile a year they hear what nothing else on sale does, a fiber-optic FPV landing to wait. With solar the fence costs less than netting the road for its first 5–16 years, but it only warns; it pays where roads won't be netted, or where trucks have cover to reach in a minute ([comparison](#against-whats-already-on-roads)).
+- **Against nets and the rest: lead with the posts.** At about $880 a mile a year they hear what nothing else on sale does, a fiber-optic FPV landing to wait. With panels the fence costs less than netting the road for its first 6–19 years, but it only warns; it pays where roads won't be netted, or where trucks have cover to reach in a minute ([comparison](#against-whats-already-on-roads)).
 - **What it misses:** drones parked before it was laid, drones carried in on foot, and landings more than about 600 ft from the road. Our own drone crews, who live in this strip, are a risk worse here than at a position.
 
 1. TOC
@@ -186,7 +193,7 @@ Every drone flies straight at 60 mph toward a point on the road, from 7.5 mi out
 - **One dead dart or post costs little.** The worst single loss leaves 98% of tracks with a minute.
 - **One cut fiber costs nothing in the model.** Its tip still relays by radio along the fence to the next tip, so 100% of tracks keep a minute.
 - **Between repairs**, assuming each dart is lost 0.5% of days, each post 1% and each fiber is cut 1% (shelling, traffic, scavenging: guesses), and the daily roll call or the fiber's heartbeat finds a loss within a day: about one node is down at a time. Tracks with a minute average 100%, 83–98% on the worst day sampled (on the road toward the front, a tip and a dart six places along from it down on the same day); landings heard average 99%.
-- **Laying the fence, GPS jammed, every dart confirmed,** 200 lays: about 46 darts and 18 sorties for the road along the front, 76 darts and 28 sorties for the road toward it, 6–9 of them tip darts. On radio trunks it was 77–119 darts and 23–35 sorties. The planned net is whole after 100% of lays.
+- **Laying the fence, GPS jammed, every dart confirmed,** 200 lays: about 48 darts and 19 sorties for the road along the front, 78 darts and 29 sorties for the road toward it, 6–9 of them tip darts. On radio trunks it is 79–123 darts and 24–36 sorties. The planned net is whole after 100% of lays.
 
 **If the planning numbers are wrong, the fix is more darts,** as on the position net (per mile, posts and darts):
 
@@ -236,31 +243,31 @@ A fiber costs no extra darts, since its tip is a fence dart, so fewer fibers sav
 
 - **Posts go in by hand,** from a vehicle at night: 21 stops on a 4 mi road, each post checked with a handheld receiver before the crew moves on. That puts a crew on the shoulder of the road it is guarding. Verges are often mined.
 - **The fence goes in by drone,** with the [lay model's]({{ site.baseurl }}{% link models/line-layout.md %}#laying-the-net) loop: the drone drops 4 darts a sortie and confirms every dart by hearing its neighbour relay it. **Tips go first,** each as the first drop of its own sortie: the crew ties the fiber off at its post, the drone pays it out on the way to the fence, and the tip's heartbeat at the post confirms it. A tip whose fiber breaks is laid again with a new fiber. So every fence dart has a way home before the next one lands.
-- **It is a day's work with more packs.** The road toward the front takes about 5.1 h of flying and charging with 12 packs and a 4-channel charger, 11.7 h with the position package's 6 packs and 2 channels; the road along the front 3.1 h or 6.5 h. With GPS jammed it is a daylight job, so the larger kit is the difference between one day and two on the longer fence.
-- **The fence is re-laid when its cells run down,** which with solar should happen only in midwinter, 2–4 times a year. Posts aren't re-visited for cells; their tilted panels should carry them through December (T12).
+- **It is a day's work with more packs.** The road toward the front takes about 5.2 h of flying and charging with 12 packs and a 4-channel charger, 12.0 h with the position package's 6 packs and 2 channels; the road along the front 3.2 h or 7.2 h. With GPS jammed it is a daylight job, so the larger kit is the difference between one day and two on the longer fence.
+- **The fence is re-laid when its cells run down,** which with two cells and side panels should happen about once a winter. Posts aren't re-visited for cells; in the open, their tilted panels should carry them through December (T12).
 
 </details>
 
 <details class="layer" id="cost" markdown="block">
-<summary><span class="layer-title">Cost</span><span class="layer-sub">Package, re-lays and a year, with and without solar</span></summary>
+<summary><span class="layer-title">Cost</span><span class="layer-sub">Package, re-lays and a year, with and without panels</span></summary>
 
-Small-batch cost to us, from [Projected costs]({{ site.baseurl }}{% link costs.md %}#guarding-a-road). A post is about $49 (est.): the dart's board, 4 cells, a 2 ft whip, a stake and a 1 W solar panel.
+Small-batch cost to us (est.), from [Projected costs]({{ site.baseurl }}{% link costs.md %}#guarding-a-road). A dart with two cells and side panels is about $50, a tip dart $122 and a post $46.
 
 | | Along the front | Toward the front |
 |---|---|---|
-| **Package:** 25 posts, 50 or 80 darts, 9 or 11 tip darts and a fiber end at each fiber's post, 14 receivers (12 vehicles, 2 checkpoints), the outfitted drone with 12 packs and 4 charger channels | **~$6,520** | **~$7,940** |
-| One re-lay of the fence: about 46 or 76 darts (6 or 9 of them tip darts), about 0.3–0.6 of a lost drone, pack wear | ~$2,550 | ~$4,140 |
-| **A year with solar, 4 winter re-lays:** repairs between re-lays, cut fibers, no post cell swaps | **~$20,100** | **~$29,600** |
-| A year with solar, 2 winter re-lays | ~$15,000 | ~$21,300 |
-| A year without solar, four-week cells: 13 re-lays, post cells every 16 weeks | ~$46,400 | ~$70,200 |
-| A year without solar, two-week cells | ~$82,900 | ~$127,300 |
-| **A mile a year with solar, 4 winter re-lays** | **~$5,000** | **~$7,300** |
+| **Package:** 25 posts, 50 or 80 darts, 9 or 12 tip darts and a fiber end at each fiber's post, 14 receivers (12 vehicles, 2 checkpoints), the outfitted drone with 12 packs and 4 charger channels | **~$6,990** | **~$8,880** |
+| One re-lay of the fence: about 48 or 78 darts (6 or 9 of them tip darts), about half a lost drone, pack wear | ~$3,200 | ~$4,980 |
+| **A year, two cells and side panels:** 1 winter re-lay, repairs, cut fibers, no post cell swaps | **~$13,400** | **~$18,700** |
+| A year, one cell and side panels: 2 re-lays | ~$15,500 | ~$21,900 |
+| A year, two cells and no panels: 6 re-lays | ~$27,000 | ~$39,700 |
+| A year, one cell and no panels: 12 re-lays | ~$40,400 | ~$60,100 |
+| **A mile a year, two cells and side panels** | **~$3,300** | **~$4,600** |
 
-- **Solar halves the bill.** Without it, battery life set the bill: re-lays were 70–76% of a year at four-week cells. With it, re-lays are a third to a half, and **repairs are the other half**: darts and posts lost to shelling and cut fibers, about $9,900–13,100 a year. Those loss rates are guesses, and now the ones that matter most.
-- **Fiber made it cheaper.** A tip dart costs about $128 against a dart's $38, but each fiber replaces about 5 relay darts, and fewer darts means fewer sorties and fewer lost drones.
-- **Cut fibers are a running cost:** at the guessed 1% of days each, about 18–26 new tips a year, each on its own sortie, about $2,600–3,800.
-- **The drone is the hidden cost again.** At the guessed 2% lost per sortie, a re-lay loses about 0.3–0.6 drones, about $270–500.
-- **Posts only:** about $1,500 for 25 posts and 14 receivers, and about $3,800 a year, all of it posts lost; solar ends the cell swaps, and with them most of the night stops on a mined verge. No drone is needed. It finds landings by the road but gives 4–9 s of warning of a strike.
+- **Panels cut the bill by two-thirds.** Without them, flat cells set the bill. With them, **repairs are about three-quarters of it**: darts and posts lost to shelling and cut fibers, about $10,200–13,700 a year. Those loss rates are guesses, and now the ones that matter most.
+- **Fiber made it cheaper.** A tip dart costs about $122 against a dart's $50, but each fiber replaces about 5 relay darts, and fewer darts means fewer sorties and fewer lost drones.
+- **Cut fibers are a running cost:** at the guessed 1% of days each, about 18–26 new tips a year, each on its own sortie, about $2,500–3,600.
+- **The drone is the hidden cost again.** At the guessed 2% lost per sortie, a re-lay loses about half a drone, about $380–460.
+- **Posts only:** about $1,460 for 25 posts and 14 receivers, and about $3,500 a year, all of it posts lost; solar ends the cell swaps, and with them most of the night stops on a mined verge. No drone is needed. It finds landings by the road but gives 4–9 s of warning of a strike.
 - **The cable and lamps** add about $800 a road ([above](#jamming-and-a-wire-along-the-road)). Repairs to cuts are not costed.
 
 </details>
@@ -268,12 +275,12 @@ Small-batch cost to us, from [Projected costs]({{ site.baseurl }}{% link costs.m
 <details class="layer" id="against-whats-already-on-roads" markdown="block">
 <summary><span class="layer-title">Against what's already on roads</span><span class="layer-sub">Nets, guns, jammers and detectors compared</span></summary>
 
-**Lead with the posts. Add the fence only where the minute will be used.** The posts do a job nothing on sale does cheaply. With solar the fence costs less than netting the road for its first 5–16 years, but a net stops drones and the fence only warns. It earns its place on roads that won't be netted, roads that matter for a few weeks, or roads with somewhere to go when the alert comes. Per mile, small-batch costs to us (est.); labour isn't costed:
+**Lead with the posts. Add the fence only where the minute will be used.** The posts do a job nothing on sale does cheaply. With panels the fence costs less than netting the road for its first 6–19 years, but a net stops drones and the fence only warns. It earns its place on roads that won't be netted, roads that matter for a few weeks, or roads with somewhere to go when the alert comes. Per mile, small-batch costs to us (est.); labour isn't costed:
 
 | Option | To set up, a mile | A year, a mile | Against a fiber-optic FPV |
 |---|---|---|---|
-| **Our posts alone** | **~$380** | **~$940** | Hear a drone land to wait. 4–9 s of warning of a strike |
-| **Our full guard,** posts and fiber fence | ~$1,630–1,970 | **~$5,000–7,300** with solar; ~$3,800–5,300 if winters need only 2 re-lays; ~$11,600–17,400 without solar at four-week cells | A minute's warning of every drone flying in, and the landings |
+| **Our posts alone** | **~$360** | **~$880** | Hear a drone land to wait. 4–9 s of warning of a strike |
+| **Our full guard,** posts and fiber fence | ~$1,750–2,200 | **~$3,300–4,600** with two cells and side panels; ~$6,800–9,800 with two cells and no panels; ~$10,100–14,900 with one cell and no panels | A minute's warning of every drone flying in, and the landings |
 | Zvook NW0 posts, wired | ~$2,300–4,000 plus power | not known | The posts' job, at about 10–20 times the price a sensor. No minute |
 | Net tunnels | **~$29,000–64,000** ($18–40k a km in Kherson) | repairs, not known | Stop many strikes with nobody doing anything. But fiber-optic FPVs fly under them and waiting drones hide under them |
 | Interceptor drones | – | ~$1,000–3,000 a shot | Need something to cue them. Nothing found on fiber-optic FPVs specifically |
@@ -284,13 +291,13 @@ Sources: nets, ~1.8 million UAH a km ([Most.ks.ua](https://most.ks.ua/en/news/ur
 **The posts: worth it wherever fiber-optic FPVs hunt a road.**
 
 - Nothing else on sale hears a fiber-optic FPV land by the road and wait, the tactic these drones are now known for ([Trench Art](https://www.trenchart.us/p/russias-best-drones-lie-in-wait-beside)).
-- At about $940 a mile a year they cost about one truck a road every three years.
-- **Zvook already pitches acoustic sensors for roads,** NW0 networks "protecting… logistics routes" 400–600 m (about 1,300–2,000 ft) apart, over Ethernet, fiber, twisted pair, LTE or LoRa ([Militarnyi](https://militarnyi.com/en/news/ukraine-develops-acoustic-detector-for-fpv-drones/), [dev.ua](https://dev.ua/en/news/ukrainska-kompaniia-zvook-stvoryla-akustychnyi-sensor-dlia-vyiavlennia-fpv-droniv-za-zvukom-1769187556)). That is the posts, wired, at about $834–950 a sensor against our $49. It is the direct rival on the road.
+- At about $880 a mile a year they cost about one truck a road every three years.
+- **Zvook already pitches acoustic sensors for roads,** NW0 networks "protecting… logistics routes" 400–600 m (about 1,300–2,000 ft) apart, over Ethernet, fiber, twisted pair, LTE or LoRa ([Militarnyi](https://militarnyi.com/en/news/ukraine-develops-acoustic-detector-for-fpv-drones/), [dev.ua](https://dev.ua/en/news/ukrainska-kompaniia-zvook-stvoryla-akustychnyi-sensor-dlia-vyiavlennia-fpv-droniv-za-zvukom-1769187556)). That is the posts, wired, at about $834–950 a sensor against our $46. It is the direct rival on the road.
 - **Unproven:** whether a post tells a landing from a drone flying out of earshot (T20), and who sets posts on a mined verge.
 
 **The fence: cheaper than a net for years, but not a net.**
 
-- It is 81–87% of the guard's bill, about $4,100–6,400 a mile a year with solar. A net costs $29,000–64,000 a mile once, so it pays back against the fence in about 5–16 years, sooner if its repairs are cheap. Solar made the fence the cheaper choice for a road needed only a few years.
+- It is 74–81% of the guard's bill, about $2,500–3,800 a mile a year with panels. A net costs $29,000–64,000 a mile once, so it pays back against the full guard in about 6–19 years, sooner if its repairs are cheap. Panels made the fence the cheaper choice for a road needed only a few years.
 - A net protects without anyone acting on anything. The minute only counts if drivers hold, drive out of the hot stretch or reach cover.
 - **Where the fence wins:**
   - **Roads that won't be netted.** Fiber-optic FPVs now reach 12–30 mi, and the whole netting programme is about 2,500 mi of road. There are far more roads inside that reach than that.
@@ -299,12 +306,12 @@ Sources: nets, ~1.8 million UAH a km ([Most.ks.ua](https://most.ks.ua/en/news/ur
 - **What sets its value is what is built round it:** holding points, cover every half mile (a minute at 30 mph), or an interceptor team the alert can cue. Without them the minute buys a "don't go yet", and little more.
 - **Russia's roadside "traffic lights"** already sell that "don't go yet" call ([Espreso](https://global.espreso.tv/russia-ukraine-war-russia-installs-traffic-lights-to-counter-ukrainian-fpv-drones)). Someone already pays for the job.
 
-**Break-even, roughly:** with solar the full guard has to save about one truck every 1.5–2 miles a year, if a used pickup costs about $10k (a guess). The posts alone have to save about one a road every three years. No count of trucks lost per mile of road was found, so whether a given road clears that bar is a judgment.
+**Break-even, roughly:** with panels the full guard has to save about one truck every 2–3 miles a year, if a used pickup costs about $10k (a guess). The posts alone have to save about one a road every three years. No count of trucks lost per mile of road was found, so whether a given road clears that bar is a judgment.
 
 **What would break the case:**
 
-- **Solar failing in winter (T12).** If panels are buried in snow or shaded, the guard falls back toward four-week cells, $10.7–15.9k a mile a year, and two-week cells would put it at $19–29k: the price of a net, without its armour.
-- **Losses higher than guessed.** With solar, repairs are half the bill, so twice the losses to shelling means about half as much again on the year.
+- **Solar failing in winter (T12).** If panels are buried in snow or shaded, the guard falls back toward two cells with no panels, $6,800–9,800 a mile a year.
+- **Losses higher than guessed.** With panels, repairs are about three-quarters of the bill, so twice the losses means about three-quarters as much again on the year.
 - **Labour**, not in the model: a drone crew spends about 3–5 h of flying and charging per 4 mi road on each re-lay, and posts go in by hand on mined verges.
 - **The minute going unused (T18).** Then the fence is worth close to nothing. The posts don't depend on it.
 
@@ -339,6 +346,6 @@ Sources: nets, ~1.8 million UAH a km ([Most.ks.ua](https://most.ks.ua/en/news/ur
 - **T19 with a vehicle jammer,** as well as a trench jammer, and at range: how far from a jammer does a post or a dart still receive? That number decides whether the fence works beside a jamming convoy.
 - **A lamp drivers can see and drones can't:** how well does a hood hide it from above?
 - **T18 with drivers and medics:** would they hold or stop on a "hot" board, and how far from the road do waiting drones actually land?
-- T11 and T12 decide the count and the bill, as for the position net. T12 now includes a winter of solar harvest, on a dart's flat panel and on a post's tilted one.
+- T11 and T12 decide the count and the bill, as for the position net. T12 now includes a winter of solar harvest, on a dart's side panels and on a post's tilted one.
 
 </details>
