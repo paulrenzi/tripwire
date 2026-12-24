@@ -8,7 +8,7 @@ changes; don't append dated sections. The site doesn't publish it (`docs/` is ex
 Design and plan: `build-software.md` (the I1/I1a/I2/I3 specs) and `build-software-plan.md`
 (the phases). Hardware: `cad/onetube/README.md` is current. `build-hardware.md`,
 `build-3d.md`, `costs.md` and the `models/` pages still describe the older design, and none of them is
-on the kill-zone basis yet (section 3).
+on the forward-zone basis yet (section 3).
 
 ## 1. Repos
 
@@ -211,23 +211,27 @@ replaces these numbers when it exists.
   ahead was reached (15 of 20 failures traced). Two costs ~1.5× the transmissions for
   +7 to +19 points of delivery.
 
-### The kill zone: nothing goes in by hand (Paul, 2026-12-24)
+### The forward zone: nothing goes in by hand (Paul, 2026-12-24)
 
-🔑 **The rule, in Paul's words:** "the darts are great, and can use the same cheap fiber optics as the drones they are protecting troops from. However, outside supply
-lanes where troops can place things by hand, when it's the "kill zone" which is one of the most dangerous for troop movement, placing them by hand may be foolish, so we
-need to model on that basis."
+**Forward zone** means the strip on both sides of the front line where drones watch the ground and strike anything that moves, so people can't safely walk in.
+Public reporting, the sources below and our older site pages call it the "kill zone". It is the same place. A **dart** is our listening post with fins in place
+of the solar panel, so a drone can drop it and it stands in the ground. It holds a mic, a radio, a battery and sometimes a fiber link. It listens and warns.
+
+🔑 **The rule (Paul, 2026-12-24, reworded from his message):** the darts are great, and can use the same cheap fiber optics as the drones they protect troops from.
+But outside the supply lanes, where troops can place things by hand, is the forward zone, one of the most dangerous places for troops to move. Placing darts by
+hand there may be foolish, so model on that basis.
 
 - **Supply lanes:** road posts with a solar cap, pushed in by hand. People already move there.
-- **Kill zone:** darts only, laid from the air or by a ground robot. Nobody walks in to place, aim, repair or re-battery one, and nobody carries darts forward to a launch point.
+- **Forward zone:** darts only, laid from the air or by a ground robot. Nobody walks in to place, aim, repair or re-battery one, and nobody carries darts forward to a launch point.
 - 🛑 **No model or page is on this basis yet.** Only the reading below is done. `tools/laymodel`, `tools/routemodel`, `models/line-layout.md`, `models/route-guard.md`,
-  `costs.md` and the kill zone depth on `research/field-conditions.md` (3.1–6.2 mi, from December 2025) all predate it.
+  `costs.md` and the forward zone depth on `research/field-conditions.md` (3.1–6.2 mi, from December 2025) all predate it.
 
 **What public sources say** (read 2026-12-24). The pages are saved on Paul's PC in `tw-audio/step1/kz/src`; `kz/txt.py <page> <pattern>` prints the matching lines.
 "Summary only" means a search summary, with the page itself not read.
 
 | Question | What was found | Source |
 |---|---|---|
-| How deep is the kill zone? | 15.5 mi on both sides of the front line (May 2026) | Ukraine's drone forces commander, [Ukrainska Pravda](https://www.pravda.com.ua/eng/news/2026/05/14/8034645/) |
+| How deep is the forward zone? | 15.5 mi on both sides of the front line (May 2026) | Ukraine's drone forces commander, [Ukrainska Pravda](https://www.pravda.com.ua/eng/news/2026/05/14/8034645/) |
 | | Crossed on foot for at least 9.3 mi on the most active sections; supply is hard out to 12.4 mi | A brigade commander, [RBC-Ukraine](https://newsukraine.rbc.ua/news/ukraine-s-frontline-kill-zone-expands-to-1786615823.html) |
 | | 9.3–12.4 mi into Ukrainian-held ground, 6.2–18.6 mi on the Russian side. Convoys can't move safely within 3.1 mi of the front | [EPIK](https://epik.eu/publication/robots-take-risk/) |
 | | Soldiers have walked as far as 15 mi to reach or leave a position | [War on the Rocks](https://warontherocks.com/ukraines-ground-robots-and-the-economics-of-survival/) |
@@ -247,9 +251,9 @@ need to model on that basis."
 **Where today's models break on this basis.** A reading of the models, not a result, and Paul hasn't seen this list.
 
 1. **Darts still have to reach the launch point.** `lay_model.py` launches a small quad (X500) from beside the unit, about a mile behind the row, in several short
-   flights. Every lay needs about 22 darts, battery packs and a crew at that spot, which is 9 miles or more inside the kill zone. Carrying them there is the hand step.
+   flights. Every lay needs about 22 darts, battery packs and a crew at that spot, which is 9 miles or more inside the forward zone. Carrying them there is the hand step.
    Compare: a heavy drone from the rear carrying a whole row in one or two flights; darts riding forward on a supply robot or supply drone that is going anyway.
-2. **The new dart has no solar panel.** One cell lasts 31 days, two last 62 (model). So a kill-zone row is laid again about 12 or 6 times a year. The 4 winter re-lays on
+2. **The new dart has no solar panel.** One cell lasts 31 days, two last 62 (model). So a forward-zone row is laid again about 12 or 6 times a year. The 4 winter re-lays on
    `costs.md` belong to the older dart, which had a panel. Its "without solar" row, 13 re-lays a year, is the nearer one. Compare a small panel on the fin cap.
 3. **Fiber home is either much longer or ends at the front.** The model runs 1.2 mi of fiber from each tip dart to a base box staked by hand at the launch point. To a
    position at the front it stays about 1.2 mi, but someone there sets up the box. To the rear it is 9.3–15.5 mi: about $450–750 a run at $48 a mile, and a 2–5 lb spool
@@ -264,7 +268,7 @@ need to model on that basis."
 9. **Fix `lay_model.py` first:** the load-weight bug, and `DART_G = 128` (the old 4.5 oz dart; the new one is 6.4–8.1 oz).
 
 **What the model should report**, for each way of laying: cost per mile of front per year, darts and flights per year, drones lost per year, and hours people spend
-exposed in the kill zone, which should be zero. Mark every assumed number as assumed.
+exposed in the forward zone, which should be zero. Mark every assumed number as assumed.
 
 ### The detector must be replaced
 
@@ -620,11 +624,11 @@ near 37 mph. Model and test on those first. What we hold of one in flight, and h
 
 - Two-post rule, a detector small enough for the $35 post, and the Wi-Fi recorder (2026-12-24, section 3). None has run on a real board.
 
-- **Kill zone (Paul, 2026-12-24): nothing goes in by hand.** Public sources read and the gaps in the laying and cost models listed (section 3).
+- **Forward zone (Paul, 2026-12-24): nothing goes in by hand.** Public sources read and the gaps in the laying and cost models listed (section 3).
   No model or page has changed for it.
 
 **Open, in this order**
-1. **Model the kill zone with nothing placed by hand** (section 3, "The kill zone"). It needs no hardware. Fix `lay_model.py` first, compare the ways of
+1. **Model the forward zone with nothing placed by hand** (section 3, "The forward zone"). It needs no hardware. Fix `lay_model.py` first, compare the ways of
    laying, then put the result on the line layout, road guard, cost and field-conditions pages.
 2. **Bench test the mic and board** (Paul, `tools/weekend/bench.html`), then record a week of ordinary outdoor sound with the Wi-Fi recorder.
    Nothing the detector has heard was recorded with our mic, so this is the biggest unknown and costs nothing new.
