@@ -1,6 +1,7 @@
 ---
 title: The new post and dart
 nav_primary: 1.9
+permalink: /cad/onetube/
 ---
 
 # One printed body: solar road post, dart and rack
