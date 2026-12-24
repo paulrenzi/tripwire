@@ -1,0 +1,18 @@
+##### held out: ariel   (8,633 weights, 85 s, outdoor hours 17 train / 6 to set the line / 7 test, seed 0)
+ strict (0 in setting-up hours): false alarms on other days 0 in 7.0 h [0, 0, 0, 0, 0, 0, 0] | other sounds 1.1% | ITU real flights noticed 22/35, 37% of the time, ITU background 0.3%
+ loose (2 an hour in setting-up hours): false alarms on other days 70 in 7.0 h [7, 5, 11, 1, 19, 15, 12] | other sounds 3.8% | ITU real flights noticed 27/35, 64% of the time, ITU background 6.8%
+   REAL ariel strict:
+      drone  DJIMIC2             27.1 min: noticed in 56% of 10 s stretches; clearly audible 27% of the time, and flagged 58% of that
+      drone  GalaxyJ5            30.7 min: noticed in 52% of 10 s stretches; clearly audible 17% of the time, and flagged 53% of that
+      none   DJIMIC2             24.3 min: 1 alarms, 1% of 10 s stretches
+      none   GalaxyJ5            13.2 min: 2 alarms, 2% of 10 s stretches
+   REAL ariel loose:
+      drone  DJIMIC2             27.1 min: noticed in 81% of 10 s stretches; clearly audible 27% of the time, and flagged 83% of that
+      drone  GalaxyJ5            30.7 min: noticed in 71% of 10 s stretches; clearly audible 17% of the time, and flagged 79% of that
+      none   DJIMIC2             24.3 min: 7 alarms, 5% of 10 s stretches
+      none   GalaxyJ5            13.2 min: 4 alarms, 4% of 10 s stretches
+   Lund 07_manual_far: 0-250 ft 34%/82%  250-500 ft 5%/67%  500-1000 ft 0%/5%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 29%/87%  250-500 ft 9%/39%  500-1000 ft 0%/10%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 20%/51%  250-500 ft 27%/53%
+   test hours: 20170325:0 20170325:0 20170506:0 20170610:0 20170610:0 20170805:0 20170805:0
+   SIZE: 8,633 weights, 3.91 million multiplies per 2 s window, largest layer needs 93 KB at one byte each

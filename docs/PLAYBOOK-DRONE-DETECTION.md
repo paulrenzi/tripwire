@@ -334,8 +334,16 @@ open_fail (tampering), tx (the nonce state machine) and replay. The test also as
   in 6 drone playbacks and 0 in 8 background runs. It was awake throughout (2,169 mic-level messages). The
   link was Wi-Fi, so **the radio is still untested**.
 - Printed road post and dart drawn, and battery, solar and detector scored in models.
+- Small spectrogram net trained on public recordings (`tools/detector/cnn30.py`, results in
+  `tools/detector/runs/`). On drones and days it never heard: a ten-inch FPV noticed in 12 of 13
+  recordings, and 3 false alarms in 30 outdoor hours (about 17 a week per post; the goal is under 1).
+  The recordings are on Paul's PC, outside git; `_handoff/2026-12-23-detector-data-fiber-focus.md`
+  lists them and what to do next.
 
 **Nothing from the new design has been printed, dropped, flown or left outside.**
+
+**Main target (Paul, 2026-12-23): fiber-optic FPVs.** They are mostly heavy 10–13 inch quads cruising
+near 37 mph. Model and test on those first. Verified recordings of one in flight total under a minute.
 
 **Open, in this order**
 1. Record a real FPV outdoors, plus days of ordinary outdoor sound, with this mic in this body.

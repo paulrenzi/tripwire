@@ -1,0 +1,14 @@
+##### held out: all_saarmets   (8,633 weights, 89 s, outdoor hours 13 train / 9 to set the line / 8 test, seed 3)
+ strict (0 in setting-up hours): false alarms on other days 0 in 8.0 h [0, 0, 0, 0, 0, 0, 0, 0] | other sounds 0.2% | ITU real flights noticed 20/35, 32% of the time, ITU background 0.0%
+   saar5   lead 30/40/50 at 0 ft 0%/33%/41%   150 ft 0%/22%/37%   300 ft 0%/4%/37%   500 ft 0%/0%/19%   800 ft 0%/4%/22%   (n=28)
+   saar72  lead 30/40/50 at 0 ft 32%/72%/84%   150 ft 20%/64%/80%   300 ft 4%/44%/84%   500 ft 0%/20%/72%   800 ft 4%/8%/64%   (n=28)
+   saar73  lead 30/40/50 at 0 ft 18%/68%/75%   150 ft 4%/61%/64%   300 ft 4%/29%/71%   500 ft 0%/14%/71%   800 ft 4%/11%/61%   (n=28)
+ loose (2 an hour in setting-up hours): false alarms on other days 5 in 8.0 h [0, 4, 1, 0, 0, 0, 0, 0] | other sounds 2.0% | ITU real flights noticed 31/35, 63% of the time, ITU background 2.2%
+   saar5   lead 30/40/50 at 0 ft 15%/52%/67%   150 ft 0%/48%/70%   300 ft 15%/33%/67%   500 ft 11%/30%/56%   800 ft 4%/7%/37%   (n=28)
+   saar72  lead 30/40/50 at 0 ft 80%/92%/100%   150 ft 44%/100%/96%   300 ft 16%/72%/96%   500 ft 4%/48%/92%   800 ft 4%/24%/88%   (n=28)
+   saar73  lead 30/40/50 at 0 ft 57%/86%/96%   150 ft 46%/82%/93%   300 ft 11%/71%/89%   500 ft 4%/43%/86%   800 ft 14%/14%/79%   (n=28)
+   Lund 07_manual_far: 0-250 ft 17%/60%  250-500 ft 0%/32%  500-1000 ft 0%/2%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 3%/32%  250-500 ft 1%/20%  500-1000 ft 0%/1%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 3%/32%  250-500 ft 12%/45%
+   test hours: 20170225:0 20170225:0 20170401:0 20170401:0 20170513:0 20170513:0 20170617:0 20170617:0
+   SIZE: 8,633 weights, 3.91 million multiplies per 2 s window, largest layer needs 93 KB at one byte each

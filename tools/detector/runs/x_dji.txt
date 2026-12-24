@@ -1,0 +1,10 @@
+##### held out: dji   (8,633 weights, 86 s, outdoor hours 13 train / 8 to set the line / 9 test, seed 1)
+ strict (0 in setting-up hours): false alarms on other days 0 in 9.0 h [0, 0, 0, 0, 0, 0, 0, 0, 0] | other sounds 1.6% | ITU real flights noticed 24/35, 41% of the time, ITU background 0.0%
+   dji     lead 30/40/50 at 0 ft 56%/78%/100%   150 ft 28%/89%/100%   300 ft 6%/72%/100%   500 ft 17%/44%/83%   800 ft 0%/17%/83%   (n=18)
+ loose (2 an hour in setting-up hours): false alarms on other days 63 in 9.0 h [0, 0, 0, 45, 12, 2, 4, 0, 0] | other sounds 4.3% | ITU real flights noticed 29/35, 63% of the time, ITU background 0.5%
+   dji     lead 30/40/50 at 0 ft 78%/100%/100%   150 ft 72%/100%/100%   300 ft 28%/89%/100%   500 ft 28%/83%/100%   800 ft 11%/33%/100%   (n=18)
+   Lund 07_manual_far: 0-250 ft 54%/86%  250-500 ft 28%/75%  500-1000 ft 1%/7%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 74%/81%  250-500 ft 26%/47%  500-1000 ft 0%/12%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 32%/58%  250-500 ft 43%/54%
+   test hours: 20170311:0 20170311:0 20170311:0 20170429:0 20170429:0 20170603:0 20170603:0 20170708:0 20170708:0
+   SIZE: 8,633 weights, 3.91 million multiplies per 2 s window, largest layer needs 93 KB at one byte each

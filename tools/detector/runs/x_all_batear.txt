@@ -1,0 +1,12 @@
+##### held out: all_batear   (8,633 weights, 88 s, outdoor hours 17 train / 7 to set the line / 6 test, seed 2)
+ strict (0 in setting-up hours): false alarms on other days 1 in 6.0 h [0, 0, 1, 0, 0, 0] | other sounds 0.6% | ITU real flights noticed 19/35, 30% of the time, ITU background 0.0%
+   bat4    lead 30/40/50 at 0 ft 50%/73%/90%   150 ft 33%/73%/83%   300 ft 20%/57%/80%   500 ft 10%/43%/73%   800 ft 0%/17%/60%   (n=12)
+   bat5    lead 30/40/50 at 0 ft 0%/42%/67%   150 ft 0%/33%/67%   300 ft 0%/17%/67%   500 ft 8%/8%/42%   800 ft 0%/8%/33%   (n=12)
+ loose (2 an hour in setting-up hours): false alarms on other days 2 in 6.0 h [0, 0, 2, 0, 0, 0] | other sounds 2.7% | ITU real flights noticed 24/35, 49% of the time, ITU background 0.2%
+   bat4    lead 30/40/50 at 0 ft 63%/83%/97%   150 ft 47%/77%/90%   300 ft 33%/63%/83%   500 ft 10%/53%/80%   800 ft 0%/30%/73%   (n=12)
+   bat5    lead 30/40/50 at 0 ft 25%/75%/92%   150 ft 17%/67%/92%   300 ft 17%/50%/75%   500 ft 8%/33%/58%   800 ft 0%/8%/75%   (n=12)
+   Lund 07_manual_far: 0-250 ft 30%/55%  250-500 ft 1%/27%  500-1000 ft 0%/1%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 29%/52%  250-500 ft 8%/25%  500-1000 ft 0%/0%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 23%/44%  250-500 ft 33%/52%
+   test hours: 20170304:0 20170304:0 20170408:1 20170408:0 20170520:0 20170701:0
+   SIZE: 8,633 weights, 3.91 million multiplies per 2 s window, largest layer needs 93 KB at one byte each

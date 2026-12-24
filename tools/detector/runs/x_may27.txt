@@ -1,0 +1,34 @@
+##### held out: may27   (8,633 weights, 87 s, outdoor hours 13 train / 9 to set the line / 8 test, seed 3)
+ strict (0 in setting-up hours): false alarms on other days 0 in 8.0 h [0, 0, 0, 0, 0, 0, 0, 0] | other sounds 0.4% | ITU real flights noticed 19/35, 33% of the time, ITU background 0.0%
+ loose (2 an hour in setting-up hours): false alarms on other days 2 in 8.0 h [0, 1, 0, 1, 0, 0, 0, 0] | other sounds 2.0% | ITU real flights noticed 30/35, 57% of the time, ITU background 0.3%
+   REAL may27 strict:
+      drone  DJIGRAY-161505       0.0 min: noticed in 0% of 10 s stretches; clearly audible 0% of the time, and flagged 0% of that
+      drone  GALAXYJ52016         8.1 min: noticed in 51% of 10 s stretches; clearly audible 25% of the time, and flagged 72% of that
+      drone  HUAWEIMate20lite    20.2 min: noticed in 22% of 10 s stretches; clearly audible 14% of the time, and flagged 51% of that
+      drone  RedmiNote5          13.1 min: noticed in 1% of 10 s stretches; clearly audible 68% of the time, and flagged 0% of that
+      none   DJIBLACK-160228      0.0 min: 0 alarms, 0% of 10 s stretches
+      none   DJIBLACK-163336      0.1 min: 0 alarms, 0% of 10 s stretches
+      none   DJIGRAY-154415       0.0 min: 0 alarms, 0% of 10 s stretches
+      none   DJIGRAY-161505       0.3 min: 0 alarms, 0% of 10 s stretches
+      none   GALAXYJ52016         4.8 min: 0 alarms, 0% of 10 s stretches
+      none   HUAWEIMate20lite    29.3 min: 0 alarms, 0% of 10 s stretches
+      none   Redmi12              5.6 min: 0 alarms, 0% of 10 s stretches
+      none   RedmiNote5          20.9 min: 0 alarms, 0% of 10 s stretches
+   REAL may27 loose:
+      drone  DJIGRAY-161505       0.0 min: noticed in 0% of 10 s stretches; clearly audible 0% of the time, and flagged 0% of that
+      drone  GALAXYJ52016         8.1 min: noticed in 75% of 10 s stretches; clearly audible 25% of the time, and flagged 90% of that
+      drone  HUAWEIMate20lite    20.2 min: noticed in 51% of 10 s stretches; clearly audible 14% of the time, and flagged 79% of that
+      drone  RedmiNote5          13.1 min: noticed in 14% of 10 s stretches; clearly audible 68% of the time, and flagged 5% of that
+      none   DJIBLACK-160228      0.0 min: 0 alarms, 0% of 10 s stretches
+      none   DJIBLACK-163336      0.1 min: 0 alarms, 0% of 10 s stretches
+      none   DJIGRAY-154415       0.0 min: 0 alarms, 0% of 10 s stretches
+      none   DJIGRAY-161505       0.3 min: 0 alarms, 0% of 10 s stretches
+      none   GALAXYJ52016         4.8 min: 0 alarms, 0% of 10 s stretches
+      none   HUAWEIMate20lite    29.3 min: 11 alarms, 4% of 10 s stretches
+      none   Redmi12              5.6 min: 0 alarms, 0% of 10 s stretches
+      none   RedmiNote5          20.9 min: 0 alarms, 0% of 10 s stretches
+   Lund 07_manual_far: 0-250 ft 26%/47%  250-500 ft 1%/32%  500-1000 ft 0%/2%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 13%/26%  250-500 ft 6%/27%  500-1000 ft 0%/0%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 9%/34%  250-500 ft 18%/47%
+   test hours: 20170225:0 20170225:0 20170401:0 20170401:0 20170513:0 20170513:0 20170617:0 20170617:0
+   SIZE: 8,633 weights, 3.91 million multiplies per 2 s window, largest layer needs 93 KB at one byte each
