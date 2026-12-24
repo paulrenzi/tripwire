@@ -9,8 +9,8 @@ permalink: /cad/onetube/
 Redrawn 2026-12-23. **Nothing here has been printed, dropped, flown or left outside.** Weights come from the drawn parts; battery, sun and landing figures come from models that haven't been checked against hardware.
 
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<img src="renders/post.png" alt="The solar road post: a printed body with a tilted solar panel on top and a nail in the ground" style="flex:1 1 260px;min-width:0;max-width:100%">
-<img src="renders/dart.png" alt="The dart: the same printed body with fins in place of the solar panel" style="flex:1 1 260px;min-width:0;max-width:100%">
+<img src="renders/post.png" alt="The solar road post: a printed body with a tilted solar panel on top and a nail in the ground" style="flex:1 1 140px;min-width:0;max-width:100%">
+<img src="renders/dart.png" alt="The dart: the same printed body with fins in place of the solar panel" style="flex:1 1 140px;min-width:0;max-width:100%">
 </div>
 
 ## What it is

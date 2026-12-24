@@ -148,8 +148,8 @@ The idea is to buy warning with distance rather than with sensitivity. A better 
 ## One printed body, two jobs.
 
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="{{ site.baseurl }}/cad/onetube/" style="flex:1 1 260px;min-width:0"><img src="{{ site.baseurl }}/cad/onetube/renders/post.png" alt="The solar road post: a printed body with a tilted solar panel on top and a nail in the ground" style="width:100%;height:auto;display:block"></a>
-<a href="{{ site.baseurl }}/cad/onetube/" style="flex:1 1 260px;min-width:0"><img src="{{ site.baseurl }}/cad/onetube/renders/dart.png" alt="The dart: the same printed body with fins in place of the solar panel" style="width:100%;height:auto;display:block"></a>
+<a href="{{ site.baseurl }}/cad/onetube/" style="flex:1 1 140px;min-width:0"><img src="{{ site.baseurl }}/cad/onetube/renders/post.png" alt="The solar road post: a printed body with a tilted solar panel on top and a nail in the ground" style="width:100%;height:auto;display:block"></a>
+<a href="{{ site.baseurl }}/cad/onetube/" style="flex:1 1 140px;min-width:0"><img src="{{ site.baseurl }}/cad/onetube/renders/dart.png" alt="The dart: the same printed body with fins in place of the solar panel" style="width:100%;height:auto;display:block"></a>
 </div>
 
 A solar cap makes it a **road post** you push in by hand. A finned cap makes it a **dart** a drone can drop. Four printed parts, one screw, a nail for a point, and a board with its own microphone. [Parts list and build steps]({{ site.baseurl }}/cad/onetube/).
