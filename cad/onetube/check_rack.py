@@ -8,7 +8,7 @@ def common(a,b):
     A,B=a.val().BoundingBox(),b.val().BoundingBox()
     if A.xmax<B.xmin or B.xmax<A.xmin or A.ymax<B.ymin or B.ymax<A.ymin or A.zmax<B.zmin or B.zmax<A.zmin: return 0.
     v=a.intersect(b).vals(); return sum(x.Volume() for x in v) if v else 0.
-H=p.hanger(); cap=p.cap(); wrap=lambda L:cq.Workplane('XY').add(cq.Compound.makeCompound(L))
+H=p.hanger(); cap=p.fin_cap(); wrap=lambda L:cq.Workplane('XY').add(cq.Compound.makeCompound(L))
 S=[cq.Workplane('XY').add(x) for x in p.servo() if not (39<x.Volume()<41 and x.BoundingBox().xmax<-10)]   # less its two mounting screws
 say(sum(common(H,x) for x in S)<.5,'servo sits in its window',f'{sum(common(H,x) for x in S):.2f} mm3')
 for sh in (-11,-5.5,0,5.5,11):
@@ -20,7 +20,7 @@ for sh in (-11,-5.5,0,5.5,11):
         if inside<=0: free=(t0-b.ymax if side>0 else b.ymin-(t0+6)); print(f'      {"left" if side<0 else "right"} dart free, bar {free/25.4:.2f} in clear of its eye')
     say(held=={-11:[True,False],11:[False,True]}.get(sh,[True,True]),'   the right darts are held',str(held))
 # swing: outboard to lying on the ground, inboard to the stop, for one dart beside a hanging neighbour
-D=cap.union(p.cyl(p.TUBE_OD/2,p.TUBE_Z0,p.SKIRT_Z0)).union(p.cyl(p.FOAM_OD/2,p.MIC_Z-22,p.MIC_Z+22)).union(p.cyl(p.FLANGE_D/2,0,3)).union(p.cyl(p.NAIL_D/2,p.TIP_Z,0)); nb=p.hang(D,-1)
+D=cap.union(p.cyl(p.BODY_OD/2,p.FLANGE_T,p.SKIRT_Z0)).union(p.cyl(p.SCREEN_OD/2,p.MIC_Z-p.SCREEN_L/2,p.MIC_Z+p.SCREEN_L/2)).union(p.cyl(p.FLANGE_D/2,0,3)).union(p.cyl(p.NAIL_D/2,p.TIP_Z,0)); nb=p.hang(D,-1)
 hit=[a for a in range(0,111,10) if common(H,p.hang(D,1,a))>.05]; say(not hit,'swings outboard 0 to 110 degrees',str(hit))
 hit=[a for a in range(0,111,10) if common(nb,p.hang(D,1,a))>.05]; say(not hit,'misses the dart beside it',str(hit))
 a=0

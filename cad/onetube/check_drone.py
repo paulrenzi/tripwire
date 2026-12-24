@@ -10,8 +10,8 @@ for i,a in enumerate(raw):
 for k,(x,y) in enumerate(((177.1,177.1),(-177.1,177.1),(177.1,-177.1),(-177.1,-177.1))):
     s=cq.Solid.makeCylinder(130,4,cq.Vector(x,y,57),cq.Vector(0,0,1)); keep.append((f'rotor {k}',s,s.BoundingBox()))
 w=lambda *a:p.cyl(*a)
-fins=p.cap()
-pieces=[fins]+[w(p.TUBE_OD/2,z,z+50) for z in range(3,353,50)]+[w(25,p.MIC_Z-22,p.MIC_Z+22),w(20,0,3),w(2.86,-50,0),w(2.86,p.TIP_Z,-50)]
+fins=p.fin_cap()
+pieces=[fins]+[w(p.BODY_OD/2,z,z+50) for z in range(3,203,50)]+[w(p.SCREEN_OD/2,p.MIC_Z-p.SCREEN_L/2,p.MIC_Z+p.SCREEN_L/2),w(p.FLANGE_D/2,0,3),w(2.86,-50,0),w(2.86,p.TIP_Z,-50)]
 bad=0
 def hits(shape):
     B=shape.BoundingBox(); out=[]

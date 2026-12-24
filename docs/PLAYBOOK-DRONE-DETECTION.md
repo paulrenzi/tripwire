@@ -2,30 +2,34 @@
 
 The current authority for how the tripwire software is built and how to debug it.
 Handoffs in `_handoff/` are history; this file is current. Edit a rule in place when it
-changes; don't append dated sections. Not published to the site (`docs/` is excluded in
-`_config.yml`).
+changes; don't append dated sections. The site doesn't publish it (`docs/` is excluded in
+`_config.yml`), but the repo is public, so **anyone can read this file on GitHub**.
 
 Design and plan: `build-software.md` (the I1/I1a/I2/I3 specs) and `build-software-plan.md`
-(the phases). Hardware: `build-hardware.md`.
+(the phases). Hardware: `cad/onetube/README.md` is current. `build-hardware.md`,
+`build-3d.md`, `costs.md` and the `models/` pages still describe the older design.
 
 ## 1. Repos
 
 | Repo | Path on the PC | What it holds |
 |---|---|---|
-| `tripwire` (public, GitHub Pages at paulrenzi.github.io/tripwire; was `drone-detection-research` until 2026-10-21, and the local folder keeps that name) | `C:\Users\paulm\drone-detection-research`, branch **main** | research notes, the specs, this playbook, handoffs, the flasher and logger, and the `worker/` that stores logger sessions |
-| `tripwire-firmware` (PRIVATE) | `C:\Users\paulm\tripwire-firmware` | Batear's firmware plus our `tw_codec` component and the nonce fix |
+| `tripwire` (public, GitHub Pages at paulrenzi.github.io/tripwire) | `C:\Users\paulm\tripwire`, branch **main** | research notes, the specs, this playbook, handoffs, the CAD, the models, the flasher and logger, and the `worker/` that stores logger sessions |
+| `tripwire-firmware` (public) | `C:\Users\paulm\tripwire-firmware` | Batear's firmware plus our `tw_codec` component and the nonce fix |
 | `tripwire-tools` (PRIVATE) | `C:\Users\paulm\tripwire-tools` | Python codec, shared test vectors, relay simulator, reports |
 | `tripwire-display` (PRIVATE) | `C:\Users\paulm\tripwire-display` | README only so far; will be one HTML file |
 
-- All three tripwire repos are private under `paulrenzi`, approved by Paul 2026-10-19.
-- 🛑 **`tripwire-firmware` is a private COPY of `batear-io/batear`, not a GitHub fork.**
-  GitHub won't make a fork of a public repo private. Batear's full history is in it
-  (upstream base `5908f0e`) and the remote `upstream` points at Batear.
-- 🛑 **Never open a PR to Batear without asking Paul.** An upstream PR needs a public fork
-  cut from the copy; that is also Paul's call.
+- Visibility was read from GitHub 2026-12-23. Check it again with
+  `gh repo view paulrenzi/<repo> --json visibility` before relying on it.
+- `C:\Users\paulm\drone-detection-research` is a stale clone of `tripwire` under its old name.
+  Don't work in it. Don't delete it either: it holds vendor CAD that git doesn't, such as
+  `cad/gpt61/sources/x500v2-frame.brep`, which `check_drone.py` needs.
+- 🛑 **`tripwire-firmware` is a COPY of `batear-io/batear`, not a GitHub fork.** Batear's
+  full history is in it (upstream base `5908f0e`) and the remote `upstream` points at Batear.
+- 🛑 **Never open a PR to Batear without asking Paul.** An upstream PR needs a real GitHub
+  fork; that is also Paul's call.
 - Batear's "Deploy Docs" workflow is **disabled** in the copy (it would publish to
-  docs.batear.io). "Publish Firmware" still runs on push to main and makes a private
-  `firmware-latest` prerelease. That is harmless.
+  docs.batear.io). "Publish Firmware" still runs on push to main and makes a
+  `firmware-latest` prerelease, which is public because the repo is.
 
 ## 2. Architecture
 
@@ -136,6 +140,54 @@ a line of listeners to an edge receiver (`EDGE = -1`, never transmits).
   (44.464 ms at SF10/125), channel check before transmit, cancel on duplicate, hop limit 3.
 - Results come from `Line.run` → `Trial` and `sweep` → `Summary`.
 
+### 2.5 The hardware
+
+One printed body, two uses. A **sun cap** with a solar panel makes a hand-placed road post; a
+**fin cap** makes a dart. Four printed parts each, one screw, one zip tie, a nail for a point.
+Source, parts list and build steps: `cad/onetube/`.
+
+- **Boards:** Seeed XIAO **nRF52840 Sense** (mic and motion sensor on the board) plus
+  Wio-SX1262 for XIAO, joined by 14 header pins. Our firmware still targets the ESP32-S3.
+  🛑 The kit and the standalone radio board use different pins; check before porting.
+- **Base receiver:** the same two boards on USB to a phone or laptop. No box to print.
+- **Out of the first product:** tip dart, fiber spool and base box. None is drawn.
+- **Site electronics differ:** the site pages still show a 4-mic array. One mic per unit, with every
+  other unit set forward of the line, gives in or out from the order they hear the drone: right 97-98% of
+  the time in `inout_sim.py`. A straight row is a coin toss.
+
+### 2.6 Power and solar
+
+Days on battery with no sun (`power_budget.py`, data sheet figures, 20% held back):
+
+| Board and mode | mA | One 3,500 mAh cell | Two |
+|---|---:|---:|---:|
+| ESP32-S3, radio always on (today, slowed to 80 MHz) | 35.8 | 3 | 7 |
+| ESP32-S3 slowed further, radio napping | 21.4 | 5 | 11 |
+| **nRF52840, always listening, radio napping** | **3.2** | **36** | **72** |
+| Same, if the board draws half as much again | 4.9 | 24 | 48 |
+| nRF52840, 3 s on and 3 s off | 1.8 | 64 | 128 |
+
+The on-and-off row's cost in missed drones hasn't been scored, so don't plan on it.
+
+Solar (`solar_sim.py`: NASA POWER hourly sun, temperature and snow, 11 winters, one cell, 3.2 mA):
+
+| 100 mA panel | Pennsylvania | Eastern Ukraine |
+|---|---|---|
+| Tilted 60°, facing south, open sky | no dead days; lowest charge 85% | no dead days; lowest charge 50% |
+| Same, half shaded | no dead days | 4 of 11 winters, up to 14 dead days |
+| Same, three-quarters shaded or more | fails | fails |
+| Lying flat | fails every winter | fails every winter |
+
+- **Rule: a tilted panel in the open, two cells and planned swaps under trees.**
+- At 4.8 mA the open panel still holds in Pennsylvania; Ukraine has 1 bad winter of 11, up to 4 days.
+- 🛑 **Never wire a bare panel to the XIAO's 5 V pin.** It also feeds the nRF52840's USB pin, rated for
+  5.8 V, and "5 V" panels reach 6-8 V unloaded. Put a 5.1 V zener (1N4733A) across the panel and a
+  Schottky diode (1N5819) in line.
+- 🛑 **The charger can't sense a freezing cell** (its temperature input is tied off). Firmware has to
+  hold it to 50 mA below 32 °F: P0.13 as an input is 50 mA, driven low is 100 mA. Whether driving it
+  high stops charging is unproven; test it on a bench. Never charging below freezing costs Ukraine 3
+  winters of 11.
+
 ## 3. Findings (model, not measurement)
 
 From `tripwire-tools/reports/relay-sim-phase0.md` (400 trials per row). T9's field data
@@ -154,6 +206,34 @@ replaces these numbers when it exists.
   front-most listener heard a copy from a listener *behind* it and cancelled, so nobody
   ahead was reached (15 of 20 failures traced). Two costs ~1.5× the transmissions for
   +7 to +19 points of delivery.
+
+### The detector must be replaced
+
+🛑 **Today's rule doesn't hear FPVs.** `tools/sensormodel/real_audio.py` scored it on 48 minutes of
+real 5 in and 7 in FPV recordings, mixed over outdoor backgrounds. Each row is the share of FPVs
+caught in a 6 s pass, by how loud the drone is against the background:
+
+| Detector | -5 dB | 0 dB | +5 dB | +10 dB | Other sounds that set it off | Outdoor false alarms an hour |
+|---|---:|---:|---:|---:|---:|---:|
+| Today's firmware | 0-3% | 1-6% | 1-15% | 0-19% | 6.8% | 3.9 |
+| Harmonic comb alone | 0% | 0% | 0-2% | 0-3% | 1.8% | 0 |
+| **Small net, strict** | 27-34% | 56-60% | 70-78% | 74-80% | 1.8-2.2% | 0-7.7 |
+| Small net, loose | 38-54% | 63-72% | 78-84% | 78-87% | 3.6-5.7% | 0-34.8 |
+
+- **Build the small net:** 67 numbers from one FFT stream, one hidden layer of 12, three averaged.
+  Ranges are training on one FPV size and testing on the other.
+- **Don't revive the harmonic comb.** It looked strong in synthetic noise and fails on real sound:
+  sirens and alarm clocks score higher than drones.
+- **The false-alarm column is weak:** only 16 minutes of plain outdoor sound. Days of it are needed.
+- **What still fools it:** grass trimmers, chainsaws, hand saws, a toilet flush, snoring, crickets.
+- Two rules that need no new parts, not yet scored: one sensor is amber and two within about 10 s is
+  red; a sound that stays at one sensor for over a minute is a machine.
+- 🛑 **A net trained on ESC-50 can't ship** (non-commercial licence). Train the shipping one on our own
+  recordings plus CC0 or CC BY sound. The FPV set is CC BY 4.0, so credit it.
+- 🔑 **Lay every sound, drone or not, over the same backgrounds.** Otherwise the net learns the
+  background and the scores mean nothing. That happened here once.
+- Hearing range (about 400 ft) and post spacing come from the older synthetic model and haven't been
+  redone with these results.
 
 ## 4. How to run and debug
 
@@ -176,6 +256,23 @@ pip install -r requirements.txt
 python -m unittest discover -s tests          # 17 tests: codec vectors + simulator
 python -m tripwire.relay_report --trials 400 > reports/relay-sim-phase0.md
 ```
+
+### CAD and sensor models (on the PC)
+
+```bash
+cd /c/Users/paulm/tripwire/cad/onetube
+PY=/c/Users/paulm/.venvs/cad/Scripts/python.exe      # has CadQuery; the system Python doesn't
+$PY -B build.py                                      # writes out/ and out/sheet.json (weights)
+$PY -B check_dart.py post                            # also: dart, prints; and check_rack.py, check_drone.py
+cd ../../tools/sensormodel
+python power_budget.py ; python solar_sim.py         # solar downloads NASA data once, then caches it
+python -I -B real_audio.py C:/Users/paulm/tw-audio/npy fpv5    # and fpv7; about 75 s each
+```
+
+- All 97 fit checks passed 2026-12-23. Run the check scripts side by side; they're independent.
+- `dart_sizing.py` reads weights from `sheet.json`, so run `build.py` first.
+- The recordings are in `C:\Users\paulm\tw-audio`, on Paul's PC only. The script's header names the sets.
+- 🛑 **Don't quote flight counts from `tools/laymodel`.** It has a known load-weight bug, still unfixed.
 
 ### C codec tests
 
@@ -229,13 +326,26 @@ open_fail (tampering), tx (the nonce state machine) and replay. The test also as
 - Meshtasticator's README now says **CC BY 4.0** (the plan still records it as
   unlicensed).
 
-## 6. Status and open items (as of 2026-10-19)
+## 6. Status and open items (as of 2026-12-23)
 
-Done (Phase 0, laptop only): nonce fix, codec in C and Python on one vector file, relay
-simulator and report, `listener` and `edge` roles building in CI, hop cap 63 in code,
-cancel-after-2 decided and set as the simulator default.
-Nothing has run on a board.
+**Done**
+- Packet, codec, relay simulator, `listener` and `edge` roles building in CI (Phase 0).
+- **First run on a board, 2026-10-24:** a XIAO ESP32-S3 indoors, a speaker 12 ft away. It raised 0 alarms
+  in 6 drone playbacks and 0 in 8 background runs. It was awake throughout (2,169 mic-level messages). The
+  link was Wi-Fi, so **the radio is still untested**.
+- Printed road post and dart drawn, and battery, solar and detector scored in models.
 
-Open:
-- Phase 1 needs Heltec V3 boards — ask Paul whether he has them.
-- Optional: run Meshtasticator itself on the same simple cases as an independent check.
+**Nothing from the new design has been printed, dropped, flown or left outside.**
+
+**Open, in this order**
+1. Record a real FPV outdoors, plus days of ordinary outdoor sound, with this mic in this body.
+2. Train the shipping detector on that, and write it once in plain C for the nRF52840, beside `tw_codec`.
+3. Measure a board's real current. The whole battery table rests on data sheets.
+4. Print one road post and leave it outside through the winter: panel, rain, frost, printed windscreen
+   against foam, and radio range with the antenna behind the panel.
+5. Test the charger's cold setting on a bench.
+6. Drop-test one dart. The model says frozen ground or gravel would break it (0.8 times the strength
+   needed; 2.5 in hard soil, 8.4 in soft).
+7. Update the site pages to the new design and costs. Paul's call.
+8. Ask an export lawyer before anything goes abroad.
+9. Optional: run Meshtasticator on the relay simulator's simple cases as an independent check.

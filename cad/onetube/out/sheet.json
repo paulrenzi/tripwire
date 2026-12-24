@@ -1,43 +1,444 @@
 {
- "dart_g": 163.9,
- "dart_oz": 5.78,
- "length_in": 21.1,
- "balance_from_tip_in": 9.1,
- "balance_share": 0.432,
- "balance_above_ground_mm": 132.6,
+ "kits": {
+  "dart": {
+   "grams": 181.4,
+   "oz": 6.4,
+   "length_in": 17.2,
+   "stands_in": 13.3,
+   "balance_from_tip_in": 7.7,
+   "balance_share": 0.451,
+   "parts": [
+    {
+     "name": "body",
+     "grams": 63.9,
+     "z": 79.6,
+     "z0": 0.0,
+     "z1": 250.0
+    },
+    {
+     "name": "sled",
+     "grams": 11.3,
+     "z": 219.9,
+     "z0": 99.5,
+     "z1": 308.0
+    },
+    {
+     "name": "cap",
+     "grams": 17.6,
+     "z": 279.1,
+     "z0": 225.0,
+     "z1": 337.6
+    },
+    {
+     "name": "nail",
+     "grams": 24.1,
+     "z": -33.9,
+     "z0": -98.6,
+     "z1": 26.0
+    },
+    {
+     "name": "windscreen",
+     "grams": 4.0,
+     "z": 193.9,
+     "z0": 178.9,
+     "z1": 208.9
+    },
+    {
+     "name": "antenna",
+     "grams": 0.8,
+     "z": 259.0,
+     "z0": 209.0,
+     "z1": 309.0
+    },
+    {
+     "name": "gasket",
+     "grams": 0.1,
+     "z": 193.9,
+     "z0": 190.4,
+     "z1": 197.4
+    },
+    {
+     "name": "screw",
+     "grams": 0.6,
+     "z": 244.0,
+     "z0": 241.2,
+     "z1": 246.8
+    },
+    {
+     "name": "cell 1",
+     "grams": 50.0,
+     "z": 66.5,
+     "z0": 34.0,
+     "z1": 99.0
+    },
+    {
+     "name": "radio and processor boards",
+     "grams": 6.0,
+     "z": 185.0,
+     "z0": 173.0,
+     "z1": 195.7
+    },
+    {
+     "name": "wire, glue, vent",
+     "grams": 3.0,
+     "z": 190.0,
+     "z0": 180.0,
+     "z1": 200.0
+    }
+   ]
+  },
+  "dart, two cells": {
+   "grams": 229.9,
+   "oz": 8.11,
+   "length_in": 17.2,
+   "stands_in": 13.3,
+   "balance_from_tip_in": 8.0,
+   "balance_share": 0.468,
+   "parts": [
+    {
+     "name": "body",
+     "grams": 63.9,
+     "z": 79.6,
+     "z0": 0.0,
+     "z1": 250.0
+    },
+    {
+     "name": "sled",
+     "grams": 9.8,
+     "z": 232.4,
+     "z0": 170.0,
+     "z1": 308.0
+    },
+    {
+     "name": "cap",
+     "grams": 17.6,
+     "z": 279.1,
+     "z0": 225.0,
+     "z1": 337.6
+    },
+    {
+     "name": "nail",
+     "grams": 24.1,
+     "z": -33.9,
+     "z0": -98.6,
+     "z1": 26.0
+    },
+    {
+     "name": "windscreen",
+     "grams": 4.0,
+     "z": 193.9,
+     "z0": 178.9,
+     "z1": 208.9
+    },
+    {
+     "name": "antenna",
+     "grams": 0.8,
+     "z": 259.0,
+     "z0": 209.0,
+     "z1": 309.0
+    },
+    {
+     "name": "gasket",
+     "grams": 0.1,
+     "z": 193.9,
+     "z0": 190.4,
+     "z1": 197.4
+    },
+    {
+     "name": "screw",
+     "grams": 0.6,
+     "z": 244.0,
+     "z0": 241.2,
+     "z1": 246.8
+    },
+    {
+     "name": "cell 1",
+     "grams": 50.0,
+     "z": 66.5,
+     "z0": 34.0,
+     "z1": 99.0
+    },
+    {
+     "name": "cell 2",
+     "grams": 50.0,
+     "z": 133.5,
+     "z0": 101.0,
+     "z1": 166.0
+    },
+    {
+     "name": "radio and processor boards",
+     "grams": 6.0,
+     "z": 185.0,
+     "z0": 173.0,
+     "z1": 195.7
+    },
+    {
+     "name": "wire, glue, vent",
+     "grams": 3.0,
+     "z": 190.0,
+     "z0": 180.0,
+     "z1": 200.0
+    }
+   ]
+  },
+  "road post": {
+   "grams": 222.6,
+   "oz": 7.85,
+   "length_in": 19.1,
+   "stands_in": 15.2,
+   "balance_from_tip_in": 9.5,
+   "balance_share": 0.499,
+   "parts": [
+    {
+     "name": "body",
+     "grams": 63.9,
+     "z": 79.6,
+     "z0": 0.0,
+     "z1": 250.0
+    },
+    {
+     "name": "sled",
+     "grams": 11.3,
+     "z": 219.9,
+     "z0": 99.5,
+     "z1": 308.0
+    },
+    {
+     "name": "cap",
+     "grams": 29.4,
+     "z": 308.7,
+     "z0": 225.0,
+     "z1": 387.2
+    },
+    {
+     "name": "nail",
+     "grams": 24.1,
+     "z": -33.9,
+     "z0": -98.6,
+     "z1": 26.0
+    },
+    {
+     "name": "windscreen",
+     "grams": 4.0,
+     "z": 193.9,
+     "z0": 178.9,
+     "z1": 208.9
+    },
+    {
+     "name": "antenna",
+     "grams": 0.8,
+     "z": 259.0,
+     "z0": 209.0,
+     "z1": 309.0
+    },
+    {
+     "name": "gasket",
+     "grams": 0.1,
+     "z": 193.9,
+     "z0": 190.4,
+     "z1": 197.4
+    },
+    {
+     "name": "screw",
+     "grams": 0.6,
+     "z": 244.0,
+     "z0": 241.2,
+     "z1": 246.8
+    },
+    {
+     "name": "cell 1",
+     "grams": 50.0,
+     "z": 66.5,
+     "z0": 34.0,
+     "z1": 99.0
+    },
+    {
+     "name": "solar panel",
+     "grams": 29.4,
+     "z": 340.6,
+     "z0": 296.9,
+     "z1": 384.2
+    },
+    {
+     "name": "radio and processor boards",
+     "grams": 6.0,
+     "z": 185.0,
+     "z0": 173.0,
+     "z1": 195.7
+    },
+    {
+     "name": "wire, glue, vent",
+     "grams": 3.0,
+     "z": 190.0,
+     "z0": 180.0,
+     "z1": 200.0
+    }
+   ]
+  },
+  "road post, two cells": {
+   "grams": 271.1,
+   "oz": 9.56,
+   "length_in": 19.1,
+   "stands_in": 15.2,
+   "balance_from_tip_in": 9.5,
+   "balance_share": 0.495,
+   "parts": [
+    {
+     "name": "body",
+     "grams": 63.9,
+     "z": 79.6,
+     "z0": 0.0,
+     "z1": 250.0
+    },
+    {
+     "name": "sled",
+     "grams": 9.8,
+     "z": 232.4,
+     "z0": 170.0,
+     "z1": 308.0
+    },
+    {
+     "name": "cap",
+     "grams": 29.4,
+     "z": 308.7,
+     "z0": 225.0,
+     "z1": 387.2
+    },
+    {
+     "name": "nail",
+     "grams": 24.1,
+     "z": -33.9,
+     "z0": -98.6,
+     "z1": 26.0
+    },
+    {
+     "name": "windscreen",
+     "grams": 4.0,
+     "z": 193.9,
+     "z0": 178.9,
+     "z1": 208.9
+    },
+    {
+     "name": "antenna",
+     "grams": 0.8,
+     "z": 259.0,
+     "z0": 209.0,
+     "z1": 309.0
+    },
+    {
+     "name": "gasket",
+     "grams": 0.1,
+     "z": 193.9,
+     "z0": 190.4,
+     "z1": 197.4
+    },
+    {
+     "name": "screw",
+     "grams": 0.6,
+     "z": 244.0,
+     "z0": 241.2,
+     "z1": 246.8
+    },
+    {
+     "name": "cell 1",
+     "grams": 50.0,
+     "z": 66.5,
+     "z0": 34.0,
+     "z1": 99.0
+    },
+    {
+     "name": "cell 2",
+     "grams": 50.0,
+     "z": 133.5,
+     "z0": 101.0,
+     "z1": 166.0
+    },
+    {
+     "name": "solar panel",
+     "grams": 29.4,
+     "z": 340.6,
+     "z0": 296.9,
+     "z1": 384.2
+    },
+    {
+     "name": "radio and processor boards",
+     "grams": 6.0,
+     "z": 185.0,
+     "z0": 173.0,
+     "z1": 195.7
+    },
+    {
+     "name": "wire, glue, vent",
+     "grams": 3.0,
+     "z": 190.0,
+     "z0": 180.0,
+     "z1": 200.0
+    }
+   ]
+  }
+ },
  "rack_g": 102.4,
  "rack_oz": 3.61,
- "stands_in": 17.2,
- "mic_height_in": 11.0,
+ "mic_height_in": 7.6,
  "nail_in_ground_in": 3.9,
  "printed": {
-  "nose": {
-   "quantity": "1 a dart",
-   "grams": 25.3,
+  "body": {
+   "quantity": "1 each",
+   "grams": 63.9,
    "box_mm": [
-    40.0,
-    40.0,
-    76.0
+    42.0,
+    42.0,
+    250.0
    ],
    "one_valid_solid_that_fits": true
   },
   "sled": {
-   "quantity": "1 a dart",
-   "grams": 14.3,
+   "quantity": "1 each",
+   "grams": 11.3,
    "box_mm": [
-    26.6,
-    167.9,
-    21.3
+    25.5,
+    208.5,
+    20.7
    ],
    "one_valid_solid_that_fits": true
   },
-  "cap": {
+  "fin_cap": {
    "quantity": "1 a dart",
-   "grams": 13.5,
+   "grams": 17.6,
    "box_mm": [
     40.4,
     40.4,
-    76.6
+    112.6
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "sun_cap": {
+   "quantity": "1 a road post",
+   "grams": 29.4,
+   "box_mm": [
+    106.1,
+    54.5,
+    162.2
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "windscreen": {
+   "quantity": "1 each",
+   "grams": 4.0,
+   "box_mm": [
+    44.0,
+    44.0,
+    30.0
+   ],
+   "one_valid_solid_that_fits": true
+  },
+  "bushing": {
+   "quantity": "1 a post on a pipe",
+   "grams": 24.4,
+   "box_mm": [
+    42.0,
+    42.0,
+    62.0
    ],
    "one_valid_solid_that_fits": true
   },
@@ -60,50 +461,6 @@
     4.6
    ],
    "one_valid_solid_that_fits": true
-  },
-  "bushing": {
-   "quantity": "1 a post",
-   "grams": 14.1,
-   "box_mm": [
-    30.0,
-    30.0,
-    58.0
-   ],
-   "one_valid_solid_that_fits": true
-  },
-  "drill_jig": {
-   "quantity": "1 for the bench",
-   "grams": 32.9,
-   "box_mm": [
-    34.0,
-    38.0,
-    142.4
-   ],
-   "one_valid_solid_that_fits": true
-  },
-  "fit_gauge": {
-   "quantity": "1, before anything else",
-   "grams": 2.8,
-   "box_mm": [
-    62.7,
-    30.9,
-    8.0
-   ],
-   "one_valid_solid_that_fits": true
   }
- },
- "weights_g": {
-  "nose": 25.3,
-  "sled": 14.3,
-  "cap": 13.5,
-  "tube": 27.4,
-  "nail": 24.1,
-  "foam ring": 1.8,
-  "antenna": 0.8,
-  "gasket": 0.1,
-  "screw": 0.6,
-  "cell 1": 48.0,
-  "radio and processor boards": 4.0,
-  "mic board": 1.0
  }
 }

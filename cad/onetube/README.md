@@ -1,69 +1,88 @@
-# One-tube dart, rack and road post
+# One printed body: solar road post, dart and rack
 
-Drawn 2026-12-23 to replace `cad/gpt61`. **Nothing here has been printed, dropped or flown.** Weights come from the model's geometry; landing, battery and flight figures come from uncalibrated models.
+Redrawn 2026-12-23. **Nothing here has been printed, dropped, flown or left outside.** Weights come from the drawn parts; battery, sun and landing figures come from models that haven't been checked against hardware.
 
-![Four darts on an X500](renders/drone.png)
+![The solar road post](renders/post.png)
 
 ## What it is
 
-| | Old design (`gpt61`) | This one |
+One printed body does both jobs. The cap on top decides which: a **sun cap** holds a solar panel and makes a road post, a **fin cap** makes a dart.
+
+| | Road post | Dart |
 |---|---|---|
-| Printed pieces a dart | 10 | **3**: nose, sled, cap |
-| Fasteners a dart | 3 screws, 3 inserts, 3 ties | **1 screw**, 1 zip tie |
-| Dart | 5.91 oz | 5.78 oz |
-| Rack for four | 6.47 oz | **3.61 oz** |
-| How it is dropped | flat | hanging point-down |
-| Road post | separate stake parts | the same dart in a pipe, plus one bushing |
+| Printed parts | 4: body, sled, sun cap, windscreen | 4: body, sled, fin cap, windscreen |
+| Printed weight | 3.8 oz | 3.4 oz |
+| Total weight, one cell | 7.85 oz | 6.4 oz |
+| Total weight, two cells | 9.6 oz | 8.1 oz |
+| Height above ground | 15 in | 13 in |
+| Mic height | 7.6 in | 7.6 in |
+| Fasteners | 1 screw, 1 zip tie | 1 screw, 1 zip tie |
 
-A clear lamp-guard tube holds everything. The nose is glued in and carries a nail and the cell. The sled carries the boards, mic and antenna, and slides out when the one screw is removed. The cap is the rain lid, the fins and the hanging eye.
+There's no tube to buy, cut or drill, and no jig. Every part prints without support on a 10 in bed.
 
-## Why each choice
+![Inside the body](renders/inside.png)
 
-- **One mic, no array.** Push every other dart about 200 ft forward and the order they hear a drone gives in or out: right 97-98% of the time in `tools/sensormodel/inout_sim.py`. A straight row is a coin toss.
-- **Dropped point-down.** Worst landing tilt in the model is 7-21 degrees in 0-20 mph wind if the drone drifts with the wind as it lets go. The old dart, dropped flat, came out at 32-83 degrees in 0-15 mph.
-- **Hanging, not carried flat.** Hanging costs drag: 6 flights instead of 5 for 16 darts. Load 3 at a time for a mile-out row.
-- **Lower antenna and mic (11 in, was 20 in).** Hearing range now sets the spacing at about 400 ft, well inside the radio's planned 980 ft.
-- **Nail head snipped off.** The nail stops against a solid 1/4 in floor, so a hard landing cannot push it into the lithium cell.
-- **nRF52840 board, not ESP32-S3.** Same kit footprint. Listening all the time: about 12-18 days a cell against 2-4 (`power_budget.py`, estimates). The firmware has to be ported. The ESP32 boards already bought fit for testing.
+## Parts to buy for one road post
 
-## Parts to buy for one dart
+| Part | About | Note |
+|---|---|---|
+| Seeed XIAO nRF52840 **Sense** | $15.90 | the Sense has the mic and a tilt sensor on the board |
+| Wio-SX1262 for XIAO | $4.99 | plugs on with 14 header pins |
+| 3,500 mAh 18650 cell, leads and plug | $7 | room for two |
+| 5 V, 100 mA epoxy panel, 2.75 in square | a few dollars | **measure it**, then set `PANEL` in `parts.py` |
+| 1N4733A zener and 1N5819 Schottky diode | under $1 | see the wiring below; don't leave them out |
+| 40d common nail, 5 in | under $1 | snip the head off |
+| M3 x 8 self-tapping screw, zip tie, epoxy, foam scrap | under $1 | |
+| Matt PETG, about 4 oz | $2-3 | matt, so it doesn't shine |
 
-| Part | Note |
-|---|---|
-| T8 lamp guard, clear, 48 in | makes 3 darts. **Measure inside and outside diameter first** |
-| 40d common nail, 5 in | snip the head off |
-| 18650 cell with leads and plug | road post takes 3 |
-| Seeed XIAO + Wio-SX1262 kit, INMP441 mic board | |
-| M3 x 8 self-tapping screw, zip tie, epoxy | |
-| Open-cell foam ring 2 in across, stick-on sound vent | goes over the mic hole |
+That's about **$35** a post before labour. The panel and small parts are estimates.
+
+## Solar wiring
+
+🛑 **Never wire a bare panel to the board's 5 V pin.** That pin also feeds the processor's USB input, which is rated for 5.8 V at most. Panels sold as "5 V" can reach 6 to 8 V in sun when the cell is full.
+
+1. Solder the zener across the panel's two wires, stripe to plus. It holds the panel to about 5.1 V.
+2. Run panel plus through the Schottky diode to the board's 5 V pin, stripe towards the board.
+3. Panel minus goes to GND. The cell goes to the board's battery pads.
+
+The charger is already on the board. It can't tell when the cell is freezing, so the firmware has to hold charging to the slow 50 mA setting below 32 °F.
 
 ## Build
 
-1. Measure the tube. Put its two diameters in `parts.py` (`TUBE_OD`, `TUBE_ID`) and run `build.py`.
-2. Print `fit_gauge`. The small ring must slide in the tube and the large one over it.
-3. Print `nose`, `sled` and `cap` in PETG, 4 walls. No supports.
-4. Cut the tube to 16 in. Slip on `drill_jig` and drill 1/8 in (screw) and 5/32 in (mic).
-5. Epoxy the nail into the nose, then the nose into the tube.
-6. Tape and tie the boards to the sled, mic on its rails, antenna on the strip.
-7. Drop in the foam pad and cell, plug it in, slide the sled down, fit the cap, drive the screw.
-8. Stick the vent over the mic hole and slide the foam ring over it.
+1. Print `body` standing up, `sled` flat, and the cap skirt-down in PETG, 3 walls.
+2. Print `windscreen` with **no walls, no top or bottom, and 12% gyroid fill**. It comes out as an open sponge.
+3. Epoxy the nail into the body. It stops against a solid 1/4 in floor, so it can't reach the cell.
+4. Put the foam gasket on the board's mic. Zip-tie the boards to the sled and stick the antenna on its strip.
+5. Drop in a foam pad and the cell, plug it in, and slide the sled down. For two cells, snap the leg off the sled first.
+6. Fit the cap and drive the one screw. Slide the windscreen over the mic hole.
+7. Push the nail into the ground with the panel facing south.
 
-**Rack:** two `hanger` and two `shuttle` prints, two SG90 servos, eight zip ties. The X500's front platform and rear camera bracket come off, and the GPS mast screws to the front hanger.
+To raise a post, drop `bushing` into 1/2 in PVC pipe and the nail into the bushing. A second screw through the foot stops it turning.
 
-**Road post:** drop `bushing` into a length of 1/2 in PVC pipe, then the dart's nail into the bushing.
+**Rack:** two `hanger` and two `shuttle` prints (3.6 oz in all), two SG90 servos, eight zip ties.
 
-## Check with calipers
+## Why each choice
 
-Tube diameters; the servo horn's end hole (must be about 0.47 in from centre); mic board size; the kit antenna's size.
+- **Panel at 60°, not flat.** A flat panel failed every winter in the sun model because of snow and low sun. Tilted and in the open, it ran 11 winters without a dead day in Pennsylvania and in eastern Ukraine.
+- **nRF52840, not ESP32-S3.** About 36 days on one cell with no sun, against 3 to 5. No panel this size can carry the ESP32.
+- **Board mic, no mic board.** One part and four wires fewer.
+- **Thicker wall at the foot.** That's where a crooked landing bends the body.
 
-## Not settled
+## What isn't settled
 
-- **Whether it lands upright.** Only a drop test answers that.
-- **Does the drone fly well with darts swinging?** Not modelled.
-- **The optical-flow sensor** may see the hanging darts. It has to sit where they block least, and be tested with darts on.
-- **The clear tube shines.** Paint the inside matt with non-metallic paint.
-- **Tip dart, fiber spool and base box are not drawn.** Their electronics have not been chosen.
+- **Shade.** Under trees the panel fails. Use two cells there and plan on swapping them.
+- **Frozen ground or gravel would probably break a dart.** The model gives 0.8 times the strength needed, against 2.5 in hard soil and 8.4 in soft soil.
+- **Real current draw.** The battery table uses data sheet figures. Measure a board first.
+- **The antenna sits behind the panel.** Its closest gap is over 1/4 in; range hasn't been tested.
+- **The printed windscreen** hasn't been compared with foam.
+- **No firmware yet** for this board. See the playbook.
+- **Tip dart, fiber spool and base box** aren't drawn and aren't part of the first product. The base is the same two boards on a USB cable to a phone or laptop.
 
 ## Run it
 
-`build.py` writes `out/`. `check_dart.py`, `check_rack.py` and `check_drone.py <x500v2-frame.brep> front|rear` run the 86 checks. `render.py` draws the pictures.
+- `build.py` writes `out/`. The full `dart.step` and `post.step` are too big to keep in git, so run it to get them.
+- Checks: `check_dart.py dart`, `check_dart.py post`, `check_dart.py prints`, `check_rack.py`, and `check_drone.py <x500v2-frame.brep> front|rear`. All 97 pass. Run them side by side.
+- `render.py inside|sled|print|post` draws the pictures. Its rack and drone views still draw the old tube design.
+- Models: `tools/sensormodel/power_budget.py` (battery), `solar_sim.py` (sun), `real_audio.py` (detector).
+
+`bought/xiao_nrf52840.step` is Seeed's own board model, trimmed.

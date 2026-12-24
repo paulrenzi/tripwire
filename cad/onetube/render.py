@@ -1,29 +1,28 @@
-"""Pictures of the design, straight from the parts.   python render.py [dart|inside|rack|print|post|drone <brep>]"""
+"""Pictures of the road post, straight from the parts.   python render.py inside|sled|print|post
+The rack and drone views below still call the earlier tube design and need updating before use."""
 import sys, cadquery as cq
 import parts as p
 sys.path.insert(0,str(p.HERE.parent/'gpt61'))
 import render_local as rl
-rl.COLORS.update(tube=(.70,.82,.90),foam=(.25,.27,.30),plate=(.92,.60,.20))
+rl.COLORS.update(panel=(.10,.14,.34),tube=(.70,.82,.90),foam=(.25,.27,.30),plate=(.92,.60,.20))
 rl.caption_record=lambda *a,**k:None
 OUT=p.HERE/'renders'; OUT.mkdir(exist_ok=True)
-what=sys.argv[1] if len(sys.argv)>1 else 'dart'
+what=sys.argv[1] if len(sys.argv)>1 else 'post'
 def lay(s): return s.rotate((0,0,0),(0,1,0),90)
-def rows(cells=1,glass=.28): return [(s,c,glass) if n=='tube' else (s,c) for n,s,c,g in p.dart_rows(cells)]
-if what=='dart':
-    soil=p.box(-60,60,-60,60,-115,0); R=rows()+[(soil,'soil',.35)]
-    rl.render(R,OUT/'dart.png','One dart, standing','A clear lamp-guard tube, three printed parts, a common nail and one screw. Sound enters through the foam ring.',az=60,el=12,size=(1000,1500))
+def show(kind,cells=1,glass=None): return [(s,c,glass) if n=='body' and glass else (s,c) for n,s,c,g in p.rows(kind,cells)]
 if what=='inside':
-    order={'nail':-150,'nose':-60,'cell 1':10,'tube':130,'sled':330,'antenna':330,'radio and processor boards':330,'mic board':330,'gasket':330,'foam ring':230,'cap':480,'screw':480}
+    order={'nail':-150,'body':-60,'cell 1':200,'windscreen':20,'sled':330,'antenna':330,'radio and processor boards':330,'gasket':330,'cap':470,'screw':470,'solar panel':520}
     R=[]
-    for n,s,c,g in p.dart_rows():
+    for n,s,c,g in p.rows('post',1):
         q=s.translate((0,0,order[n]))
-        if n=='tube': q=q.translate((0,-75,-60))
-        if n=='foam ring': q=q.translate((0,-75,-160))
-        R.append((lay(q),c,.35) if n=='tube' else (lay(q),c))
-    rl.render(R,OUT/'inside.png','Everything in a dart','Left to right: nail, nose, cell, sled with boards, mic and antenna, cap with fins and hanging eye. Tube and foam ring in front.',az=-60,el=32,size=(1800,850))
+        if n in('body','nail'): q=q.translate((0,-85,0))
+        if n=='windscreen': q=q.translate((0,-85,130))
+        if n=='cell 1': q=q.translate((0,0,-70))
+        R.append((lay(q),c))
+    rl.render(R,OUT/'inside.png','Everything in a road post','Front: nail, printed body, printed windscreen. Behind: cell, sled with boards and antenna, sun cap with its panel.',az=-60,el=32,size=(1800,950))
 if what=='sled':
-    k={'sled','antenna','radio and processor boards','mic board','gasket'}
-    rl.render([(lay(s),c) for n,s,c,g in p.dart_rows() if n in k],OUT/'sled.png','The sled','USB socket at the open end. The mic board rides on two rails so its sound hole meets the hole in the tube.',az=70,el=35,size=(1600,800))
+    k={'sled','antenna','radio and processor boards','gasket'}
+    rl.render([(lay(s),c) for n,s,c,g in p.rows('post') if n in k],OUT/'sled.png','The sled','The microphone is already on the processor board. The foam ring seals it to its hole in the body.',az=70,el=35,size=(1600,800))
 if what=='rack':
     sh=-11; ang=p.rack_angle(sh)
     R=[(p.hanger(),'body',.55),(p.shuttle(sh),'metal'),(p.horn(ang),'horn')]+[(cq.Workplane('XY').add(s),'servo') for s in p.servo()]
@@ -32,14 +31,13 @@ if what=='rack':
     R+= [(p.hang(p.cyl(p.TUBE_OD/2,p.SKIRT_Z0-40,p.SKIRT_Z0+5),side,0,drop),'tube') for side,drop in ((-1,0),(1,45))]
     rl.render(R,OUT/'rack.png','The rack: one servo, one bar, two darts','The bar has slid left: the right-hand dart is falling, the left-hand one is still pinned. Slide it the other way to free that one.',az=20,el=8,size=(1500,1100))
 if what=='print':
-    import trimesh
     x=0; R=[]
-    for n in ('nose','sled','cap','hanger','shuttle','bushing','drill_jig','fit_gauge'):
-        s=p.on_bed(n,p.PRINTED[n][0]()); b=s.val().BoundingBox(); R.append((s.translate((x+b.xlen/2,0,0)),'body' if n in('nose','sled','cap') else 'pod' if n in('hanger','shuttle') else 'lid')); x+=b.xlen+14
-    rl.render(R,OUT/'print.png','Every printed part, as it sits on the bed','Orange: one of each a dart. Dark: two of each a drone. Light: road-post bushing, drill jig, fit gauge.',az=-70,el=38,size=(1800,850))
+    for n in ('body','sled','sun_cap','windscreen','bushing'):
+        s=p.on_bed(n,p.PRINTED[n][0]()); b=s.val().BoundingBox(); R.append((s.translate((x+b.xlen/2,0,0)),'body' if n=='body' else 'plate' if n=='sled' else 'pod')); x+=b.xlen+16
+    rl.render(R,OUT/'print.png','Every printed part of a road post, as it sits on the bed','Body, sled, sun cap, windscreen, and the bushing for a post that stands on a pipe. No supports.',az=-70,el=22,size=(1700,1100))
 if what=='post':
-    pipe=p.cyl(10.67,-900,-4).cut(p.cyl(p.PIPE_ID/2,-901,0)); soil=p.box(-110,110,-110,110,-900,-600)
-    rl.render(rows(3)+[(p.bushing(),'pod'),(pipe,'white'),(soil,'soil',.4)],OUT/'post.png','The road post is the same dart','Three cells instead of one, standing in a length of 1/2 in PVC pipe through one small bushing.',az=60,el=10,size=(900,1500))
+    soil=p.box(-90,90,-90,90,-115,0)
+    rl.render(show('post')+[(soil,'soil',.35)],OUT/'post.png','The road post','One printed body, a sun cap and a nail. The panel tilts 60 degrees to shed snow and face the low winter sun.',az=-55,el=14,size=(1100,1500))
 if what=='drone':
     OFF=set(range(160,176))|{196}|set(range(202,209))|set(range(224,244)); mast={197,198,199,200}
     R=[]
