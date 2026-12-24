@@ -70,7 +70,7 @@ The row sits a mile ahead of the front, inside the [forward zone]({{ site.baseur
   <div class="vz-bar-row"><span class="vz-bar-label">Two cells</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:57.4%"></span></span><span class="vz-bar-val">$20,100</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">One cell and side panels</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:30.9%"></span></span><span class="vz-bar-val">$10,800</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">Two cells and side panels <em>(the plan)</em></span><span class="vz-bar-track"><span class="vz-bar vz-bar-us" style="width:25.4%"></span></span><span class="vz-bar-val">$8,900</span></div>
-  <p class="vz-bar-note">Model, with guessed loss rates; our cost in a small batch (est.). Three darts at each point so two can agree, and 400 ft of hearing. The panels cut re-lays for flat cells from about 12 a year to about 1. What is left is darts lost to shelling. The panels aren't drawn or tested yet.</p>
+  <p class="vz-bar-note">Model, with guessed loss rates; our cost in a small batch (est.). Three darts at each point so two can agree, and 400 ft of hearing. <strong>The recordings scored so far point to nearer 200 ft, which would make the plan about $22,200.</strong> The panels cut re-lays for flat cells from about 12 a year to about 1. What is left is darts lost to shelling. The panels aren't drawn or tested yet.</p>
 </div>
 
 <details class="layer" id="the-forward-zone-model" markdown="block">
@@ -82,14 +82,14 @@ The row sits a mile ahead of the front, inside the [forward zone]({{ site.baseur
 
 One mile of front, one year:
 
-| How the darts get there | Dart | Flights | Darts | Drones lost | Our cost (est.) | Hours walking in | Hours outside, launching |
+| How the darts get there | Dart | Our cost (est.) | Hours walking in | Hours outside, launching | Flights | Darts | Drones lost |
 |---|---|---|---|---|---|---|---|
-| Carried in by people, small drone | One cell | 137 | 455 | 2.7 | $23,800 | **36** | 11 |
-| By robot, small drone | One cell | 137 | 455 | 2.7 | $32,800 | 0 | 11 |
-| By robot, heavy drone | One cell | 24 | 459 | 0.6 | $35,600 | 0 | 13 |
-| Carried in by people, small drone | Two cells, side panels | 33 | 83 | 0.7 | $6,400 | **10** | 2.7 |
-| **By robot, small drone (the plan)** | **Two cells, side panels** | **33** | **83** | **0.7** | **$8,900** | **0** | **2.7** |
-| By robot, heavy drone | Two cells, side panels | 12 | 83 | 0.2 | $10,400 | 0 | 5.9 |
+| Carried in by people, small drone | One cell | $23,800 | **36** | 11 | 137 | 455 | 2.7 |
+| By robot, small drone | One cell | $32,800 | 0 | 11 | 137 | 455 | 2.7 |
+| By robot, heavy drone | One cell | $35,600 | 0 | 13 | 24 | 459 | 0.6 |
+| Carried in by people, small drone | Two cells, side panels | $6,400 | **10** | 2.7 | 33 | 83 | 0.7 |
+| **By robot, small drone (the plan)** | **Two cells, side panels** | **$8,900** | **0** | **2.7** | **33** | **83** | **0.7** |
+| By robot, heavy drone | Two cells, side panels | $10,400 | 0 | 5.9 | 12 | 83 | 0.2 |
 
 - **Keeping people out costs about $2,500 a mile a year.** About $1,900 of it is cargo that never arrives, because the model loses a quarter of what robots carry. The rest is this load's share of the lost robots.
 - **Exposure is not zero yet.** Someone still steps outside for about 5 minutes to reload the drone, 33 times a year. Loading it under cover would end that. It isn't designed.
@@ -130,7 +130,7 @@ With the 7 in cloth, a 262 ft release in a 10 mph wind lands about 60 ft downwin
 | Two at each point, both needed | 61 | $7,900, but 37 repair visits a year instead of 11 |
 | One at each point, no second to agree | 30 | $5,100 |
 | Hearing is 656 ft | 49 | $6,100 |
-| Hearing is 200 ft | 256 | $22,200 |
+| **Hearing is 200 ft, where the recordings scored so far point** | 256 | **$22,200** |
 | 1% of darts lost a day, not 0.5% | 135 | $13,800 |
 | 0.1% of darts lost a day | 44 | $5,000 |
 | 5% of fibers cut a day, not 1% | 85 | $14,000 |
@@ -263,7 +263,7 @@ Nobody walks a mile forward to plant darts. A small drone does it, with no pilot
 <video controls muted playsinline loop preload="metadata" poster="{{ '/assets/video/lay-net-poster.png' | relative_url }}" style="width:100%;display:block;border:1px solid #ddd">
 <source src="{{ '/assets/video/lay-net.mp4' | relative_url }}" type="video/mp4">
 </video>
-<figcaption style="font-size:0.9em;margin-top:6px">One lay from the model, about 1 min 40 s. An example sector (invented, to scale): two windbreaks, a 50 ft ravine, ground rising 50 ft toward the front, an enemy salient and a 9 mph wind toward it. GPS is jammed. This lay is an unlucky one for the right-hand tip: the first lands silent and the second's fiber breaks, so the third is laid on the next sortie. Every position, battery reading, relay and heartbeat shown comes from the model's output.</figcaption>
+<figcaption style="font-size:0.9em;margin-top:6px">One lay from the model, about 1 min 40 s. An example sector (invented, to scale): two windbreaks, a 50 ft ravine, ground rising 50 ft toward the front, an enemy salient and a 9 mph wind toward it. GPS is jammed. This lay is an unlucky one for the right-hand tip: the first lands silent and the second's fiber breaks, so the third is laid on the next sortie. It was recorded before the dart's weight was corrected: the plan is now 6 sorties, not the 5 shown. Every position, battery reading, relay and heartbeat shown comes from the model's output.</figcaption>
 </figure>
 
 ### How a lay works

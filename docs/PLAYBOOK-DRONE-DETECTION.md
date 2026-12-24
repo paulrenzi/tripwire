@@ -7,8 +7,8 @@ changes; don't append dated sections. The site doesn't publish it (`docs/` is ex
 
 Design and plan: `build-software.md` (the I1/I1a/I2/I3 specs) and `build-software-plan.md`
 (the phases). Hardware: `cad/onetube/README.md` is current. `build-hardware.md`,
-`build-3d.md`, `costs.md` and the `models/` pages still describe the older design, and none of them is
-on the forward-zone basis yet (section 3).
+`build-3d.md`, and the package and parts prices on `costs.md`, still describe the older 4-mic dart. The yearly
+costs, `models/line-layout.md` and `models/route-guard.md` are on the forward-zone basis (section 3).
 
 ## 1. Repos
 
@@ -182,7 +182,10 @@ Solar (`solar_sim.py`: NASA POWER hourly sun, temperature and snow, 11 winters, 
 | Same, three-quarters shaded or more | fails | fails |
 | Lying flat | fails every winter | fails every winter |
 
-- **Rule: a tilted panel in the open, two cells and planned swaps under trees.**
+- **Rule for a post: a tilted panel in the open, two cells and planned swaps under trees.**
+- **Rule for a dart: two cells and four small upright panels, one on each side** (`fin_solar.py`), because nobody can aim a dropped dart. Eastern
+  Ukraine, two cells: in the open 1 bad winter of 11 (6 dead days); half shaded 11 of 11 (up to 49), so plan one re-lay a winter. Pennsylvania: no dead
+  days even half shaded. The dart uses 91 mAh a day; the panels bring in 56 (December) to 310 (June) in the open. **The panels aren't drawn, priced from a listing or fitted.**
 - 🛑 **There is little to spare in Ukraine.** At 5.6 mA the open panel still holds in Pennsylvania, but Ukraine has 6 bad winters of 11, up to 15 days. Measure a real board before promising it.
 - 🛑 **Never wire a bare panel to the XIAO's 5 V pin.** It also feeds the nRF52840's USB pin, rated for
   5.8 V, and "5 V" panels reach 6-8 V unloaded. Put a 5.1 V zener (1N4733A) across the panel and a
@@ -223,8 +226,7 @@ hand there may be foolish, so model on that basis.
 
 - **Supply lanes:** road posts with a solar cap, pushed in by hand. People already move there.
 - **Forward zone:** darts only, laid from the air or by a ground robot. Nobody walks in to place, aim, repair or re-battery one, and nobody carries darts forward to a launch point.
-- 🛑 **No model or page is on this basis yet.** Only the reading below is done. `tools/laymodel`, `tools/routemodel`, `models/line-layout.md`, `models/route-guard.md`,
-  `costs.md` and the forward zone depth on `research/field-conditions.md` (3.1–6.2 mi, from December 2025) all predate it.
+- `tools/laymodel/forward_zone.py` models a mile of front on this basis, and the site pages follow it (2026-12-24).
 
 **What public sources say** (read 2026-12-24). The pages are saved on Paul's PC in `tw-audio/step1/kz/src`; `kz/txt.py <page> <pattern>` prints the matching lines.
 "Summary only" means a search summary, with the page itself not read.
@@ -246,29 +248,31 @@ hand there may be foolish, so model on that basis.
 | How far does fiber work? | Ukrainian fiber FPVs succeed 10–30% of the time out to 9.3 mi and up to 50% with 6.2 mi spools; Russian ones 80% out to 12.4 mi. That is the whole mission, not only the fiber | [Ukraine's Arms Monitor](https://www.ukrainesarmsmonitor.com/p/drone-warfare-in-ukraine-fiber-optic-9a4) |
 | | A fiber-guided hexacopter bomber flew 6.2 mi through forest without losing its link (late 2024) | [Euromaidan Press](https://euromaidanpress.com/2024/12/05/ukraine-tests-fiber-optic-guided-hexacopter-bombers-to-counter-jamming/) |
 | Does fiber lying on the ground last? | **Not found.** About 2,900 miles of spent fiber lie along each mile of front (an estimate). A vehicle or an animal crossing one can break it (summary only) | [Meduza](https://meduza.io/en/feature/2026/07/29/fiber-optic-cables-used-to-guide-drones-are-blanketing-ukraine-s-front-line-researchers-are-only-beginning-to-understand-their-environmental-impact) |
+| How often is a supply robot lost? | **No published rate found.** One battalion says over half its evacuation runs succeed; one brigade reported losing 2–5 robots a day | [Ukrainska Pravda](https://www.pravda.com.ua/eng/news/2026/09/27/8055273/), [War on the Rocks](https://warontherocks.com/ukraines-ground-robots-and-the-economics-of-survival/) |
+| How far back do heavy-drone crews launch? | **Not published.** NV gives a Vampire about 12.4 mi with 33 lb | [NV](https://english.nv.ua/russian-war/ukraine-outpaces-russia-in-bomber-drone-production-50586754.html) |
 | Who else listens? | Zvook NW0 claims 490–1,480 ft with units 1,310–1,970 ft apart. Monava claims 1,640–3,280 ft. No air-dropped listener turned up | Summary only |
 
-**Where today's models break on this basis.** A reading of the models, not a result, and Paul hasn't seen this list.
+**What the model shows** (`forward_zone.py`, 200 runs, one mile of front for a year; every table is in `tools/laymodel/out/forward-zone.md`). Three darts a point with two
+needed, 400 ft hearing, two 1.2 mi fibers to the position. This is stricter than the row drawn on the line-layout page, which has one dart a point and 656 ft hearing.
 
-1. **Darts still have to reach the launch point.** `lay_model.py` launches a small quad (X500) from beside the unit, about a mile behind the row, in several short
-   flights. Every lay needs about 22 darts, battery packs and a crew at that spot, which is 9 miles or more inside the forward zone. Carrying them there is the hand step.
-   Compare: a heavy drone from the rear carrying a whole row in one or two flights; darts riding forward on a supply robot or supply drone that is going anyway.
-2. **The new dart has no solar panel.** One cell lasts 31 days, two last 62 (model). So a forward-zone row is laid again about 12 or 6 times a year. The 4 winter re-lays on
-   `costs.md` belong to the older dart, which had a panel. Its "without solar" row, 13 re-lays a year, is the nearer one. Compare a small panel on the fin cap.
-3. **Fiber home is either much longer or ends at the front.** The model runs 1.2 mi of fiber from each tip dart to a base box staked by hand at the launch point. To a
-   position at the front it stays about 1.2 mi, but someone there sets up the box. To the rear it is 9.3–15.5 mi: about $450–750 a run at $48 a mile, and a 2–5 lb spool
-   on the laying drone. Who must get the warning decides which.
-4. **Pairs can't be aimed.** The two-post rule needs two posts within about 100 ft, or one behind the other on the drone's path. Dropped darts scatter, and the model
-   has 15% not landing upright. Model pairs as dropped clusters of two or three.
-5. **Hearing range sets the dart count, and so the flights.** The row assumes 656 ft. Recordings point to about 200 ft at a false-alarm rate people can live with.
-6. **Count carrier losses by the year.** At 1.4–3.3% a flight, more lays mean more drones lost. A heavy drone is also bigger, louder and hunted.
-7. **Release height.** The dart is sized for a 23–40 ft release. Heavy drones release from 130–260 ft. A higher drop hits harder, and the dart is already at 0.8 times
-   the strength frozen ground needs.
-8. **Every repair is a flight from the rear**, not a short hop from the unit.
-9. **Fix `lay_model.py` first:** the load-weight bug, and `DART_G = 128` (the old 4.5 oz dart; the new one is 6.4–8.1 oz).
+| Way | Dart | Flights | Darts | Drones lost | Cost | Walking in | At launch |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Carried in, small quad | two cells and panels | 33 | 83 | 0.65 | $6,400 | 10 h | 2.7 h |
+| **Up by robot, small quad (the plan)** | **two cells and panels** | **33** | **83** | **0.65** | **$8,900** | **0** | **2.7 h** |
+| Up by robot, heavy drone | two cells and panels | 12 | 83 | 0.24 | $10,400 | 0 | 5.9 h |
+| Up by robot, small quad | two cells | 78 | 239 | 1.5 | $20,100 | 0 | 6.5 h |
+| Up by robot, small quad | one cell (as drawn) | 137 | 455 | 2.7 | $32,800 | 0 | 11.4 h |
 
-**What the model should report**, for each way of laying: cost per mile of front per year, darts and flights per year, drones lost per year, and hours people spend
-exposed in the forward zone, which should be zero. Mark every assumed number as assumed.
+- **What powers the dart matters more than what lays it.** Two cells and side panels cut the bill by nearly three-quarters.
+- **The heavy drone can't launch from outside the zone.** With a mile of row aboard, at most 2.5 mi behind the front line in wind, 3.4 calm. It suits the first lay: 1 flight, not 10.
+- **The fiber ends at the position.** To the rear it costs $62,700–130,800 a year and nothing in the model can fly it. Recommendation, **not yet agreed by Paul:** warn the people at
+  the position first, and pass it back over the link they already have.
+- **Hearing range decides the bill.** 656 ft: $6,100. 200 ft, where the scored recordings point: **$22,200**, 256 darts. Don't quote $8,900 without that.
+- **If the other guesses are wrong:** 1% of darts lost a day, $13,800; 5% of fibers cut a day, $14,000; 70% upright, $10,700; one dart a point, $5,100.
+- **High drops need a cloth on the tail** (`high_drop.py`). From 262 ft a bare dart lands at 77 mph and breaks. A 7 in disc holds it to 31 mph from any height, the same as a 33 ft
+  drop; a 10 in disc holds 22 mph, which gets past frozen ground (1.3 times). Drift is about 60 ft from 262 ft in a 10 mph wind.
+- 🛑 **Pure guesses:** 0.5% of darts lost a day, 1% of fibers cut a day, 2% of small quads lost a flight, 25% of robot cargo lost, 85% landing upright, half shade, and the panel's
+  price, weight and fit. Exposure isn't zero until the quad can be reloaded under cover.
 
 ### The detector must be replaced
 
@@ -541,7 +545,10 @@ python -I -B real_audio.py C:/Users/paulm/tw-audio/npy fpv5    # and fpv7; about
 - All 97 fit checks passed 2026-12-23. Run the check scripts side by side; they're independent.
 - `dart_sizing.py` reads weights from `sheet.json`, so run `build.py` first.
 - The recordings are in `C:\Users\paulm\tw-audio`, on Paul's PC only. The script's header names the sets.
-- 🛑 **Don't quote flight counts from `tools/laymodel`.** It has a known load-weight bug, still unfixed, and still weighs the old 4.5 oz dart.
+- **The lay models** (`tools/laymodel`, `tools/routemodel`) were fixed 2026-12-24: each sortie is charged only for the darts it carries, darts lost with a drone count, and the dart's weight comes
+  from `cad/onetube/out/sheet.json`. A lay is about 23 darts and 8 sorties. Flight counts quoted before that are wrong.
+- Run them with `py -B forward_zone.py` (1 min), `lay_model.py`, `fibre_cases.py` (6 min) and `route_model.py`. `fin_solar.py` and `high_drop.py` are in `tools/sensormodel`; `fin_solar.py` needs numpy.
+- The laying video on the line-layout page predates the fix. `assets/data/lay-demo.json` is its data, so leave the two as a pair.
 
 ### C codec tests
 
@@ -624,13 +631,12 @@ near 37 mph. Model and test on those first. What we hold of one in flight, and h
 
 - Two-post rule, a detector small enough for the $35 post, and the Wi-Fi recorder (2026-12-24, section 3). None has run on a real board.
 
-- **Forward zone (Paul, 2026-12-24): nothing goes in by hand.** Public sources read and the gaps in the laying and cost models listed (section 3).
-  No model or page has changed for it.
+- **Forward zone (Paul, 2026-12-24): nothing goes in by hand.** Modeled, and on the line layout, road guard, cost and field-conditions pages (section 3).
+
 
 **Open, in this order**
-1. **Model the forward zone with nothing placed by hand** (section 3, "The forward zone"). It needs no hardware. Fix `lay_model.py` first, compare the ways of
-   laying, then put the result on the line layout, road guard, cost and field-conditions pages.
-2. **Bench test the mic and board** (Paul, `tools/weekend/bench.html`), then record a week of ordinary outdoor sound with the Wi-Fi recorder.
+1. **Draw the forward-zone dart:** two cells, four side panels, and a cloth disc on the tail for high drops. Then price a real panel. The yearly bill rests on it.
+2. **Bench test the mic and board** (Paul, `tools/weekend/bench.html`; **waits until Paul says the board is wired**), then record a week of ordinary outdoor sound with the Wi-Fi recorder.
    Nothing the detector has heard was recorded with our mic, so this is the biggest unknown and costs nothing new.
 3. **Two boards side by side for that week.** It settles whether posts are fooled together, which the two-post result rests on.
 4. **Firmware for the nRF52840:** mic, radio, sleep and charging around `tw_net` and `tw_codec`. Then measure its real current. The battery table rests on data sheets.
@@ -639,8 +645,8 @@ near 37 mph. Model and test on those first. What we hold of one in flight, and h
    against foam, and radio range with the antenna behind the panel.
 6. Test the charger's cold setting on a bench.
 7. Drop-test one dart. The model says frozen ground or gravel would break it (0.8 times the strength
-   needed; 2.5 in hard soil, 8.4 in soft).
-8. Redo the cost and 3D model pages for the new design. The overview and the design page are done (2026-12-24).
+   needed; 2.5 in hard soil, 8.4 in soft; with two cells 0.6, 1.9 and 6.4).
+8. Redo the package and parts prices on `costs.md`, and the 3D model page, for the new design. The yearly costs are done. The overview and the design page are done (2026-12-24).
 9. Ask an export lawyer before anything goes abroad.
 10. **Test a second mic in each post for wind.** Wind noise differs between two mics 9-12 in apart and a drone's sound doesn't. A few dollars, and the board
    can take two. Only worth it if the week outdoors shows wind drowning the drone.

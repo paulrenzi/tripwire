@@ -60,9 +60,9 @@
 
   var svg = el("svg", { viewBox: "0 0 600 590", width: "100%", role: "img",
     "aria-labelledby": "llTitle llDesc", style: "font-family:inherit;color:inherit;display:block" }, box);
-  el("title", { id: "llTitle" }).textContent = "A net of " + NF + " darts in front of a unit, seen from above, with two fibres home";
+  el("title", { id: "llTitle" }).textContent = "A net of " + NF + " darts in front of a unit, seen from above, with two fibers home";
   el("desc", { id: "llDesc" }).textContent = "To scale. " + NF + " listening darts sit in an arc " + (DEPTH / 5280).toFixed(2) +
-    " miles in front of three positions, running 300 feet past 60 degrees either side of them. Two FPV fibres run from a base box " +
+    " miles in front of three positions, running 300 feet past 60 degrees either side of them. Two FPV fibers run from a base box " +
     "behind the unit to the second and second-last darts, the tips; a wire carries alerts from the base box to all three positions. " +
     "Drones come in at 60 mph straight on, 30 degrees from the left and 60 degrees from the right.";
 
@@ -132,7 +132,7 @@
     text(300, top[1] - R - 10, "front row: " + NF + " listening darts, " + (DEPTH / 5280).toFixed(2) + " mi out", { "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: ACC }, gLay);
     var ts = sx(FRONT[NF - 2]);
     text(ts[0] - 4, ts[1] + 26, "tip dart", { "font-size": 13, "font-weight": 700, fill: FIBRE, "text-anchor": "end" }, gLay);
-    text(300, 108, "circles: what each dart hears · purple: a fibre to the base box", { "text-anchor": "middle", "font-size": 13, opacity: 0.85 }, gLay);
+    text(300, 108, "circles: what each dart hears · purple: a fiber to the base box", { "text-anchor": "middle", "font-size": 13, opacity: 0.85 }, gLay);
     route();
   }
 
@@ -161,8 +161,8 @@
     });
     paint();
     var fcut = fibres.filter(function (f) { return f.cut; }).length;
-    if (netEl) netEl.textContent = !dead && !fcut ? "All " + nodes.length + " darts reach the unit. Tap a dart to knock it out, or a fibre to cut it." :
-      [dead ? dead + " knocked out" : "", fcut ? fcut + " fibre" + (fcut > 1 ? "s" : "") + " cut" : ""].filter(Boolean).join(", ") + " · " +
+    if (netEl) netEl.textContent = !dead && !fcut ? "All " + nodes.length + " darts reach the unit. Tap a dart to knock it out, or a fiber to cut it." :
+      [dead ? dead + " knocked out" : "", fcut ? fcut + " fiber" + (fcut > 1 ? "s" : "") + " cut" : ""].filter(Boolean).join(", ") + " · " +
       (cut ? cut + " listening dart" + (cut > 1 ? "s" : "") + " cut off from the unit." : "every live listening dart still reaches the unit.");
   }
   function paint() {
@@ -237,7 +237,7 @@
         packet.setAttribute("opacity", 1);
         packet.setAttribute("cx", A[0] + (B[0] - A[0]) * u); packet.setAttribute("cy", A[1] + (B[1] - A[1]) * u);
         say("A front dart heard it " + commas(st.warn * FTS) + " ft out. Passing the alert home: " +
-          (s === nh - 1 ? "down the fibre to the base box…" : "radio hop " + (s + 1) + " of " + (nh - 1) + "…"));
+          (s === nh - 1 ? "down the fiber to the base box…" : "radio hop " + (s + 1) + " of " + (nh - 1) + "…"));
       } else {
         packet.setAttribute("opacity", 0);
         say("ALERT at all 3 positions, by wire from the base box · drone arrives in about " + fmt(leftS) + ". Take cover.");
@@ -245,7 +245,7 @@
     } else if (st.hit === 99) {
       say("No dart could get it home. Only the unit's own ears catch it, about " + fmt(st.warn) + " out.");
     } else if (st.cutHeard) {
-      say("A dart heard it, but nothing joins it to a working fibre.");
+      say("A dart heard it, but nothing joins it to a working fiber.");
     }
     if (st.t >= 1) {
       st.done = 0.0001;

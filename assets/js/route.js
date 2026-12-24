@@ -61,7 +61,7 @@
       style: "font-family:inherit;color:inherit;display:block" }, box);
     el("title", { id: "rtTitle" }).textContent = "A supply road guarded by posts and a fence of darts, with three drones from the route model";
     el("desc", { id: "rtDesc" }).textContent = "A top-down map of a 4 mile road running toward the front, enemy to the right. Posts stand along the road; " +
-      "a fence of darts about a mile out wraps the road on every side a drone can come from, joined to the road by FPV fibres from tip darts to posts. " +
+      "a fence of darts about a mile out wraps the road on every side a drone can come from, joined to the road by FPV fibers from tip darts to posts. " +
       "A drone flying in to hunt the road is heard at the fence and the stretch it can reach goes hot about 84 seconds before it could get there; trucks stop. " +
       "A second drone flies in and lands beside the road; a post hears it come down and the stretch stays hot until a team clears it. " +
       "A third drone, carried in on foot and launched near the road, is heard about a second before it strikes.";
@@ -113,7 +113,7 @@
     var tp = D.posts[Math.round(D.posts.length * 0.3)].p, tq = sx(tp);
     G.lblPosts = text(tq[0], tq[1] + 16, "posts along the road", { "font-size": 11, "font-weight": 700, fill: GREEN, "text-anchor": "middle" }, G.parts);
     var fb = D.fibres[1], trq = sx(lerp(D.nodes[fb[0]].p, D.nodes[fb[1]].p, 0.5));
-    G.lblTrunk = text(trq[0] + 6, trq[1] + 3, "fibre", { "font-size": 11, "font-weight": 700, fill: FIBRE }, G.parts);
+    G.lblTrunk = text(trq[0] + 6, trq[1] + 3, "fiber", { "font-size": 11, "font-weight": 700, fill: FIBRE }, G.parts);
     // scale
     var mi1 = 5280 * K;
     el("line", { x1: 14, y1: H - 14, x2: 14 + mi1, y2: H - 14, stroke: "currentColor", "stroke-width": 3 });
@@ -172,7 +172,7 @@
     out.push([8, function (u) {
       clearFx(); G.parts.setAttribute("opacity", 1);
       G.clock.textContent = "A guarded road, to scale"; G.board.textContent = ""; G.count.textContent = "";
-      say("A 4-mile road running toward the front. Posts every 1,060 ft along it, placed by hand. A fence of darts about a mile out on every side a drone can come from, dropped by drone. Every 2 mi a tip dart in the fence sends its alerts to a post down an FPV fibre the drone paid out as it laid it.");
+      say("A 4-mile road running toward the front. Posts every 1,060 ft along it, placed by hand. A fence of darts about a mile out on every side a drone can come from, dropped by drone. Every 2 mi a tip dart in the fence sends its alerts to a post down an FPV fiber the drone paid out as it laid it.");
     }]);
     // ---- 1. a drone flies in to hunt the road
     var x1 = 10, heardAt = ev1.heard[ev1.first][0], alertAt = heardAt + 3 + 0.3 * ev1.home.length;

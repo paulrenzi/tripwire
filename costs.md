@@ -29,7 +29,7 @@ nav_primary: 2.2
   <div class="vz-bar-row"><span class="vz-bar-label">Two cells</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:57.4%"></span></span><span class="vz-bar-val">$20,100</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">One cell and side panels</span><span class="vz-bar-track"><span class="vz-bar vz-bar-them" style="width:30.9%"></span></span><span class="vz-bar-val">$10,800</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">Two cells and side panels <em>(the plan)</em></span><span class="vz-bar-track"><span class="vz-bar vz-bar-us" style="width:25.4%"></span></span><span class="vz-bar-val">$8,900</span></div>
-  <p class="vz-bar-note">Model, with guessed loss rates; our cost in a small batch (est.). Three darts at each point so two can agree, and 400 ft of hearing. The panels cut re-lays for flat cells from about 12 a year to about 1. What is left is darts lost to shelling. The panels aren't drawn or tested yet.</p>
+  <p class="vz-bar-note">Model, with guessed loss rates; our cost in a small batch (est.). Three darts at each point so two can agree, and 400 ft of hearing. <strong>The recordings scored so far point to nearer 200 ft, which would make the plan about $22,200.</strong> The panels cut re-lays for flat cells from about 12 a year to about 1. What is left is darts lost to shelling. The panels aren't drawn or tested yet.</p>
 </div>
 
 {: .note }

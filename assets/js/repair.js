@@ -58,8 +58,8 @@
   var svg = el("svg", { viewBox: "0 0 600 590", width: "100%", role: "img",
     "aria-labelledby": "rmTitle rmDesc", style: "font-family:inherit;color:inherit;display:block" }, box);
   el("title", { id: "rmTitle" }).textContent = "How the net is repaired, seen from above";
-  el("desc", { id: "rmDesc" }).textContent = "To scale. A shell cuts the right-hand fibre and alerts re-route along the front row to the left-hand fibre. " +
-    "Within 30 seconds the base box misses the tip's heartbeat and says so. One drone sortie lays a new tip dart and fibre. Then a re-lay sortie flown on a compass 3 degrees off " +
+  el("desc", { id: "rmDesc" }).textContent = "To scale. A shell cuts the right-hand fiber and alerts re-route along the front row to the left-hand fiber. " +
+    "Within 30 seconds the base box misses the tip's heartbeat and says so. One drone sortie lays a new tip dart and fiber. Then a re-lay sortie flown on a compass 3 degrees off " +
     "lands its closing dart out of reach of " + nm(SORTIE[3] + 1) + "; the drone hears a relay from " + nm(SORTIE[2]) + " only, drops a spare 300 feet toward " + nm(SORTIE[3] + 1) + ", and the link is confirmed.";
 
   el("rect", { x: 0, y: 0, width: 600, height: 590, fill: "#efe9d8" });
@@ -80,7 +80,7 @@
   var tally = text(300, UY + 58, "", { "text-anchor": "middle", "font-size": 15, "font-weight": 700, opacity: 0.85 });
   el("line", { x1: 20, y1: 570, x2: 20 + 2000 * FT, y2: 570, stroke: "currentColor", "stroke-width": 3 });
   text(20, 560, "2,000 ft", { "font-size": 13, opacity: 0.85 });
-  text(300, 108, "circles: listening darts · purple: fibres · dotted: planned points", { "text-anchor": "middle", "font-size": 13, opacity: 0.85 });
+  text(300, 108, "circles: listening darts · purple: fibers · dotted: planned points", { "text-anchor": "middle", "font-size": 13, opacity: 0.85 });
 
   var gGhost = el("g", {}), gFib = el("g", {}), gLinks = el("g", {}), gNodes = el("g", {}), gFx = el("g", {});
   var bad = el("line", { stroke: RED, "stroke-width": 2.5, "stroke-dasharray": "6 4", opacity: 0 }, gFx);
@@ -152,7 +152,7 @@
     var whole = fibres.filter(function (f) { return !f.cut && !f.hidden; }).length;
     return { up: up, total: total, fibres: whole };
   }
-  function count(c) { return c.up + " of " + c.total + " darts reach the unit · " + c.fibres + " fibre" + (c.fibres === 1 ? "" : "s") + " home"; }
+  function count(c) { return c.up + " of " + c.total + " darts reach the unit · " + c.fibres + " fiber" + (c.fibres === 1 ? "" : "s") + " home"; }
 
   // ghost rings at the planned points of the re-lay sortie
   SORTIE.forEach(function (i) { var s = sx(PLAN[i]); el("circle", { cx: s[0], cy: s[1], r: 7, fill: "none", stroke: ACC, "stroke-dasharray": "2 2", "stroke-opacity": 0.8 }, gGhost); });
@@ -193,38 +193,38 @@
   var scenes = [
     [3, function (u) {
       clock.textContent = "Day 1, 02:10";
-      say("A shell lands on the right-hand fibre and cuts it.");
+      say("A shell lands on the right-hand fiber and cuts it.");
       var s = sx(CUT_AT);
       if (u < 0.5) { blast.setAttribute("cx", s[0]); blast.setAttribute("cy", s[1]); blast.setAttribute("r", 4 + 40 * u * 2); blast.setAttribute("opacity", 0.6 * (1 - u * 2)); }
       else if (!fibres[1].cut) { blast.setAttribute("opacity", 0); fibres[1].cut = true; tally.textContent = count(route()); }
     }],
     [5, function (u) {
       clock.textContent = "Day 1, 02:10:30";
-      boxLbl.setAttribute("fill", RED); boxLbl.textContent = "fibre B dark";
-      say("The tip checks in down its fibre every 10 s. After 30 s with nothing, the base box shows 'fibre B dark': cut, or the tip is dead. Alerts re-route along the front row to fibre A, so the unit is still covered, on one fibre.");
+      boxLbl.setAttribute("fill", RED); boxLbl.textContent = "fiber B dark";
+      say("The tip checks in down its fiber every 10 s. After 30 s with nothing, the base box shows 'fiber B dark': cut, or the tip is dead. Alerts re-route along the front row to fiber A, so the unit is still covered, on one fiber.");
     }],
     [8, function (u) {
       clock.textContent = "Day 1, 06:20";
       var at = NEWTIP, path = [BASE, at];
-      tally.textContent = "Repair: a new tip dart and fibre";
+      tally.textContent = "Repair: a new tip dart and fiber";
       if (u < 0.4) {
         var p = lerp(BASE, at, u / 0.4); setDrone(p, true);
         newFibre.hidden = false; var a = sx(BASE), b = sx(p);
         newFibre.line.setAttribute("x2", b[0]); newFibre.line.setAttribute("y2", b[1]); newFibre.line.setAttribute("opacity", 1);
         newFibre.line.setAttribute("stroke", FIBRE); newFibre.ring.setAttribute("opacity", 0);
-        say("Repair sortie from the base box at dawn. The new tip's spool pays out a new fibre, tied off at the box, as the drone flies out.");
+        say("Repair sortie from the base box at dawn. The new tip's spool pays out a new fiber, tied off at the box, as the drone flies out.");
       } else if (u < 0.7) {
         setDrone(at, true);
         if (newTip.hidden) { newTip.hidden = false; var e = sx(at); newFibre.line.setAttribute("x2", e[0]); newFibre.line.setAttribute("y2", e[1]); tally.textContent = count(route()); }
         var v = (u - 0.4) / 0.3, a2 = sx(at), b2 = sx(BASE);
         packet.setAttribute("opacity", 1); packet.setAttribute("cx", a2[0] + (b2[0] - a2[0]) * Math.min(1, v * 1.5)); packet.setAttribute("cy", a2[1] + (b2[1] - a2[1]) * Math.min(1, v * 1.5));
-        if (v > 0.6) { boxLbl.setAttribute("fill", GREEN); boxLbl.textContent = "✓ fibre B lit"; }
-        say("The tip lands and checks in down the new fibre. The base box hears it: fibre B is lit.");
+        if (v > 0.6) { boxLbl.setAttribute("fill", GREEN); boxLbl.textContent = "✓ fiber B lit"; }
+        say("The tip lands and checks in down the new fiber. The base box hears it: fiber B is lit.");
       } else {
         packet.setAttribute("opacity", 0);
         setDrone(lerp(at, BASE, (u - 0.7) / 0.3), true);
         tally.textContent = count(route());
-        say("Two fibres again. Our cost: one tip dart, about $100 with its fibre, and about 10 minutes of flying.");
+        say("Two fibers again. Our cost: one tip dart, about $122 with its fiber, and about 10 minutes of flying.");
       }
       if (u > 0.99) drone.setAttribute("opacity", 0);
     }],
