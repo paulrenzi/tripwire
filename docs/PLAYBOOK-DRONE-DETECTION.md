@@ -274,6 +274,24 @@ needed, 400 ft hearing, two 1.2 mi fibers to the position. This is stricter than
 - 🛑 **Pure guesses:** 0.5% of darts lost a day, 1% of fibers cut a day, 2% of small quads lost a flight, 25% of robot cargo lost, 85% landing upright, half shade, and the panel's
   price, weight and fit. Exposure isn't zero until the quad can be reloaded under cover.
 
+**Cutting that bill (Paul, 2026-12-24: 50-80% off, parts from Alibaba).** `forward_zone.py`, section "bulk parts"; every part and its source is in `bulk_parts.py`. **The site pages still show $8,900.**
+
+| Step, each on top of the last | Cost a year | Cut |
+|---|---:|---:|
+| The plan above, a $49.50 dart | $8,900 | |
+| Bulk parts, a $24.70 dart, a $340 drone, cheaper fiber ends | $5,100 | 43% |
+| **Eight side panels, not four** (a $27.30 dart) | $4,400 | 51% |
+| **Darts ride up on heavy supply drones, not robots** | **$3,400** | **62%** |
+| One fiber a mile, not two (not recommended until we know how often one is cut) | $2,900 | 67% |
+
+- At 200 ft of hearing the 62% row costs $7,800, not $22,200.
+- 🛑 **These are asking prices for 1,000 darts, before shipping and duty. No seller has been contacted.** If they are all 30% too low, the 51% row is $5,300.
+- **Fiber has no slack:** our $48 a mile is the going price. Some made-in-china pages still ask $2-4 a km, probably old prices.
+- **Panels:** four on two cells run flat in half shade every winter of 11, eight in 1 of 11. One cell with eight is $4,000 but goes dark in 6 of 11. Eight aren't drawn, and may not fit.
+- **Ruled out:** a single-use D cell ($5,200, more darts wear out); one-chip radio-and-processor modules such as Ra-08H (64 KB of memory, the detector alone takes about 62).
+- **The supply-drone step** uses the published 1.4-3.3% lost a flight and counts no losses on the way to the drone's crew. At 10% lost a flight it is $4,700, no better than robots.
+- **The $3.49 processor board is a clone.** Same chip name as the drawn board, but no mic or tilt sensor, and people report higher sleep current. Measure one before planning on it.
+
 ### The detector must be replaced
 
 **Replaced on the XIAO build 2026-12-24 (next section).** Batear's own roles still use the rule. 🛑 **That rule doesn't hear FPVs.** `tools/sensormodel/real_audio.py` scored it on 48 minutes of
@@ -635,7 +653,7 @@ near 37 mph. Model and test on those first. What we hold of one in flight, and h
 
 
 **Open, in this order**
-1. **Draw the forward-zone dart:** two cells, four side panels, and a cloth disc on the tail for high drops. Then price a real panel. The yearly bill rests on it.
+1. **Draw the forward-zone dart:** two cells, eight side panels if they fit (four if not), and a cloth disc on the tail for high drops. Then price a real panel. The yearly bill rests on it.
 2. **Bench test the mic and board** (Paul, `tools/weekend/bench.html`; **waits until Paul says the board is wired**), then record a week of ordinary outdoor sound with the Wi-Fi recorder.
    Nothing the detector has heard was recorded with our mic, so this is the biggest unknown and costs nothing new.
 3. **Two boards side by side for that week.** It settles whether posts are fooled together, which the two-post result rests on.

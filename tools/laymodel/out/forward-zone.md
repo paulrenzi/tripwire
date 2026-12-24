@@ -74,6 +74,44 @@ Three darts a point, hearing 400 ft, two fibers a mile to the position.
 | Laid by heavy drone, 3.3% lost a flight | 11.8 | 12 | 83 | 11.4 | 0.38 | $11,600 | 0 | 5.9 | 97% |
 | Laid by heavy drone, 10% lost a flight | 12.0 | 13 | 93 | 12.2 | 1.38 | $21,000 | 0 | 6.3 | 97% |
 
+## The same row on bulk parts (small quad, rides up by robot)
+Alibaba-class asking prices at 1,000 darts, before shipping and duty; parts and sources in bulk_parts.py.
+
+| Case | Visits a year | Flights | Darts | Fibers | Drones lost | Cost a year | Walking in, h | At launch or fetching, h | Row whole, days |
+|---|---|---|---|---|---|---|---|---|---|
+| Today's parts, two cells and four panels | 11.3 | 33 | 83 | 12.0 | 0.65 | $8,900 | 0 | 2.7 | 97% |
+| Bulk parts, two cells and four panels | 11.3 | 33 | 83 | 12.0 | 0.65 | $5,100 | 0 | 2.7 | 97% |
+| One cell and eight panels (goes dark in 6 winters of 11) | 10.6 | 26 | 60 | 11.1 | 0.56 | $4,000 | 0 | 2.2 | 97% |
+| **Two cells and eight panels (1 winter of 11)** | 10.8 | 27 | 61 | 10.9 | 0.57 | $4,400 | 0 | 2.3 | 97% |
+| Single-use D cell, no panels | 15.5 | 45 | 121 | 13.4 | 0.95 | $6,200 | 0 | 3.8 | 96% |
+| Single-use D cell and four panels | 13.3 | 36 | 89 | 11.7 | 0.70 | $5,200 | 0 | 3.0 | 96% |
+
+Two cells and eight panels, taking more out:
+
+| Case | Visits a year | Flights | Darts | Fibers | Drones lost | Cost a year | Walking in, h | At launch or fetching, h | Row whole, days |
+|---|---|---|---|---|---|---|---|---|---|
+| One fiber, not two | 13.4 | 28 | 62 | 6.8 | 0.47 | $3,800 | 0 | 2.3 | 96% |
+| Radio relays and no fiber | 10.5 | 29 | 81 | 0.0 | 0.51 | $3,600 | 0 | 2.4 | 97% |
+| **Darts ride up on supply drones, not robots** | 10.8 | 27 | 61 | 10.9 | 0.57 | $3,400 | 0 | 2.3 | 97% |
+|   same, 10% of those drones lost a flight, not 2.3% | 10.8 | 27 | 61 | 10.9 | 0.57 | $4,700 | 0 | 2.3 | 97% |
+|   same, 2.3% lost, hearing 200 ft | 17.9 | 64 | 187 | 12.1 | 1.31 | $7,800 | 0 | 5.3 | 95% |
+| Supply drones and one fiber | 13.4 | 28 | 62 | 6.8 | 0.47 | $2,900 | 0 | 2.3 | 96% |
+| Today's parts and four panels, but on supply drones | 11.3 | 33 | 83 | 12.0 | 0.65 | $6,900 | 0 | 2.7 | 97% |
+| Two darts a point, either one can raise the alarm | 7.3 | 19 | 39 | 10.5 | 0.38 | $3,300 | 0 | 1.6 | 98% |
+
+If the guesses are wrong (two cells and eight panels, two fibers):
+
+| Case | Visits a year | Flights | Darts | Fibers | Drones lost | Cost a year | Walking in, h | At launch or fetching, h | Row whole, days |
+|---|---|---|---|---|---|---|---|---|---|
+| Hearing 200 ft | 17.9 | 64 | 187 | 12.1 | 1.31 | $10,100 | 0 | 5.3 | 95% |
+| Hearing 656 ft | 8.6 | 19 | 36 | 10.6 | 0.36 | $3,200 | 0 | 1.6 | 98% |
+| Three-quarter shade, not half | 11.4 | 33 | 83 | 11.8 | 0.67 | $5,500 | 0 | 2.8 | 97% |
+| Drawing half as much again | 11.5 | 34 | 86 | 12.2 | 0.65 | $5,600 | 0 | 2.8 | 97% |
+| Darts lost 1% a day, not 0.5% | 20.1 | 50 | 120 | 15.5 | 0.91 | $7,600 | 0 | 4.2 | 95% |
+| Fibers cut 5% a day, not 1% | 17.8 | 45 | 62 | 35.8 | 0.91 | $8,000 | 0 | 3.8 | 95% |
+| 70% land upright, not 85% | 10.8 | 34 | 74 | 13.3 | 0.68 | $5,300 | 0 | 2.9 | 97% |
+| Every bulk price 30% too low | 10.8 | 27 | 61 | 10.9 | 0.57 | $5,300 | 0 | 2.3 | 97% |
+
 ## Where the heavy drone can launch from
 
 20% of the battery left at landing. Windy: 9 mph toward the enemy and a 5 mph gust, so the way home is upwind.
@@ -90,5 +128,7 @@ Three darts a point, hearing 400 ft, two fibers a mile to the position.
 ## Sums to check by hand
 
 - The same three-dart flight uses 65% of a pack in lay_model.py and 65% here.
-- First lay: 10 points x 3 darts / 0.85 upright = 35 darts, 19.8 lb, plus 2 fibers at $142.
-- A dart: 9.0 oz, $49.50. A year: (82.8 darts x $49.50 + 12.02 fibers x $142) / 0.75 that arrive = $7741; 0.65 drones x $920 + 32.7 flights x $0.30 = $610; robots lost, by weight, $536; total $8887.
+- Today's parts. First lay: 10 points x 3 darts / 0.85 upright = 35 darts, 19.8 lb, plus 2 fibers at $142.
+- A dart: 9.0 oz, $49.50. A year: (82.8 darts x $49.50 + 12.02 fibers x $142) / 0.75 that arrive = $7741; 0.65 drones x $920 + 32.7 flights x $0.30 = $610; robots lost, by weight, $536; home box $0; total $8887.
+- Bulk parts, two cells and eight panels. First lay: 10 points x 3 darts / 0.85 upright = 35 darts, 21.8 lb, plus 2 fibers at $99.
+- A dart: 9.9 oz, $27.30. A year: (61.0 darts x $27.30 + 10.94 fibers x $99) / 0.75 that arrive = $3663; 0.57 drones x $340 + 27.0 flights x $0.30 = $203; robots lost, by weight, $450; home box $40; total $4356.

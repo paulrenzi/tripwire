@@ -14,10 +14,10 @@ reports the last two: darts wear out, get lost and get replaced, fibres get cut,
 
     py forward_zone.py [--runs 200] [--seed 7]
 
-Stdlib only, about a minute. ASSUME marks a planning number nobody has measured. SOURCE marks one from public
+Stdlib only, under a minute. ASSUME marks a planning number nobody has measured. SOURCE marks one from public
 reporting, listed in docs/PLAYBOOK-DRONE-DETECTION.md section 3.
 """
-import functools, math, os, random, sys
+import functools, math, multiprocessing, os, random, sys
 import lay_model as lm
 
 MILE, G_LB, G_OZ = 5280.0, 453.6, 28.35
@@ -41,6 +41,10 @@ USE_DAY = 3.8 * 24            # mAh a day, nRF52840 always listening (power_budg
 CELL = 3500 * 0.8
 SUN_UA = (63, 116, 184, 238, 288, 310, 304, 286, 236, 170, 89, 56)   # mAh a day from four side panels in the open, eastern Ukraine, January first (fin_solar.py)
 SHADE = 0.5                   # share of that sun a dart in grass or by a tree line gets ASSUME
+# A single-use D cell, ER34615: "19 Ah" on the label, about 16.5 Ah at 5 mA (Jauch, Ultralife and EVE sheets) SOURCE, 20% off for cold.
+# It can't be recharged, so panels only carry the dart while the sun is up: mAh a day covered, by month (fin_solar.py's sun, four panels)
+D_CELL, D_EXTRA_G = 16500 * 0.8, 77.0                                # 115 g cell for a 48 g one, and 10 g of wider body ASSUME
+D_SUN = {0: (0,) * 12, 1.0: (22, 30, 40, 46, 53, 56, 55, 50, 44, 36, 28, 22), .5: (16, 25, 35, 42, 49, 52, 51, 47, 40, 32, 21, 15), .25: (10, 17, 27, 35, 42, 46, 45, 42, 34, 25, 13, 8)}
 SWAP_LEFT = 10                # on a visit, also replace a dart with fewer days left than this ASSUME
 
 # ---- money, small batch, our cost ASSUME ----------------------------------------------------
@@ -49,6 +53,13 @@ PANELS_USD, PANELS_G = 6.5, 25.0
 CLOTH_USD, CLOTH_G = 0.5, 4.0
 FIBRE_USD_MI, SPOOL_USD, END_USD = 48.0, 15.0, 20.0   # fibre SOURCE; spool, laser and driver; the box at the home end
 FIBRE_G_MI = 105.0            # bare fibre; a 1.2 mi spool with its laser is lay_model's 157 g
+# The same dart from Alibaba-class suppliers, 1,000 at a time, before shipping and duty (bulk_parts.py lists every part and its
+# source). Asking prices SOURCE, not quotes. "set" is the four-panel set; a case can carry one or two of them
+BULK_DART_USD = {1: 19.6, 2: 22.1, "D": 20.93}
+KITS = {"today": dict(dart=DART_USD, set=PANELS_USD, spool=SPOOL_USD, end=END_USD, quad=920.0, box=0.0),
+        "bulk": dict(dart=BULK_DART_USD, set=2.6, spool=11.0, end=3.0, quad=340.0, box=40.0)}   # the home box stays; a new fibre plugs into it
+KITS["bulk+30%"] = {k: {n: 1.3 * u for n, u in v.items()} if isinstance(v, dict) else 1.3 * v for k, v in KITS["bulk"].items()}
+SUPPLY_LB = 33.0              # a heavy supply drone's load SOURCE
 ROBOT_USD, ROBOT_LB = 14000.0, 500.0   # middle of $8,000-20,000 and 440-660 lb SOURCE
 
 # ---- people ASSUME --------------------------------------------------------------------------
@@ -128,11 +139,16 @@ class Case:
         c.way, c.cells, c.sun, c.m, c.need, c.hear, c.link, c.tips = way, cells, sun, m, need, hear, link, tips
         c.lost, c.cut, c.p_land = k.get("lost", P_LOST_DAY), k.get("cut", P_CUT_DAY), k.get("p_land", P_LAND)
         c.p_heavy, c.shade, c.use = k.get("p_heavy", P_HEAVY_LOST), k.get("shade", SHADE), k.get("use", USE_DAY)
+        c.sets, c.kit, c.p_robot = k.get("sets", 1) if sun else 0, KITS[k.get("kit", "today")], k.get("p_robot", P_ROBOT_LOST)
+        c.ride = k.get("ride", "robot")                             # what brings the darts up to the position: a supply robot or a supply drone
         c.craft = HEAVY if way == "heavy" else QUAD
+        c.craft_usd = HEAVY.usd if way == "heavy" else c.kit["quad"]
         c.release = c.craft.cruise if way == "heavy" and high else lm.DROP_AGL
         cloth = way == "heavy" and high
-        c.g = lm.DART_KITS[cells] + (PANELS_G if sun else 0) + (CLOTH_G if cloth else 0)
-        c.usd = DART_USD[cells] + (PANELS_USD if sun else 0) + (CLOTH_USD if cloth else 0)
+        d = cells == "D"; c.full = D_CELL if d else CELL * cells
+        c.sun_day = tuple(v - c.use for v in D_SUN[c.shade if c.sets else 0]) if d else tuple(v * c.shade * c.sets - c.use for v in SUN_UA)
+        c.g = (lm.DART_KITS[1] + D_EXTRA_G if d else lm.DART_KITS[cells]) + PANELS_G * c.sets + (CLOTH_G if cloth else 0)
+        c.usd = c.kit["dart"][cells] + c.kit["set"] * c.sets + (CLOTH_USD if cloth else 0)
         c.step, c.out = spacing(hear)
         n = math.ceil(MILE / c.step - 1e-9)
         c.sites = [(-MILE / 2 + (i + .5) * MILE / n, m, need) for i in range(n)]
@@ -141,7 +157,7 @@ class Case:
             c.tips = 0; k_ = math.ceil(c.out / HOP) - 1
             c.sites += [(0.0, 2, 1)] * k_
         c.tip_g = c.g + lm.TIP_EXTRA_G + FIBRE_G_MI * max(0, c.fibre_mi - FIBRE_MI)
-        c.tip_usd = c.usd + c.fibre_mi * FIBRE_USD_MI + SPOOL_USD + END_USD if c.tips else 0.0
+        c.tip_usd = c.usd + c.fibre_mi * FIBRE_USD_MI + c.kit["spool"] + c.kit["end"] if c.tips else 0.0
         c.p_cut = 1 - (1 - c.cut) ** (c.fibre_mi / FIBRE_MI)
 
     @functools.lru_cache(None)
@@ -192,12 +208,12 @@ Case.short = short
 
 def year(c, rng, years=3):
     """Run the row day by day; count the last years-1 years. A dart is its charge in mAh."""
-    full = CELL * c.cells; row = [[] for _ in c.sites]; fib = []; day0 = rng.randrange(365)
+    full = c.full; row = [[] for _ in c.sites]; fib = []; day0 = rng.randrange(365)
     tally = dict(flights=0, lost=0, darts=0, tips=0, out_h=0.0, visits=0, lb=0.0); ok = days = 0
     for d in range(365 * years):
         if d == 365: tally = dict.fromkeys(tally, 0); ok = days = 0
         mon = int(((d + day0) % 365) / 30.4167)
-        gain = (SUN_UA[mon] * c.shade if c.sun else 0.0) - c.use
+        gain = c.sun_day[mon]
         for i, ds in enumerate(row):
             row[i] = [min(full, q + gain) for q in ds if q + gain > 0 and rng.random() >= c.lost]
         fib = [min(full, q + gain) for q in fib if q + gain > 0 and rng.random() >= c.lost and rng.random() >= c.p_cut]
@@ -219,15 +235,24 @@ def year(c, rng, years=3):
     r["walk_h"] = r["lb"] / CARRY_LB * 2 * WALK_MI / WALK_MPH if c.way == "carried" else 0.0
     r["ok"] = ok / days
     goods = r["darts"] * c.usd + r["tips"] * c.tip_usd
-    if c.way != "carried": goods = goods / (1 - P_ROBOT_LOST); r["freight"] = r["lb"] / (1 - P_ROBOT_LOST) / ROBOT_LB * P_ROBOT_LOST * ROBOT_USD
+    if c.ride == "drone":                                            # sharing full 33 lb supply loads; losses on the way to the drone's crew aren't counted
+        p = c.p_heavy; goods = goods / (1 - p); r["freight"] = r["lb"] / (1 - p) / SUPPLY_LB * (p * HEAVY.usd + HEAVY.wear)
+    elif c.way != "carried": goods = goods / (1 - c.p_robot); r["freight"] = r["lb"] / (1 - c.p_robot) / ROBOT_LB * c.p_robot * ROBOT_USD
     else: r["freight"] = 0.0
-    r["goods"], r["craft"] = goods, r["lost"] * c.craft.usd + r["flights"] * c.craft.wear
-    r["usd"] = goods + r["craft"] + r["freight"]
+    r["goods"], r["craft"] = goods, r["lost"] * c.craft_usd + r["flights"] * c.craft.wear
+    r["usd"] = goods + r["craft"] + r["freight"] + (c.kit["box"] if c.tips else 0.0)
     return r
 
 
-@functools.lru_cache(None)
 def run(c, runs, seed):
+    return DONE.pop(0) if DONE else _run((c, runs, seed))
+
+
+DONE = []                                                    # results worked out ahead by the pool, in the order main() asks
+
+
+def _run(a):
+    c, runs, seed = a
     rng = random.Random(seed); rs = [year(c, rng) for _ in range(runs)]
     return {k: sum(r[k] for r in rs) / runs for k in rs[0]}
 
@@ -275,10 +300,23 @@ def check_quad():
 
 
 def main(argv):
+    """Twice through report(): once to list the cases, then again with every case already worked out in parallel."""
+    global run
+    real, asked = run, []
+    def note(c, runs, seed): asked.append((c, runs, seed)); return dict.fromkeys(("flights", "lost", "darts", "tips", "out_h", "visits", "lb", "walk_h", "ok", "freight", "goods", "craft", "usd"), 0.0)
+    run = note; report(argv, dry=True); run = real
+    with multiprocessing.Pool(min(8, os.cpu_count() or 1)) as p: DONE.extend(p.map(_run, asked, chunksize=1))
+    report(argv)
+    assert not DONE
+
+
+def report(argv, dry=False):
     runs = int(argv[argv.index("--runs") + 1]) if "--runs" in argv else 200
     seed = int(argv[argv.index("--seed") + 1]) if "--seed" in argv else 7
     md = []
-    def say(x=""): print(x, flush=True); md.append(x)
+    def say(x=""):
+        if not dry: print(x, flush=True)
+        md.append(x)
     HEAD = "| Case | Visits a year | Flights | Darts | Fibers | Drones lost | Cost a year | Walking in, h | At launch or fetching, h | Row whole, days |\n|---|---|---|---|---|---|---|---|---|---|"
     def row(label, c):
         r = run(c, runs, seed)
@@ -300,7 +338,7 @@ def main(argv):
     say(); say("## The first lay, two cells and side panels"); say()
     say("| Laid by | Flights | Darts | Fibers | Drones lost | People at launch or fetching, h |"); say("|---|---|---|---|---|---|")
     for w, l in (("rides", "Small quad"), ("heavy", "Heavy drone")):
-        r = first_lay(Case(w, sun=True), 2000, seed); say("| %s | %.1f | %.0f | %.1f | %.2f | %.1f |" % (l, r["flights"], r["darts"], r["tips"], r["lost"], r["out_h"]))
+        r = first_lay(Case(w, sun=True), 1 if dry else 2000, seed); say("| %s | %.1f | %.0f | %.1f | %.2f | %.1f |" % (l, r["flights"], r["darts"], r["tips"], r["lost"], r["out_h"]))
     say(); say("## Darts at each point (small quad, two cells and side panels)"); say(); say(HEAD)
     row("One, no second post to agree", Case("rides", sun=True, m=1, need=1)); row("Two, one may fail", Case("rides", sun=True, m=2, need=1))
     row("Two, both needed", Case("rides", sun=True, m=2, need=2)); row("**Three, two needed**", Case("rides", sun=True)); row("Four, two needed", Case("rides", sun=True, m=4))
@@ -313,6 +351,24 @@ def main(argv):
     row("Darts lost 1% a day, not 0.5%", Case("rides", sun=True, lost=.01)); row("Darts lost 0.1% a day", Case("rides", sun=True, lost=.001))
     row("Fibers cut 5% a day, not 1%", Case("rides", sun=True, cut=.05)); row("70% land upright, not 85%", Case("rides", sun=True, p_land=.7))
     row("Laid by heavy drone, 1.4% lost a flight", Case("heavy", sun=True, p_heavy=.014)); row("Laid by heavy drone, 3.3% lost a flight", Case("heavy", sun=True, p_heavy=.033)); row("Laid by heavy drone, 10% lost a flight", Case("heavy", sun=True, p_heavy=.10))
+    say(); say("## The same row on bulk parts (small quad, rides up by robot)")
+    say("Alibaba-class asking prices at 1,000 darts, before shipping and duty; parts and sources in bulk_parts.py."); say(); say(HEAD)
+    B = dict(sun=True, kit="bulk"); T = dict(B, sets=2); L = dict(B, cells="D")
+    row("Today's parts, two cells and four panels", Case("rides", sun=True)); row("Bulk parts, two cells and four panels", Case("rides", **B))
+    row("One cell and eight panels (goes dark in 6 winters of 11)", Case("rides", **dict(T, cells=1))); row("**Two cells and eight panels (1 winter of 11)**", Case("rides", **T))
+    row("Single-use D cell, no panels", Case("rides", cells="D", kit="bulk")); row("Single-use D cell and four panels", Case("rides", **L))
+    say(); say("Two cells and eight panels, taking more out:"); say(); say(HEAD)
+    row("One fiber, not two", Case("rides", **dict(T, tips=1))); row("Radio relays and no fiber", Case("rides", **dict(T, link="radio")))
+    row("**Darts ride up on supply drones, not robots**", Case("rides", **dict(T, ride="drone"))); row("  same, 10% of those drones lost a flight, not 2.3%", Case("rides", **dict(T, ride="drone", p_heavy=.10)))
+    row("  same, 2.3% lost, hearing 200 ft", Case("rides", **dict(T, ride="drone", hear=200))); row("Supply drones and one fiber", Case("rides", **dict(T, ride="drone", tips=1)))
+    row("Today's parts and four panels, but on supply drones", Case("rides", sun=True, ride="drone"))
+    row("Two darts a point, either one can raise the alarm", Case("rides", **dict(T, m=2, need=1)))
+    for lab, X in (("two cells and eight panels", T),):
+        say(); say("If the guesses are wrong (%s, two fibers):" % lab); say(); say(HEAD)
+        row("Hearing 200 ft", Case("rides", **dict(X, hear=200))); row("Hearing 656 ft", Case("rides", **dict(X, hear=656)))
+        row("Three-quarter shade, not half", Case("rides", **dict(X, shade=.25))); row("Drawing half as much again", Case("rides", **dict(X, use=USE_DAY * 1.5)))
+        row("Darts lost 1% a day, not 0.5%", Case("rides", **dict(X, lost=.01))); row("Fibers cut 5% a day, not 1%", Case("rides", **dict(X, cut=.05)))
+        row("70% land upright, not 85%", Case("rides", **dict(X, p_land=.7))); row("Every bulk price 30% too low", Case("rides", **dict(X, kit="bulk+30%")))
     say(); say("## Where the heavy drone can launch from"); say()
     say("20% of the battery left at landing. Windy: 9 mph toward the enemy and a 5 mph gust, so the way home is upwind."); say()
     say("| Load | Weight | Lets go from | Behind the front line, windy | Calm |"); say("|---|---|---|---|---|")
@@ -324,10 +380,12 @@ def main(argv):
         say("| %s | %.0f lb | %d ft | %s | %s |" % (lab, w[1] / G_LB, c.release, mi(w[0]), mi(q[0])))
     say(); say("## Sums to check by hand"); say()
     say("- The same three-dart flight uses %.0f%% of a pack in lay_model.py and %.0f%% here." % tuple(100 * v for v in check_quad()))
-    c = Case("rides", sun=True); r = run(c, runs, seed)
-    say("- First lay: %d points x %d darts / %.2f upright = %.0f darts, %.1f lb, plus 2 fibers at $%.0f." % (len(c.sites), c.m, c.p_land, len(c.sites) * c.m / c.p_land, len(c.sites) * c.m / c.p_land * c.g / G_LB, c.tip_usd))
-    say("- A dart: %.1f oz, $%.2f. A year: (%.1f darts x $%.2f + %.2f fibers x $%.0f) / %.2f that arrive = $%.0f; %.2f drones x $%d + %.1f flights x $%.2f = $%.0f; robots lost, by weight, $%.0f; total $%.0f." % (
-        c.g / G_OZ, c.usd, r["darts"], c.usd, r["tips"], c.tip_usd, 1 - P_ROBOT_LOST, r["goods"], r["lost"], c.craft.usd, r["flights"], c.craft.wear, r["craft"], r["freight"], r["usd"]))
+    for lab, c in (("Today's parts", Case("rides", sun=True)), ("Bulk parts, two cells and eight panels", Case("rides", sun=True, kit="bulk", sets=2))):
+        r = run(c, runs, seed)
+        say("- %s. First lay: %d points x %d darts / %.2f upright = %.0f darts, %.1f lb, plus 2 fibers at $%.0f." % (lab, len(c.sites), c.m, c.p_land, len(c.sites) * c.m / c.p_land, len(c.sites) * c.m / c.p_land * c.g / G_LB, c.tip_usd))
+        say("- A dart: %.1f oz, $%.2f. A year: (%.1f darts x $%.2f + %.2f fibers x $%.0f) / %.2f that arrive = $%.0f; %.2f drones x $%d + %.1f flights x $%.2f = $%.0f; robots lost, by weight, $%.0f; home box $%.0f; total $%.0f." % (
+            c.g / G_OZ, c.usd, r["darts"], c.usd, r["tips"], c.tip_usd, 1 - c.p_robot, r["goods"], r["lost"], c.craft_usd, r["flights"], c.craft.wear, r["craft"], r["freight"], c.kit["box"], r["usd"]))
+    if dry: return
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "forward-zone.md")
     open(p + ".new", "w", encoding="utf-8").write("\n".join(md) + "\n"); os.replace(p + ".new", p)
 
