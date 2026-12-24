@@ -214,7 +214,7 @@ replaces these numbers when it exists.
 ### The forward zone: nothing goes in by hand (Paul, 2026-12-24)
 
 **Forward zone** means the strip on both sides of the front line where drones watch the ground and strike anything that moves, so people can't safely walk in.
-Public reporting, the sources below and our older site pages call it the "kill zone". It is the same place. A **dart** is our listening post with fins in place
+Public reporting and the sources below call it the "kill zone". The site pages say forward zone too. It is the same place. A **dart** is our listening post with fins in place
 of the solar panel, so a drone can drop it and it stands in the ground. It holds a mic, a radio, a battery and sometimes a fiber link. It listens and warns.
 
 🔑 **The rule (Paul, 2026-12-24, reworded from his message):** the darts are great, and can use the same cheap fiber optics as the drones they protect troops from.

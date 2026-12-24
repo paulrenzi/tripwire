@@ -13,7 +13,7 @@ nav_tripwire: 5
 ### Distance behind the front line
 
 <div class="vz-bars">
-  <div class="vz-bar-row"><span class="vz-bar-label">Most intense kill zone</span><span class="vz-bar-track"><span class="vz-bar" style="width:15.5%;background:transparent"></span><span class="vz-bar vz-bar-us" style="width:15.5%"></span></span><span class="vz-bar-val">3.1–6.2 mi</span></div>
+  <div class="vz-bar-row"><span class="vz-bar-label">Forward zone, most intense part</span><span class="vz-bar-track"><span class="vz-bar" style="width:15.5%;background:transparent"></span><span class="vz-bar vz-bar-us" style="width:15.5%"></span></span><span class="vz-bar-val">3.1–6.2 mi</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">Strikes still reach</span><span class="vz-bar-track"><span class="vz-bar" style="width:0.0%;background:transparent"></span><span class="vz-bar vz-bar-us-light" style="width:95.0%"></span></span><span class="vz-bar-val">to ~19 mi</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">Infantry walk in from their vehicles</span><span class="vz-bar-track"><span class="vz-bar" style="width:10.0%;background:transparent"></span><span class="vz-bar vz-bar-them" style="width:35.0%"></span></span><span class="vz-bar-val">2–9 mi</span></div>
   <div class="vz-bar-row"><span class="vz-bar-label">How far a fiber-optic FPV reaches</span><span class="vz-bar-track"><span class="vz-bar" style="width:31.0%;background:transparent"></span><span class="vz-bar vz-bar-them" style="width:29.0%"></span></span><span class="vz-bar-val">6.2–12 mi</span></div>
@@ -68,8 +68,10 @@ What the ground actually looks like for Ukrainian infantry in 2024–2026, and w
 
 </details>
 
-<details class="layer" id="the-drone-kill-zone" markdown="block">
-<summary><span class="layer-title">The drone kill zone</span><span class="layer-sub">How deep it is, walking in, long stays, resupply by drone, fiber-optic reach and ambushes</span></summary>
+<details class="layer" id="the-forward-zone" markdown="block">
+<summary><span class="layer-title">The forward zone</span><span class="layer-sub">How deep it is, walking in, long stays, resupply by drone, fiber-optic reach and ambushes</span></summary>
+
+The forward zone is the band on both sides of the front line where drones watch the ground and strike anything that moves. Soldiers and reporters call it the "kill zone".
 
 - **It is miles deep, and growing.** Estimates vary by source and sector:
   - A sergeant of the 24th Brigade: the grey zone grew from 0.31–1.2 mi to about 3.1–4.3 mi ([Militarnyi](https://militarnyi.com/en/articles/the-kill-zone-of-modern-warfare-size-and-structure-control-and-means-of-destruction-survival-and-shifting-the-lines/)).

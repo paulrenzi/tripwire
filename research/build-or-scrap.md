@@ -182,6 +182,6 @@ Beyond those linked above:
 - [Militarnyi: Lithuania's Sky Fortress pilot (Oct 2026)](https://militarnyi.com/en/news/lit-ukr-skyfortress-acoustic-uav-detection/)
 - [Kyiv Post: DEPO Ventures invests in Zvook (Oct 2026)](https://kyivpost.com/post/86941)
 - [Defence24: Ustka acoustic trial (Apr 2026)](https://defence24.pl/polityka-obronna/drony-bez-szans-mon-ujawnia-przelomowe-testy)
-- [NPR: the kill zone (Oct 2026)](https://www.npr.org/2026/10/05/nx-s1-5925803/drones-buzz-overhead-troops-hunker-underground-in-ukraines-hellish-kill-zone)
+- [NPR: drones overhead, troops underground (Oct 2026)](https://www.npr.org/2026/10/05/nx-s1-5925803/drones-buzz-overhead-troops-hunker-underground-in-ukraines-hellish-kill-zone)
 
 </details>

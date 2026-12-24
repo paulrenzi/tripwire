@@ -420,7 +420,7 @@ The phone's one real advantage is computing power. A listener only has to answer
 
 **For the first builds, they should.** Placing listeners by hand tests what decides everything (radio range, detection range and battery: T9, T11, T12) without also depending on the drop and no-GPS flights (T13, T14). People also place them better: upright, hidden, and at belt edges where the radio carries.
 
-The drone earns its place later. A row a mile out sits inside the drone kill zone, which units describe as 3.1–4.3 mi deep or more ([source]({{ site.baseurl }}{% link research/field-conditions.md %}#the-drone-kill-zone)). Every walk out risks people and takes hours, and lines need re-laying as listeners die. A drone sortie takes minutes and risks a drone. Placing by hand stays the right tool near the unit: the inner ring, the [edge receiver](#getting-alerts-out-of-the-trees), and nights when the drone can't fly.
+The drone earns its place later. A row a mile out sits inside the forward zone, the band beside the front where drones strike anything that moves. Units describe it as 3.1–4.3 mi deep or more ([source]({{ site.baseurl }}{% link research/field-conditions.md %}#the-forward-zone)). Every walk out risks people and takes hours, and lines need re-laying as listeners die. A drone sortie takes minutes and risks a drone. Placing by hand stays the right tool near the unit: the inner ring, the [edge receiver](#getting-alerts-out-of-the-trees), and nights when the drone can't fly.
 
 ### Is it worth it if it works exactly as specified?
 
@@ -435,7 +435,7 @@ How many lives a minute saves is for front-line users to refine, not a test benc
 
 ### Should listeners be retrievable, for example by a magnet on the drone?
 
-**Not in the field (an inference).** A listener costs $17–50. Picking one up means the drone hovering low over each listener, inside the kill zone, exposed just as it was when it dropped it. Finding a listener would also need better than the 66–160 ft the drop plan gives, so it would need a homing signal: another emission. A magnetic pickup is buildable; it just doesn't pay.
+**Not in the field (an inference).** A listener costs $17–50. Picking one up means the drone hovering low over each listener, inside the forward zone, exposed just as it was when it dropped it. Finding a listener would also need better than the 66–160 ft the drop plan gives, so it would need a homing signal: another emission. A magnetic pickup is buildable; it just doesn't pay.
 
 **Yes on test ranges,** where boards are reused across dozens of trials. A buzzer or light that turns on when commanded, and a person walking out, is enough.
 

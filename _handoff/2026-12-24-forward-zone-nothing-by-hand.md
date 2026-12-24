@@ -22,8 +22,8 @@ sends a warning. Nothing else.
   the flights, darts and cost of doing that.
 - **Carrier:** the drone or ground robot that brings darts in. It is a delivery vehicle.
 - **Forward zone:** the strip on both sides of the front line where drones watch the ground and
-  strike anything that moves, so people can't safely walk in. Public reporting, the saved source
-  pages and our older site pages call it the "kill zone". It is the same place. The job here is
+  strike anything that moves, so people can't safely walk in. Public reporting and the saved
+  source pages call it the "kill zone". It is the same place. The job here is
   to keep people out of it: the warning posts go in without anyone walking them in.
 
 ## Paul's direction (2026-12-24, reworded from his message)
@@ -92,9 +92,8 @@ Read the playbook section first. It has the sources and nine places where today'
 4. **Then the pages:** `models/line-layout.md`, `models/route-guard.md`, `costs.md`, and the
    zone's depth on `research/field-conditions.md` (it says 3.1–6.2 mi, from December 2025;
    2026 sources say 9.3–15.5 mi). Split "supply lanes, by hand" from "forward zone, by air or
-   robot". Add a changelog row. US units, source links. The live pages still use the reporters'
-   phrase for the zone. Which name the pages use is Paul's call and he hasn't made it, so keep
-   each page's own wording unless he says otherwise.
+   robot". Add a changelog row. US units, source links. The live pages say "forward zone" too
+   (Paul, 2026-12-24), and the zone's section on that page is `#the-forward-zone`.
 5. **Render every changed live page** at phone width (390) and desktop (1280) with `?cb=<sha>`
    before calling it done. The site rebuilds in 1–2 minutes.
 6. Update the playbook in place, commit your own files by path, push.
