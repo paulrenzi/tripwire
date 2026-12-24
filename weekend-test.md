@@ -31,10 +31,14 @@ nav_primary: 4
 
 ## The steps
 
+### First, at a desk
+
+**Do the [bench test]({{ site.baseurl }}/tools/weekend/bench.html) before anything else.** It takes about 10 minutes and shows whether the mic works and whether the detector hears a fiber-optic FPV through it.
+
 ### At home, the day before
 
 1. **Flash both boards** from [the flasher]({{ site.baseurl }}/tools/flasher/), antennas on: the detector, then the gateway. Nothing to type.
-2. **Wire the mic** to the detector: SCK to D3, WS to D4, SD to D5, L/R to GND, VDD to 3V3, GND to GND.
+2. **Wire the mic** to the detector: SCK to D3, WS to D4, SD to D5, L/R to D2, VDD to 3V3, GND to GND.
 3. **Set the mic phone's meter** from the detector, on the laptop ([how](#phone-meter)).
    <span class="tw-see">You should see: the mic phone reads within about 1 dB of the detector.</span>
 4. **Connect the gateway to the logger phone.** Open [the logger]({{ site.baseurl }}/tools/weekend/logger.html) on it, tap **Logger phone**, and follow the steps under *Connect the gateway* ([more](#phone-setup)).
@@ -203,7 +207,7 @@ Each run keeps the level it aimed for, the level the mic phone measured and the 
 
 **Why not louder:** near full volume a small speaker distorts, and distortion adds the harmonics the detector listens for. The loudest step needs only 42 dB(A) at the mic.
 
-The sounds are a DJI Mini 4 Pro and a 5-inch FPV from [batear-datasets](https://github.com/batear-io/batear-datasets) (MIT), or your own recording. Why a speaker can stand in for most distances, and what it misses: [the reasoning]({{ site.baseurl }}{% link mvp.md %}#speaker-reasoning).
+The sounds are a fiber-optic FPV from [U.S. Army video](https://www.dvidshub.net/video/994341) (public domain), a DJI Mini 4 Pro and a 5-inch FPV from [batear-datasets](https://github.com/batear-io/batear-datasets) (MIT), or your own recording. Use the fiber-optic FPV: today's detector misses the other two even when they're played cleanly. Why a speaker can stand in for most distances, and what it misses: [the reasoning]({{ site.baseurl }}{% link mvp.md %}#speaker-reasoning).
 </details>
 
 <details class="layer" id="weekend-downloads" markdown="block">

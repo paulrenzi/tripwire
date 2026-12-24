@@ -160,7 +160,7 @@ The two LoRa kits are already bought ([Rokland, $15.97 each](https://store.rokla
 
 The steps are on one page: [the Saturday test]({{ site.baseurl }}{% link weekend-test.md %}). Two details it links back here for:
 
-1. **Mic wiring.** Solder headers onto the detector board if it has none. Wire one INMP441: VDD to 3V3, GND to GND, SCK to D3, WS to D4, SD to D5, L/R to GND. Those are GPIO 4, 5 and 6, the same pins Batear uses on a Heltec ([Batear hardware](https://github.com/batear-io/batear/blob/main/docs/hardware.md)).
+1. **Mic wiring.** Solder headers onto the detector board if it has none. Wire one INMP441: VDD to 3V3, GND to GND, SCK to D3, WS to D4, SD to D5, L/R to D2 (the board holds it low). The three signal wires are GPIO 4, 5 and 6, the same pins Batear uses on a Heltec ([Batear hardware](https://github.com/batear-io/batear/blob/main/docs/hardware.md)).
 2. **Training a model afterwards.** Cut the recordings into 1-second clips with the test's clip cutter. Split train and test **by flight, not by clip**: clips from the same minute nearly match, and mixing them makes any model look far better than it is. A model is worth keeping only if it beats Batear's own alarms at 330 ft or more, with fewer false alarms per hour.
 
 {: .note }

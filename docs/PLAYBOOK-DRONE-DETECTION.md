@@ -209,7 +209,7 @@ replaces these numbers when it exists.
 
 ### The detector must be replaced
 
-🛑 **Today's rule doesn't hear FPVs.** `tools/sensormodel/real_audio.py` scored it on 48 minutes of
+**Replaced on the XIAO build 2026-12-24 (next section).** Batear's own roles still use the rule. 🛑 **That rule doesn't hear FPVs.** `tools/sensormodel/real_audio.py` scored it on 48 minutes of
 real 5 in and 7 in FPV recordings, mixed over outdoor backgrounds. Each row is the share of FPVs
 caught in a 6 s pass, by how loud the drone is against the background:
 
@@ -235,6 +235,38 @@ caught in a 6 s pass, by how loud the drone is against the background:
   background and the scores mean nothing. That happened here once.
 - Hearing range (about 400 ft) and post spacing come from the older synthetic model and haven't been
   redone with these results.
+
+### The trained net on the board
+
+`tripwire-firmware` (since `6ade5c2`) runs the net on the XIAO ESP32S3 with an INMP441 mic. The flasher carries it since `e71e856`. 🛑 **Not yet run on a real board** (2026-12-24).
+
+- **Where:** `components/tw_net` (plain C, one frequency row at a time, about 55 KB of RAM), called from `net_loop` in
+  `main/audio_task.c`, behind `CONFIG_TRIPWIRE_NET` (on in `sdkconfig.detector_xiao` and `sdkconfig.listener`).
+- **Same sums as PyTorch:** `make -C components/tw_net/test` compares 48 scores, worst gap 0.008. CI runs it (`net-host-test.yml`).
+- **Which net:** `wide_none_0`, trained on every drone set except the fiber clips. Four seeds came out level on the same unheard hours
+  (`common41.py`). Alarm line 3.45 gives about 0.2 false alarms an hour in unheard places, 1.76 about 1 an hour (`pick41.py`, 39 h).
+- **To change the net:** train `cnn41.py <tw-audio> none 1200 <seed>`, pick a line with `pick41.py`, write the C with `export41.py`, run the host test, push.
+- **Console over USB:** `line` shows or sets the alarm line (kept in flash), `audio on` streams the mic's sound for `bench.py`.
+- **Wiring:** SCK D3, WS D4, SD D5, L/R D2 (held low; GND also works), VDD 3V3, GND GND.
+- **The old firmware also skipped sound:** it slept 100 ms between 64 ms reads. `net_loop` never sleeps and logs anything lost.
+- **Bench test:** `tools/weekend/bench.html` has the wiring and four sounds; `bench.py 120 bench` records the mic, checks it, and
+  compares the board's scores with PyTorch's on the same sound. Needs `tw-audio/venv-torch` (it has pyserial).
+- 🛑 **Room echo hides a drone from this net.** In simulation, a strong room echo took the close fiber pass from 100% of the time over the line to 3-79%, depending on background noise. A phone's
+  weak bass alone did no harm. So bench-test with the speaker 6-12 in from the mic.
+- **Echo in the training didn't clearly help, so the board keeps `wide_none_0`** (2026-12-24). `cnn42.py` blurs half of all sounds with echo;
+  two nets, scored with `echo41.py`, `common41.py` and `pick41.py`. In the strongest echo, at 0.2 false alarms an hour, the close fiber clips
+  went from 78% to 95% (seed 0) and 36% to 59% (seed 1). Against that, seed 1 lost the clean takeoff clip in places it never heard (100% to 0%),
+  and with echo at 1 an hour, everyday sounds set both off about twice as often (15-17% to 32-36%). Two nets are too few to settle it.
+  Wait for echo recorded on the real mic before trying again.
+- **This mic and board have worked on a bench once.** On 2026-10-24 TheRobotCarlson ran an XIAO and INMP441 with the old tone rule, a Bluetooth
+  speaker 12 ft away indoors: 139 s recorded with no gaps, and **no alarm in six Mini and 5-inch plays**. Report and a Wi-Fi recorder are in
+  the open pull request 1 on `tripwire-firmware`; the raw recording is on their PC. Our net hasn't been run on it.
+  The pull request predates `net_loop` and edits the same file, so it will conflict.
+- 🛑 **The logger's `mini` and `fpv` sounds score below the line even played cleanly** (at most 2.8). `fiber` is now its default.
+- **RadioLib is pinned to 7.8** in `main/idf_component.yml`. The next major version doesn't compile with our HAL.
+- **Cppcheck is red since 2026-12-24** on files we haven't changed: the checker got stricter. The builds don't depend on it.
+- **Building on the PC:** `C:\Users\paulm\tw-audio\step1\build_xiao.ps1`, from PowerShell. Started from Git Bash, `idf.py` isn't found.
+- 🛑 The reSpeaker 4-mic array on the PC belongs to star-trek-computer. Leave it alone.
 
 ### Data for fiber-optic FPVs
 
@@ -283,6 +315,10 @@ them taught us.
 | `runall41.sh`, `rundist.sh` | the ten runs, and the extra distance runs; one at a time, each peaks at 10.6 GB |
 | `fair41.py pairs 40 [set]` then `sum41.py` | **the fair comparison**: every recipe on the same unheard hours at the same false-alarm rate |
 | `dist41.py` | the same for the measured-distance flights |
+| `pick41.py`, `common41.py` | choosing the net and alarm line for the board |
+| `cnn42.py`, `echo41.py` | training with echo added, and how much echo hurts a net |
+| `export41.py` | writes the net as C, plus the test sound |
+| `bench.py` | records and checks a real board's mic over USB |
 | `culprits.py`, `culpic.py` | which recordings cause the false alarms, and their spectrograms |
 
 ### Results: outdoor sound from nine new places (2026-12-24, current)

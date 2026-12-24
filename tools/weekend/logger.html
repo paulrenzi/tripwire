@@ -225,6 +225,7 @@ body.micmode #guide, body.watchmode #guide { display: none; }
       <div class="fields" style="margin-top:8px">
         <label class="span3">Sound
           <select id="spSound">
+            <option value="fiber">Fiber-optic FPV, passing close</option>
             <option value="mini">DJI Mini 4 Pro</option>
             <option value="fpv">5-inch FPV, flying</option>
             <option value="own">Your own recording…</option>
@@ -1051,8 +1052,10 @@ function renderDetMeter() {
 // Level at the mic, free field: L(x) = LWA - 11 - 20*log10(x), x in metres (the logger takes feet). Each play's gain is L(x) minus the calibration reading.
 const FT = 0.3048;
 const SOUNDS = {
+  fiber: { url: "sounds/fiber-close.mp3", name: "fiber-optic FPV", lwa: 88,
+    note: "A fiber-optic FPV passing close (U.S. Army video, DVIDS 994341, public domain). Its own loudness isn't published: 88 dB(A) is our estimate from a 9.4-inch quad at low throttle, 77 dB(A) at about 3 ft." },
   mini: { url: "sounds/mini.mp3", name: "DJI Mini 4 Pro", lwa: 81,
-    note: "Recorded 16–43 ft from a Mini 4 Pro flying low (batear-datasets, MIT). Loudness 81 dB(A) is EASA's sound power for the Mini 4 Pro." },
+    note: "Today's detector usually misses this drone, so a miss here isn't a fault. Recorded 16–43 ft from a Mini 4 Pro flying low (batear-datasets, MIT). Loudness 81 dB(A) is EASA's sound power for the Mini 4 Pro." },
   fpv: { url: "sounds/fpv.mp3", name: "5-inch FPV", lwa: null,
     note: "A 5-inch FPV in flight (batear-datasets, MIT), distance not recorded. No FPV loudness has been published: step by level at the mic, or enter one you measured." },
   own: { url: null, name: "own recording", lwa: null,
@@ -1448,7 +1451,7 @@ async function mvStart() {
   setInterval(mvSample, 40); setInterval(mvTick, 1000);
   $("#mvStart").hidden = true; $("#mvSet").disabled = false;
   keepAwake();
-  if (!mv.local) { mvConnect(); mvUseSound("mini").catch(() => {}); }
+  if (!mv.local) { mvConnect(); mvUseSound("fiber").catch(() => {}); }
   renderMv();
 }
 

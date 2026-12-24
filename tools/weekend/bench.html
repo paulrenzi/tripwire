@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5f8b">
+<title>trip/wire bench test</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1b1d1f; --muted: #5d636a; --line: #d9d6cf;
+  --accent: #1f5f8b; --accent-ink: #ffffff; --alarm: #b3261e; --ok: #2e7d32; --chip: #ecebe6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141618; --panel: #1d2023; --ink: #e8e6e1; --muted: #9aa0a6; --line: #33373b;
+    --accent: #6aa8d8; --accent-ink: #0e1113; --alarm: #ef6b62; --ok: #7cc47f; --chip: #2a2e32;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+.lead { color: var(--muted); margin-bottom: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.pins { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.pins td, .pins th { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+.hint { font-size: 14px; color: var(--muted); }
+.snd { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.snd div { flex: 1; min-width: 0; }
+.snd strong { display: block; }
+.want { font-size: 14px; }
+.want.yes { color: var(--alarm); }
+.want.no { color: var(--ok); }
+button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 11px 16px; cursor: pointer; min-height: 44px; min-width: 92px; }
+button[aria-pressed="true"] { background: var(--panel); color: var(--accent); }
+ol { padding-left: 22px; margin: 0 0 10px; }
+li { margin-bottom: 4px; }
+footer { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Bench test</h1>
+<p class="lead">Does the microphone work, and does the detector hear a drone through it? About 10 minutes at a computer. Do this before the Saturday test.</p>
+
+<div class="panel">
+  <h2>1. Wire the microphone</h2>
+  <p>Solder the pins to the round microphone board, then run one jumper wire for each row. Leave the USB cable out until all six are on.</p>
+  <table class="pins">
+    <tr><th>Microphone</th><th>XIAO board</th></tr>
+    <tr><td>VDD</td><td>3V3</td></tr>
+    <tr><td>GND</td><td>GND</td></tr>
+    <tr><td>SD</td><td>D5</td></tr>
+    <tr><td>WS</td><td>D4</td></tr>
+    <tr><td>SCK</td><td>D3</td></tr>
+    <tr><td>L/R</td><td>D2</td></tr>
+  </table>
+  <p class="hint">VDD must go to 3V3, never to 5V. The sound goes in through the tiny hole in the board, so don't cover it.</p>
+</div>
+
+<div class="panel">
+  <h2>2. Install the detector</h2>
+  <p>Antenna on first. Then plug the XIAO into the computer and use <a href="../flasher/">the flasher</a>.</p>
+</div>
+
+<div class="panel">
+  <h2>3. Start the recording</h2>
+  <p>On the computer the board is plugged into:</p>
+  <p><code>python tools/detector/bench.py 120 bench</code></p>
+  <p class="hint">It records the microphone for two minutes and shows the detector's score live. At the end it checks the wiring, the sound level, and the board's sums against the same sound scored on the computer.</p>
+</div>
+
+<div class="panel">
+  <h2>4. Play these while it records</h2>
+  <p>Lay the phone 6 to 12 in from the microphone, volume near full. Play each sound for its full 20 seconds. Further away, a room's echo blurs the drone and the detector can miss it.</p>
+  <div class="snd"><div><strong>Fiber-optic FPV taking off</strong><span class="want yes">Should alarm</span></div><button data-src="sounds/fiber-takeoff.mp3" aria-pressed="false">Play</button></div>
+  <div class="snd"><div><strong>Traffic</strong><span class="want no">Should stay quiet</span></div><button data-src="sounds/traffic.mp3" aria-pressed="false">Play</button></div>
+  <div class="snd"><div><strong>Fiber-optic FPV passing close</strong><span class="want yes">Should alarm</span></div><button data-src="sounds/fiber-close.mp3" aria-pressed="false">Play</button></div>
+  <div class="snd"><div><strong>Countryside</strong><span class="want no">Should stay quiet</span></div><button data-src="sounds/countryside.mp3" aria-pressed="false">Play</button></div>
+  <p class="hint" id="msg" role="status"></p>
+</div>
+
+<footer>
+  <p>Passing shows the parts work together. It says nothing about range, or about how it copes with wind: that takes the Saturday test and a real flight.</p>
+  <p>Sounds: the FPV is from U.S. Army video on <a href="https://www.dvidshub.net/video/994341">DVIDS</a> (public domain; its use here implies no endorsement). Traffic: pawsound, Freesound 154858 (CC0). Countryside: batear-datasets (MIT).</p>
+</footer>
+</main>
+<script>
+const audio = new Audio();
+let on = null;
+const msg = document.getElementById("msg");
+function stop() {
+  audio.pause();
+  if (on) { on.textContent = "Play"; on.setAttribute("aria-pressed", "false"); }
+  on = null;
+}
+audio.addEventListener("ended", stop);
+for (const b of document.querySelectorAll("button[data-src]")) b.addEventListener("click", async () => {
+  const same = on === b;
+  stop();
+  msg.textContent = "";
+  if (same) return;
+  on = b;
+  b.textContent = "Stop";
+  b.setAttribute("aria-pressed", "true");
+  audio.src = b.dataset.src;
+  try { await audio.play(); }
+  catch (e) { if (on === b) { stop(); msg.textContent = "The phone wouldn't play it: " + e.message; } }
+});
+</script>
+</body>
+</html>
