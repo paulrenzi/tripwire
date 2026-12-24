@@ -1,0 +1,49 @@
+== all_batear_2: new york 6.0 h, sierra 15.9 h, kenya 15.3 h
+  wide_all_batear_2    own line: new york  0.00/h  sierra  0.00/h  kenya  0.07/h   at 0.2/h: sure close 96%, sure distant 0%, far 0%, likely 25%, racers 25%, mavic 100%
+  new_all_batear_2     own line: new york  0.00/h  sierra  0.00/h  kenya  0.07/h   at 0.2/h: sure close 46%, sure distant 0%, far 0%, likely 5%, racers 0%, mavic 100%
+  old_all_batear_2     own line: new york  0.00/h  sierra  0.00/h  kenya  0.00/h   at 0.2/h: sure close 67%, sure distant 0%, far 0%, likely 17%, racers 50%, mavic 50%
+== all_saarmets_3: new york 8.0 h, amazon 10.0 h, newyorkcity 1.5 h
+  wide_all_saarmets_3  own line: new york  0.00/h  amazon  0.00/h  newyorkcity  0.00/h   at 0.2/h: sure close 100%, sure distant 45%, far 0%, likely 70%, racers 71%, mavic 100%
+  new_all_saarmets_3   own line: new york  0.00/h  amazon  0.00/h  newyorkcity  0.00/h   at 0.2/h: sure close 67%, sure distant 0%, far 0%, likely 0%, racers 62%, mavic 62%
+  old_all_saarmets_3   own line: new york  0.00/h  amazon  0.10/h  newyorkcity  0.00/h   at 0.2/h: sure close 62%, sure distant 0%, far 0%, likely 3%, racers 2%, mavic 25%
+== ariel_0: new york 7.0 h, westcoast 15.8 h, coffee 16.0 h
+  wide_ariel_0         own line: new york  0.57/h  westcoast  1.83/h  coffee  1.50/h   at 0.2/h: sure close 17%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%
+  new_ariel_0          own line: new york  0.14/h  westcoast  3.10/h  coffee  0.13/h   at 0.2/h: sure close 0%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%
+  old_ariel_0          own line: new york  1.29/h  westcoast 12.84/h  coffee  2.25/h   at 0.2/h: sure close 21%, sure distant 0%, far 0%, likely 0%, racers 10%, mavic 0%
+== dji_1: new york 9.0 h, newengland 15.9 h, hawaii 15.8 h
+  wide_dji_1           own line: new york  0.00/h  newengland  0.75/h  hawaii  3.03/h   at 0.2/h: sure close 58%, sure distant 0%, far 0%, likely 32%, racers 25%, mavic 0%
+  new_dji_1            own line: new york  0.00/h  newengland  0.82/h  hawaii  2.97/h   at 0.2/h: sure close 21%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%
+  old_dji_1            own line: new york  0.33/h  newengland  1.51/h  hawaii  6.69/h   at 0.2/h: sure close 58%, sure distant 0%, far 0%, likely 17%, racers 22%, mavic 0%
+== feb10_0: new york 7.0 h, westcoast 15.8 h, coffee 16.0 h
+  wide_feb10_0         own line: new york  0.00/h  westcoast  2.28/h  coffee  0.06/h   at 0.2/h: sure close 0%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%, ten inch 0%
+  new_feb10_0          own line: new york  0.57/h  westcoast 14.99/h  coffee  1.06/h   at 0.2/h: sure close 0%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%, ten inch 0%
+  old_feb10_0          own line: new york  0.57/h  westcoast 16.63/h  coffee  7.82/h   at 0.2/h: sure close 0%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%, ten inch 0%
+== feb10_1: new york 9.0 h, newengland 15.9 h, hawaii 15.8 h
+  wide_feb10_1         own line: new york  0.00/h  newengland  0.06/h  hawaii  0.13/h   at 0.2/h: sure close 54%, sure distant 0%, far 0%, likely 12%, racers 0%, mavic 0%, ten inch 2%
+  new_feb10_1          own line: new york  0.00/h  newengland  0.75/h  hawaii  1.01/h   at 0.2/h: sure close 54%, sure distant 0%, far 0%, likely 3%, racers 0%, mavic 0%, ten inch 2%
+  old_feb10_1          own line: new york  0.67/h  newengland  2.33/h  hawaii  6.88/h   at 0.2/h: sure close 54%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%, ten inch 2%
+== feb10_2: new york 6.0 h, sierra 15.9 h, kenya 15.3 h
+  wide_feb10_2         own line: new york  0.00/h  sierra  0.00/h  kenya  0.07/h   at 0.2/h: sure close 92%, sure distant 45%, far 0%, likely 62%, racers 40%, mavic 88%, ten inch 7%
+  new_feb10_2          own line: new york  0.00/h  sierra  0.06/h  kenya  0.07/h   at 0.2/h: sure close 92%, sure distant 0%, far 0%, likely 38%, racers 44%, mavic 100%, ten inch 7%
+  old_feb10_2          own line: new york  0.00/h  sierra  0.00/h  kenya  0.00/h   at 0.2/h: sure close 62%, sure distant 0%, far 0%, likely 23%, racers 49%, mavic 100%, ten inch 6%
+== feb10_3: new york 8.0 h, amazon 10.0 h, newyorkcity 1.5 h
+  wide_feb10_3         own line: new york  0.00/h  amazon  0.00/h  newyorkcity  0.00/h   at 0.2/h: sure close 100%, sure distant 55%, far 0%, likely 90%, racers 83%, mavic 100%, ten inch 25%
+  new_feb10_3          own line: new york  0.00/h  amazon  0.20/h  newyorkcity  0.00/h   at 0.2/h: sure close 83%, sure distant 0%, far 0%, likely 40%, racers 42%, mavic 100%, ten inch 6%
+  old_feb10_3          own line: new york  0.00/h  amazon  0.60/h  newyorkcity  0.00/h   at 0.2/h: sure close 62%, sure distant 0%, far 0%, likely 7%, racers 18%, mavic 38%, ten inch 4%
+== fraun_2: new york 6.0 h, sierra 15.9 h, kenya 15.3 h
+  wide_fraun_2         own line: new york  0.00/h  sierra  0.00/h  kenya  0.13/h   at 0.2/h: sure close 100%, sure distant 27%, far 0%, likely 72%, racers 78%, mavic 100%
+  new_fraun_2          own line: new york  0.00/h  sierra  0.00/h  kenya  0.26/h   at 0.2/h: sure close 67%, sure distant 0%, far 0%, likely 13%, racers 25%, mavic 100%
+== may27_3: new york 8.0 h, amazon 10.0 h, newyorkcity 1.5 h
+  wide_may27_3         own line: new york  0.00/h  amazon  0.00/h  newyorkcity  0.00/h   at 0.2/h: sure close 83%, sure distant 64%, far 0%, likely 72%, racers 59%, mavic 100%
+  new_may27_3          own line: new york  0.00/h  amazon  0.00/h  newyorkcity  0.00/h   at 0.2/h: sure close 67%, sure distant 0%, far 0%, likely 42%, racers 25%, mavic 100%
+  old_may27_3          own line: new york  0.00/h  amazon  0.00/h  newyorkcity  0.00/h   at 0.2/h: sure close 67%, sure distant 0%, far 0%, likely 45%, racers 50%, mavic 50%
+AVERAGE wide  of 10: own line, new places 0.50/h, new york 0.06/h
+      at 1 false alarms/h: sure close 100%, sure distant 71%, far 8%, likely 79%, racers 80%, mavic 92%, ten inch 32%
+      at 0.2 false alarms/h: sure close 70%, sure distant 24%, far 0%, likely 43%, racers 38%, mavic 59%, ten inch 8%
+AVERAGE new   of 10: own line, new places 1.27/h, new york 0.07/h
+      at 1 false alarms/h: sure close 87%, sure distant 34%, far 2%, likely 45%, racers 61%, mavic 94%, ten inch 19%
+      at 0.2 false alarms/h: sure close 50%, sure distant 0%, far 0%, likely 14%, racers 20%, mavic 56%, ten inch 4%
+AVERAGE old   of 9: own line, new places 3.20/h, new york 0.32/h
+      at 1 false alarms/h: sure close 78%, sure distant 13%, far 11%, likely 39%, racers 55%, mavic 57%, ten inch 17%
+      at 0.2 false alarms/h: sure close 50%, sure distant 0%, far 0%, likely 12%, racers 22%, mavic 29%, ten inch 3%
+(119 s)

@@ -1,0 +1,41 @@
+   practice: 3453 stretches, scores 7.6 to -0.9
+   practice: 3453 stretches, scores 4.6 to -3.9
+##### wide_feb10_1: held out feb10, wide recipe, places held out newengland and hawaii (8,633 weights, 48 s training, 122 s in all, outdoor hours 13 train / 8 to set the line / 9 test)
+ strict: false alarms 0 in 9.0 h | sounds that set it off: old set 0.2%, open set 0.7% | big propeller planes 0% of 10 s stretches | roadside with sirens 1 alarms in 23 min | ITU flights 69%
+   low-flying aircraft that set it off: 0.0 of 99
+   PLACES never heard: newengland 1 alarms in 15.9 h, hawaii 2 alarms in 15.8 h
+   FIBER   likely-994481 departure YES 33%   likely-994481 return YES 100%   likely-ki2026a launch no 0%   likely-ki2026b launch no 0%   likely-ki2026c launch no 0%   sure-994341 climbout YES 88%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant no 0%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 YES 37%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 89%/100%/100%   150 ft 39%/100%/100%   300 ft 14%/100%/100%   500 ft 7%/36%/100%   800 ft 11%/0%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 50%/100%/100%   150 ft 21%/100%/100%   300 ft 4%/93%/100%   500 ft 0%/43%/100%   800 ft 4%/14%/96%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 61%/75%/93%   150 ft 21%/82%/86%   300 ft 0%/50%/93%   500 ft 0%/21%/82%   800 ft 11%/4%/68%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 25%/71%/89%   150 ft 4%/64%/79%   300 ft 0%/50%/86%   500 ft 7%/21%/75%   800 ft 0%/4%/71%
+   ten at 37 mph    lead 30/40/50 at 0 ft 14%/29%/39%   150 ft 4%/21%/39%   300 ft 7%/11%/32%   500 ft 7%/14%/18%   800 ft 0%/0%/14%
+   ten at 60 mph    lead 30/40/50 at 0 ft 7%/29%/39%   150 ft 4%/18%/36%   300 ft 0%/7%/36%   500 ft 4%/0%/18%   800 ft 0%/0%/11%
+   what fools it: Racecarandautoracing 5/37, Singing 2/17, Buzz 1/16, Motorcycle 3/49, Frog 1/17, Acceleratingandrevvingandvroom 1/22, Mechanicalfan 1/35, Engine 1/122
+ loose: false alarms 10 in 9.0 h | sounds that set it off: old set 6.4%, open set 14.9% | big propeller planes 0% of 10 s stretches | roadside with sirens 56 alarms in 23 min | ITU flights 100%
+   low-flying aircraft that set it off: 0.3939393939393939 of 99
+   PLACES never heard: newengland 28 alarms in 15.9 h, hawaii 206 alarms in 15.8 h
+   FIBER   likely-994481 departure YES 100%   likely-994481 return YES 100%   likely-ki2026a launch YES 50%   likely-ki2026b launch YES 100%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant YES 82%
+   electric 164-ch1 0 YES 59%   773-ch1 0 YES 100%   879-ch1 0 YES 100%   896b-ch1 0 YES 33%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 96%/100%/100%   300 ft 61%/100%/100%   500 ft 21%/100%/100%   800 ft 18%/61%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 75%/100%/100%   300 ft 32%/100%/100%   500 ft 14%/100%/100%   800 ft 18%/57%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 86%/100%/100%   300 ft 32%/100%/100%   500 ft 18%/86%/100%   800 ft 36%/43%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 64%/100%/100%   150 ft 57%/100%/100%   300 ft 18%/100%/100%   500 ft 21%/82%/100%   800 ft 14%/50%/100%
+   ten at 37 mph    lead 30/40/50 at 0 ft 36%/64%/89%   150 ft 18%/57%/79%   300 ft 14%/50%/82%   500 ft 11%/46%/68%   800 ft 14%/14%/61%
+   ten at 60 mph    lead 30/40/50 at 0 ft 43%/61%/86%   150 ft 25%/54%/75%   300 ft 4%/39%/71%   500 ft 7%/21%/61%   800 ft 0%/11%/43%
+   what fools it: Racecarandautoracing 25/37, Motorcycle 20/49, Idling 15/42, Toiletflush 10/28, Engine 38/122, Singing 5/17, Subwayandmetroandunderground 6/21, Sawing 12/44, Mechanicalfan 9/35, Buzz 4/16, Train 13/52, Truck 6/24
+   REAL feb10 strict drone DJImic2             14.3 min: noticed in 23% of 10 s stretches, flagged 8% of the clearly audible time
+   REAL feb10 strict drone RoeiIphone12MaxPro  17.1 min: noticed in 13% of 10 s stretches, flagged 12% of the clearly audible time
+   REAL feb10 strict no drone: 0 alarms in 4 min
+   REAL feb10 loose  drone DJImic2             14.3 min: noticed in 89% of 10 s stretches, flagged 86% of the clearly audible time
+   REAL feb10 loose  drone RoeiIphone12MaxPro  17.1 min: noticed in 71% of 10 s stretches, flagged 80% of the clearly audible time
+   REAL feb10 loose  no drone: 1 alarms in 4 min
+   REAL 10-inch 30  strict noticed in 4/6 recordings, 2% of the time
+   REAL 10-inch low strict noticed in 6/7 recordings, 9% of the time
+   REAL 10-inch 30  loose  noticed in 6/6 recordings, 49% of the time
+   REAL 10-inch low loose  noticed in 7/7 recordings, 56% of the time
+   Lund 07_manual_far: 0-250 ft 3%/59%  250-500 ft 9%/34%  500-1000 ft 0%/0%  1000-2000 ft 0%/12%
+   Lund 09_range_test: 0-250 ft 13%/100%  250-500 ft 5%/40%  500-1000 ft 0%/2%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 3%/82%  250-500 ft 2%/69%
+   test hours: 20170311:0 20170311:0 20170311:0 20170429:0 20170429:0 20170603:0 20170603:0 20170708:0 20170708:0   (123 s, 10.1 GB)

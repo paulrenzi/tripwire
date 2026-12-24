@@ -1,0 +1,27 @@
+   practice: 3453 stretches, scores 4.3 to -2.4
+   practice: 3453 stretches, scores 3.5 to -4.2
+##### wide_dji_1: held out dji, wide recipe, places held out newengland and hawaii (8,633 weights, 49 s training, 131 s in all, outdoor hours 13 train / 8 to set the line / 9 test)
+ strict: false alarms 0 in 9.0 h | sounds that set it off: old set 0.7%, open set 2.8% | big propeller planes 0% of 10 s stretches | roadside with sirens 6 alarms in 23 min | ITU flights 83%
+   low-flying aircraft that set it off: 0.020202020202020204 of 99
+   PLACES never heard: newengland 12 alarms in 15.9 h, hawaii 48 alarms in 15.8 h
+   FIBER   likely-994481 departure YES 50%   likely-994481 return YES 100%   likely-ki2026a launch no 0%   likely-ki2026b launch YES 100%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant YES 45%
+   electric 164-ch1 0 no 0%   773-ch1 0 YES 33%   879-ch1 0 YES 71%   896b-ch1 0 YES 10%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 71%/100%/100%   300 ft 25%/100%/100%   500 ft 7%/61%/100%   800 ft 14%/14%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 79%/100%/100%   150 ft 43%/100%/100%   300 ft 7%/100%/100%   500 ft 7%/75%/100%   800 ft 11%/25%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 71%/96%/100%   150 ft 54%/100%/100%   300 ft 11%/68%/100%   500 ft 11%/57%/96%   800 ft 25%/7%/86%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 43%/96%/100%   150 ft 25%/82%/100%   300 ft 11%/64%/96%   500 ft 11%/54%/96%   800 ft 7%/14%/86%
+   what fools it: Racecarandautoracing 10/37, Shout 3/21, Buzz 2/16, Motorcycle 6/49, Singing 2/17, Crow 1/12, Livestockandfarmanimalsandworkinganimals 3/42, Toiletflush 2/28, Frog 1/17, Train 3/52, Mechanicalfan 2/35, Engine 6/122
+ loose: false alarms 17 in 9.0 h | sounds that set it off: old set 6.4%, open set 18.0% | big propeller planes 0% of 10 s stretches | roadside with sirens 57 alarms in 23 min | ITU flights 97%
+   low-flying aircraft that set it off: 0.43434343434343436 of 99
+   PLACES never heard: newengland 33 alarms in 15.9 h, hawaii 219 alarms in 15.8 h
+   FIBER   likely-994481 departure YES 100%   likely-994481 return YES 100%   likely-ki2026a launch YES 100%   likely-ki2026b launch YES 100%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant YES 100%
+   electric 164-ch1 0 YES 48%   773-ch1 0 YES 100%   879-ch1 0 YES 97%   896b-ch1 0 YES 52%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 57%/100%/100%   500 ft 21%/100%/100%   800 ft 25%/68%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 75%/100%/100%   300 ft 43%/100%/100%   500 ft 14%/100%/100%   800 ft 14%/57%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 96%/100%/100%   150 ft 75%/100%/100%   300 ft 32%/100%/100%   500 ft 25%/86%/100%   800 ft 39%/36%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 68%/100%/100%   150 ft 57%/100%/100%   300 ft 25%/100%/100%   500 ft 21%/86%/100%   800 ft 11%/50%/100%
+   what fools it: Racecarandautoracing 27/37, Motorcycle 30/49, Crow 5/12, Engine 48/122, Aircraft 25/67, Toiletflush 10/28, Singing 6/17, Subwayandmetroandunderground 7/21, Sawing 14/44, Mechanicalfan 11/35, Buzz 5/16, Idling 13/42
+   Lund 07_manual_far: 0-250 ft 29%/67%  250-500 ft 17%/32%  500-1000 ft 0%/4%  1000-2000 ft 0%/17%
+   Lund 09_range_test: 0-250 ft 74%/100%  250-500 ft 14%/45%  500-1000 ft 0%/1%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 47%/95%  250-500 ft 32%/80%
+   test hours: 20170311:0 20170311:0 20170311:0 20170429:0 20170429:0 20170603:0 20170603:0 20170708:0 20170708:0   (131 s, 10.2 GB)

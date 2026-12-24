@@ -1,0 +1,33 @@
+   practice: 4509 stretches, scores 5.4 to -3.0
+   practice: 4509 stretches, scores 3.7 to -2.4
+##### wide_fraun_0: held out fraun, wide recipe, places held out westcoast and coffee (8,633 weights, 61 s training, 149 s in all, outdoor hours 17 train / 6 to set the line / 7 test)
+ strict: false alarms 1 in 7.0 h | sounds that set it off: old set 0.6%, open set 2.4% | big propeller planes 0% of 10 s stretches | roadside with sirens 1 alarms in 23 min | ITU flights 71%
+   low-flying aircraft that set it off: 0.0 of 99
+   PLACES never heard: westcoast 31 alarms in 15.8 h, coffee 3 alarms in 16.0 h
+   FIBER   likely-994481 departure YES 33%   likely-994481 return YES 100%   likely-ki2026a launch YES 100%   likely-ki2026b launch YES 100%   likely-ki2026c launch no 0%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant YES 55%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 YES 63%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 64%/100%/100%   300 ft 36%/100%/100%   500 ft 4%/82%/100%   800 ft 7%/43%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 89%/100%/100%   150 ft 54%/100%/100%   300 ft 21%/100%/100%   500 ft 4%/93%/100%   800 ft 0%/32%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 61%/96%/93%   150 ft 32%/86%/100%   300 ft 0%/68%/96%   500 ft 0%/46%/96%   800 ft 0%/4%/79%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 43%/93%/86%   150 ft 18%/75%/96%   300 ft 4%/64%/96%   500 ft 11%/21%/79%   800 ft 4%/0%/79%
+   what fools it: Racecarandautoracing 9/37, Toiletflush 4/28, Buzz 2/16, Singing 2/17, Motorcycle 5/49, Sawing 3/44, Frog 1/17, Engine 6/122, Livestockandfarmanimalsandworkinganimals 2/42, Squeak 1/21, Subwayandmetroandunderground 1/21, Acceleratingandrevvingandvroom 1/22
+ loose: false alarms 103 in 7.0 h | sounds that set it off: old set 8.5%, open set 18.8% | big propeller planes 0% of 10 s stretches | roadside with sirens 22 alarms in 23 min | ITU flights 97%
+   low-flying aircraft that set it off: 0.5656565656565656 of 99
+   PLACES never heard: westcoast 199 alarms in 15.8 h, coffee 132 alarms in 16.0 h
+   FIBER   likely-994481 departure YES 58%   likely-994481 return YES 100%   likely-ki2026a launch YES 100%   likely-ki2026b launch YES 100%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway YES 100%   sure-994341 takeoff YES 100%   sure-994479 distant YES 100%
+   electric 164-ch1 0 YES 48%   773-ch1 0 YES 44%   879-ch1 0 YES 95%   896b-ch1 0 YES 17%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 75%/100%/100%   500 ft 25%/100%/100%   800 ft 11%/96%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 96%/100%/100%   300 ft 54%/100%/100%   500 ft 18%/100%/100%   800 ft 11%/89%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 96%/100%/100%   300 ft 39%/100%/100%   500 ft 14%/96%/100%   800 ft 0%/57%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 82%/100%/100%   150 ft 68%/100%/100%   300 ft 36%/100%/100%   500 ft 14%/100%/100%   800 ft 11%/71%/100%
+   what fools it: Racecarandautoracing 28/37, Motorcycle 25/49, Acceleratingandrevvingandvroom 10/22, Singing 7/17, Train 21/52, Engine 47/122, Aircraft 24/67, Toiletflush 10/28, Idling 14/42, Truck 8/24, Buzz 5/16, Sawing 13/44
+   DISTANCE phantom4  strict 0-100 ft 38% of 1247 s   100-200 ft 17% of 653 s   200-300 ft 7% of 584 s   300-500 ft 2% of 468 s   500-800 ft 0% of 94 s
+   DISTANCE phantom4  loose  0-100 ft 96% of 1247 s   100-200 ft 85% of 653 s   200-300 ft 49% of 584 s   300-500 ft 29% of 468 s   500-800 ft 0% of 94 s
+   DISTANCE fmavic    strict 0-100 ft 32% of 666 s   100-200 ft 9% of 170 s   200-300 ft 0% of 11 s
+   DISTANCE fmavic    loose  0-100 ft 87% of 666 s   100-200 ft 69% of 170 s   200-300 ft 0% of 11 s
+   DISTANCE align     strict 0-100 ft 30% of 69 s   100-200 ft 43% of 259 s   200-300 ft 34% of 50 s   300-500 ft 4% of 45 s
+   DISTANCE align     loose  0-100 ft 88% of 69 s   100-200 ft 97% of 259 s   200-300 ft 100% of 50 s   300-500 ft 60% of 45 s
+   Lund 07_manual_far: 0-250 ft 25%/69%  250-500 ft 17%/41%  500-1000 ft 0%/8%  1000-2000 ft 0%/8%
+   Lund 09_range_test: 0-250 ft 29%/100%  250-500 ft 9%/39%  500-1000 ft 0%/3%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 34%/87%  250-500 ft 31%/73%
+   test hours: 20170325:0 20170325:0 20170506:0 20170610:1 20170610:0 20170805:0 20170805:0   (150 s, 10.6 GB)

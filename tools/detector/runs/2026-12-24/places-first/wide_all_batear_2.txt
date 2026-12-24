@@ -1,0 +1,27 @@
+   practice: 5145 stretches, scores 5.1 to -2.7
+   practice: 5145 stretches, scores 3.2 to -3.3
+##### wide_all_batear_2: held out all_batear, wide recipe, places held out sierra and kenya (8,633 weights, 49 s training, 134 s in all, outdoor hours 17 train / 7 to set the line / 6 test)
+ strict: false alarms 0 in 6.0 h | sounds that set it off: old set 1.1%, open set 3.5% | big propeller planes 0% of 10 s stretches | roadside with sirens 6 alarms in 23 min | ITU flights 69%
+   low-flying aircraft that set it off: 0.020202020202020204 of 99
+   PLACES never heard: sierra 0 alarms in 15.9 h, kenya 1 alarms in 15.3 h
+   FIBER   likely-994481 departure YES 58%   likely-994481 return YES 100%   likely-ki2026a launch no 0%   likely-ki2026b launch YES 100%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 88%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant no 0%
+   electric 164-ch1 0 YES 13%   773-ch1 0 YES 11%   879-ch1 0 YES 63%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 96%/100%/100%   150 ft 61%/100%/100%   300 ft 7%/100%/100%   500 ft 4%/64%/100%   800 ft 0%/11%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 79%/100%/100%   150 ft 54%/100%/100%   300 ft 11%/100%/100%   500 ft 11%/64%/100%   800 ft 0%/25%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 68%/96%/100%   150 ft 29%/93%/100%   300 ft 14%/82%/100%   500 ft 4%/61%/96%   800 ft 7%/11%/89%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 29%/96%/100%   150 ft 14%/100%/100%   300 ft 4%/64%/100%   500 ft 4%/32%/100%   800 ft 0%/7%/82%
+   what fools it: Racecarandautoracing 13/37, Motorcycle 9/49, Buzz 2/16, Singing 2/17, Toiletflush 3/28, Engine 12/122, Squeak 2/21, Truck 2/24, Crowd 2/28, Idling 3/42, Carpassingby 3/50, Frog 1/17
+ loose: false alarms 1 in 6.0 h | sounds that set it off: old set 5.7%, open set 14.0% | big propeller planes 0% of 10 s stretches | roadside with sirens 35 alarms in 23 min | ITU flights 91%
+   low-flying aircraft that set it off: 0.3434343434343434 of 99
+   PLACES never heard: sierra 1 alarms in 15.9 h, kenya 48 alarms in 15.3 h
+   FIBER   likely-994481 departure YES 92%   likely-994481 return YES 100%   likely-ki2026a launch no 0%   likely-ki2026b launch YES 100%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant YES 100%
+   electric 164-ch1 0 YES 44%   773-ch1 0 YES 56%   879-ch1 0 YES 92%   896b-ch1 0 YES 12%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 39%/100%/100%   500 ft 11%/96%/100%   800 ft 0%/61%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 82%/100%/100%   300 ft 39%/100%/100%   500 ft 25%/93%/100%   800 ft 0%/64%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 96%/100%/100%   150 ft 71%/100%/100%   300 ft 18%/100%/100%   500 ft 7%/89%/100%   800 ft 14%/36%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 71%/100%/100%   150 ft 46%/100%/100%   300 ft 11%/100%/100%   500 ft 4%/75%/100%   800 ft 7%/32%/100%
+   what fools it: Racecarandautoracing 21/37, Motorcycle 20/49, Toiletflush 10/28, Singing 6/17, Engine 40/122, Mechanicalfan 11/35, Train 15/52, Printer 4/14, Aircraft 18/67, Idling 10/42, Subwayandmetroandunderground 5/21, Squeak 4/21
+   Lund 07_manual_far: 0-250 ft 21%/58%  250-500 ft 19%/28%  500-1000 ft 0%/0%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 100%/100%  250-500 ft 23%/37%  500-1000 ft 0%/1%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 55%/94%  250-500 ft 32%/75%
+   test hours: 20170304:0 20170304:0 20170408:0 20170408:0 20170520:0 20170701:0   (134 s, 10.6 GB)

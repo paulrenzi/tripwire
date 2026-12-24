@@ -1,0 +1,35 @@
+   practice: 6000 stretches, scores 2.9 to -2.1
+   practice: 6000 stretches, scores 4.9 to -2.3
+##### wide_all_saarmets_3: held out all_saarmets, wide recipe, places held out amazon and newyorkcity (8,633 weights, 69 s training, 176 s in all, outdoor hours 13 train / 9 to set the line / 8 test)
+ strict: false alarms 0 in 8.0 h | sounds that set it off: old set 0.6%, open set 3.0% | big propeller planes 0% of 10 s stretches | roadside with sirens 1 alarms in 23 min | ITU flights 91%
+   low-flying aircraft that set it off: 0.0707070707070707 of 99
+   PLACES never heard: amazon 1 alarms in 10.0 h, newyorkcity 0 alarms in 1.5 h
+   FIBER   likely-994481 departure YES 8%   likely-994481 return no 0%   likely-ki2026a launch no 0%   likely-ki2026b launch no 0%   likely-ki2026c launch no 0%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant no 0%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 YES 66%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 86%/100%/100%   150 ft 36%/100%/100%   300 ft 18%/93%/100%   500 ft 25%/61%/100%   800 ft 0%/14%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 57%/100%/100%   150 ft 21%/100%/100%   300 ft 18%/64%/100%   500 ft 7%/54%/100%   800 ft 0%/14%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 39%/64%/64%   150 ft 11%/61%/61%   300 ft 0%/43%/54%   500 ft 4%/25%/64%   800 ft 0%/7%/64%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 43%/71%/64%   150 ft 0%/61%/54%   300 ft 4%/46%/68%   500 ft 0%/21%/64%   800 ft 0%/4%/54%
+   big72 at 37 mph  lead 30/40/50 at 0 ft 23%/83%/83%   150 ft 7%/73%/83%   300 ft 3%/47%/83%   500 ft 3%/20%/73%   800 ft 0%/0%/60%
+   big72 at 60 mph  lead 30/40/50 at 0 ft 27%/70%/87%   150 ft 3%/63%/87%   300 ft 3%/27%/80%   500 ft 7%/17%/73%   800 ft 0%/7%/43%
+   big73 at 37 mph  lead 30/40/50 at 0 ft 58%/83%/88%   150 ft 29%/88%/88%   300 ft 12%/79%/83%   500 ft 0%/33%/83%   800 ft 4%/17%/79%
+   big73 at 60 mph  lead 30/40/50 at 0 ft 38%/79%/88%   150 ft 21%/88%/88%   300 ft 8%/58%/79%   500 ft 4%/42%/79%   800 ft 4%/17%/71%
+   what fools it: Racecarandautoracing 6/37, Motorcycle 6/49, Singing 2/17, Toiletflush 3/28, Train 5/52, Sawing 4/44, Engine 9/122, Powertool 2/32, Frog 1/17, Idling 2/42, Livestockandfarmanimalsandworkinganimals 2/42, Squeak 1/21
+ loose: false alarms 28 in 8.0 h | sounds that set it off: old set 5.9%, open set 17.5% | big propeller planes 0% of 10 s stretches | roadside with sirens 17 alarms in 23 min | ITU flights 94%
+   low-flying aircraft that set it off: 0.5959595959595959 of 99
+   PLACES never heard: amazon 45 alarms in 10.0 h, newyorkcity 1 alarms in 1.5 h
+   FIBER   likely-994481 departure YES 50%   likely-994481 return YES 83%   likely-ki2026a launch no 0%   likely-ki2026b launch no 0%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant YES 91%
+   electric 164-ch1 0 YES 3%   773-ch1 0 YES 44%   879-ch1 0 YES 89%   896b-ch1 0 YES 14%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 79%/100%/100%   300 ft 36%/100%/100%   500 ft 39%/93%/100%   800 ft 11%/36%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 86%/100%/100%   150 ft 46%/100%/100%   300 ft 36%/100%/100%   500 ft 21%/79%/100%   800 ft 0%/39%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 71%/100%/100%   150 ft 57%/93%/100%   300 ft 11%/89%/100%   500 ft 11%/54%/100%   800 ft 7%/32%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 75%/100%/100%   150 ft 36%/100%/100%   300 ft 14%/89%/100%   500 ft 7%/64%/100%   800 ft 7%/43%/96%
+   big72 at 37 mph  lead 30/40/50 at 0 ft 70%/90%/100%   150 ft 43%/93%/100%   300 ft 30%/77%/97%   500 ft 3%/60%/93%   800 ft 3%/27%/80%
+   big72 at 60 mph  lead 30/40/50 at 0 ft 70%/83%/100%   150 ft 37%/80%/97%   300 ft 27%/70%/100%   500 ft 13%/53%/97%   800 ft 3%/27%/73%
+   big73 at 37 mph  lead 30/40/50 at 0 ft 88%/88%/88%   150 ft 62%/88%/92%   300 ft 42%/88%/92%   500 ft 17%/75%/88%   800 ft 21%/46%/92%
+   big73 at 60 mph  lead 30/40/50 at 0 ft 79%/92%/96%   150 ft 50%/92%/88%   300 ft 29%/88%/88%   500 ft 12%/75%/83%   800 ft 4%/38%/92%
+   what fools it: Racecarandautoracing 24/37, Motorcycle 26/49, Toiletflush 14/28, Engine 58/122, Acceleratingandrevvingandvroom 9/22, Idling 17/42, Mechanicalfan 13/35, Train 17/52, Aircraft 21/67, Buzz 5/16, Bus 8/31, Powertool 8/32
+   Lund 07_manual_far: 0-250 ft 24%/76%  250-500 ft 16%/47%  500-1000 ft 0%/8%  1000-2000 ft 0%/25%
+   Lund 09_range_test: 0-250 ft 32%/100%  250-500 ft 18%/55%  500-1000 ft 0%/6%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 61%/97%  250-500 ft 41%/89%
+   test hours: 20170225:0 20170225:0 20170401:0 20170401:0 20170513:0 20170513:0 20170617:0 20170617:0   (176 s, 10.5 GB)

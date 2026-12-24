@@ -1,0 +1,27 @@
+##### new_fraun_0: held out fraun, new recipe (8,633 weights, 29 s training, 62 s in all, outdoor hours 17 train / 6 to set the line / 7 test)
+ strict: false alarms 0 in 7.0 h | sounds that set it off: old set 0.1%, open set 1.2% | big propeller planes 0% of 10 s stretches | roadside with sirens 0 alarms in 23 min | ITU flights 63%
+   FIBER   likely-994481 departure YES 33%   likely-994481 return YES 83%   likely-ki2026a launch no 0%   likely-ki2026b launch no 0%   likely-ki2026c launch no 0%   sure-994341 climbout YES 100%   sure-994341 closepass YES 25%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%   sure-994479 distant no 0%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 YES 16%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 57%/100%/100%   300 ft 25%/100%/100%   500 ft 4%/71%/100%   800 ft 4%/18%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 71%/100%/100%   150 ft 25%/100%/100%   300 ft 4%/100%/100%   500 ft 4%/68%/100%   800 ft 4%/25%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 68%/100%/100%   150 ft 14%/86%/100%   300 ft 0%/79%/100%   500 ft 4%/32%/100%   800 ft 7%/0%/96%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 25%/93%/93%   150 ft 11%/93%/100%   300 ft 0%/71%/100%   500 ft 4%/14%/100%   800 ft 0%/0%/86%
+   what fools it: Racecarandautoracing 7/37, Buzz 2/16, Motorcycle 3/49, Frog 1/17, Squeak 1/21, Acceleratingandrevvingandvroom 1/22, Toiletflush 1/28, Powertool 1/32, Mechanicalfan 1/35, Livestockandfarmanimalsandworkinganimals 1/42, Sawing 1/44, Train 1/52
+ loose: false alarms 170 in 7.0 h | sounds that set it off: old set 8.0%, open set 23.2% | big propeller planes 0% of 10 s stretches | roadside with sirens 57 alarms in 23 min | ITU flights 94%
+   FIBER   likely-994481 departure YES 75%   likely-994481 return YES 100%   likely-ki2026a launch YES 100%   likely-ki2026b launch YES 100%   likely-ki2026c launch YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway YES 100%   sure-994341 takeoff YES 100%   sure-994479 distant YES 82%
+   electric 164-ch1 0 YES 7%   773-ch1 0 YES 22%   879-ch1 0 YES 84%   896b-ch1 0 YES 43%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 89%/100%/100%   500 ft 79%/100%/100%   800 ft 14%/96%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 79%/100%/100%   500 ft 14%/100%/100%   800 ft 21%/96%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 64%/100%/100%   500 ft 36%/100%/100%   800 ft 43%/82%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 96%/100%/100%   150 ft 86%/100%/100%   300 ft 54%/100%/100%   500 ft 46%/100%/100%   800 ft 32%/61%/100%
+   what fools it: Racecarandautoracing 22/37, Motorcycle 25/49, BoatandWatervehicle 6/12, Train 26/52, Aircraft 33/67, Idling 20/42, Engine 55/122, Mechanicalfan 15/35, Printer 6/14, Subwayandmetroandunderground 9/21, Toiletflush 12/28, Acceleratingandrevvingandvroom 9/22
+   DISTANCE phantom4  strict 0-100 ft 31% of 1247 s   100-200 ft 23% of 653 s   200-300 ft 6% of 584 s   300-500 ft 1% of 468 s   500-800 ft 0% of 94 s
+   DISTANCE phantom4  loose  0-100 ft 96% of 1247 s   100-200 ft 99% of 653 s   200-300 ft 83% of 584 s   300-500 ft 71% of 468 s   500-800 ft 6% of 94 s
+   DISTANCE fmavic    strict 0-100 ft 33% of 666 s   100-200 ft 10% of 170 s   200-300 ft 0% of 11 s
+   DISTANCE fmavic    loose  0-100 ft 93% of 666 s   100-200 ft 94% of 170 s   200-300 ft 23% of 11 s
+   DISTANCE align     strict 0-100 ft 20% of 69 s   100-200 ft 29% of 259 s   200-300 ft 19% of 50 s   300-500 ft 3% of 45 s
+   DISTANCE align     loose  0-100 ft 97% of 69 s   100-200 ft 99% of 259 s   200-300 ft 100% of 50 s   300-500 ft 67% of 45 s
+   Lund 07_manual_far: 0-250 ft 15%/86%  250-500 ft 0%/72%  500-1000 ft 0%/6%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 26%/90%  250-500 ft 5%/49%  500-1000 ft 0%/16%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 8%/78%  250-500 ft 6%/65%
+   test hours: 20170325:0 20170325:0 20170506:0 20170610:0 20170610:0 20170805:0 20170805:0   (63 s, 5.7 GB)

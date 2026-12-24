@@ -1,0 +1,23 @@
+== fraun_0: new york 7.0 h, westcoast 15.8 h, coffee 16.0 h
+  wide_fraun_0         own line: new york  0.14/h  westcoast  1.96/h  coffee  0.19/h   at 0.2/h: sure close 21%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%, road alarms 0%, aircraft 0%
+  new_fraun_0          own line: new york  0.00/h  westcoast  2.21/h  coffee  0.06/h   at 0.2/h: sure close 17%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%, road alarms 0%, aircraft 0%
+== fraun_1: new york 9.0 h, newengland 15.9 h, hawaii 15.8 h
+  wide_fraun_1         own line: new york  0.11/h  newengland  0.38/h  hawaii  1.20/h   at 0.2/h: sure close 58%, sure distant 0%, far 0%, likely 0%, racers 0%, mavic 0%, road alarms 0%, aircraft 0%
+  new_fraun_1          own line: new york  0.11/h  newengland  1.38/h  hawaii  2.71/h   at 0.2/h: sure close 62%, sure distant 0%, far 0%, likely 12%, racers 0%, mavic 12%, road alarms 0%, aircraft 0%
+== fraun_2: new york 6.0 h, sierra 15.9 h, kenya 15.3 h
+  wide_fraun_2         own line: new york  0.00/h  sierra  0.00/h  kenya  0.00/h   at 0.2/h: sure close 96%, sure distant 0%, far 0%, likely 27%, racers 30%, mavic 100%, road alarms 0%, aircraft 0%
+  first_fraun_2        own line: new york  0.00/h  sierra  0.00/h  kenya  0.13/h   at 0.2/h: sure close 100%, sure distant 27%, far 0%, likely 72%, racers 78%, mavic 100%, road alarms 200%, aircraft 0%
+  new_fraun_2          own line: new york  0.00/h  sierra  0.00/h  kenya  0.26/h   at 0.2/h: sure close 67%, sure distant 0%, far 0%, likely 13%, racers 25%, mavic 100%, road alarms 0%, aircraft 1%
+== fraun_3: new york 8.0 h, amazon 10.0 h, newyorkcity 1.5 h
+  wide_fraun_3         own line: new york  0.00/h  amazon  0.00/h  newyorkcity  0.00/h   at 0.2/h: sure close 100%, sure distant 36%, far 0%, likely 70%, racers 70%, mavic 100%, road alarms 100%, aircraft 2%
+  new_fraun_3          own line: new york  0.00/h  amazon  0.10/h  newyorkcity  0.00/h   at 0.2/h: sure close 67%, sure distant 0%, far 0%, likely 53%, racers 25%, mavic 88%, road alarms 0%, aircraft 1%
+AVERAGE wide  of 4: own line, new places 0.47/h, new york 0.06/h
+      at 1 false alarms/h: sure close 100%, sure distant 59%, far 0%, likely 70%, racers 77%, mavic 100%
+      at 0.2 false alarms/h: sure close 69%, sure distant 9%, far 0%, likely 24%, racers 25%, mavic 50%
+AVERAGE first of 1: own line, new places 0.07/h, new york 0.00/h
+      at 1 false alarms/h: sure close 100%, sure distant 82%, far 0%, likely 90%, racers 100%, mavic 100%
+      at 0.2 false alarms/h: sure close 100%, sure distant 27%, far 0%, likely 72%, racers 78%, mavic 100%
+AVERAGE new   of 4: own line, new places 0.84/h, new york 0.03/h
+      at 1 false alarms/h: sure close 94%, sure distant 16%, far 0%, likely 63%, racers 52%, mavic 100%
+      at 0.2 false alarms/h: sure close 53%, sure distant 0%, far 0%, likely 20%, racers 12%, mavic 50%
+(42 s)
