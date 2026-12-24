@@ -1,0 +1,27 @@
+##### old_ariel_0: held out ariel, old recipe (8,633 weights, 58 s training, 87 s in all, outdoor hours 17 train / 6 to set the line / 7 test)
+ strict: false alarms 1 in 7.0 h | sounds that set it off: old set 0.6%, open set 2.6% | big propeller planes 0% of 10 s stretches | roadside with sirens 6 alarms in 23 min | ITU flights 60%
+   FIBER   likely-994481 departure no 0%   likely-994481 return YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 no 0%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 79%/100%/100%   300 ft 36%/100%/100%   500 ft 4%/79%/100%   800 ft 4%/39%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 89%/100%/100%   150 ft 54%/100%/100%   300 ft 25%/100%/100%   500 ft 7%/75%/100%   800 ft 4%/29%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 79%/100%/100%   150 ft 32%/86%/93%   300 ft 7%/89%/93%   500 ft 0%/57%/89%   800 ft 4%/7%/82%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 46%/100%/96%   150 ft 32%/100%/89%   300 ft 7%/82%/100%   500 ft 0%/46%/93%   800 ft 4%/11%/86%
+   what fools it: Racecarandautoracing 9/37, Singing 3/17, Buzz 2/16, Toiletflush 3/28, Motorcycle 4/49, Train 4/52, Frog 1/17, Hammer 1/21, Shout 1/21, Subwayandmetroandunderground 1/21, Acceleratingandrevvingandvroom 1/22, Wind 4/90
+ loose: false alarms 106 in 7.0 h | sounds that set it off: old set 4.8%, open set 15.2% | big propeller planes 0% of 10 s stretches | roadside with sirens 60 alarms in 23 min | ITU flights 86%
+   FIBER   likely-994481 departure YES 67%   likely-994481 return YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway YES 100%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 YES 53%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 75%/100%/100%   500 ft 57%/100%/100%   800 ft 18%/86%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 82%/100%/100%   500 ft 25%/100%/100%   800 ft 14%/82%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 89%/100%/100%   300 ft 54%/96%/100%   500 ft 36%/100%/100%   800 ft 18%/68%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 86%/100%/100%   150 ft 68%/100%/100%   300 ft 46%/100%/100%   500 ft 32%/82%/100%   800 ft 25%/50%/100%
+   what fools it: Toiletflush 16/28, Singing 8/17, Motorcycle 18/49, Racecarandautoracing 13/37, Aircraft 23/67, BoatandWatervehicle 4/12, Idling 13/42, Mechanicalfan 10/35, Subwayandmetroandunderground 6/21, Engine 34/122, Buzz 4/16, Train 12/52
+   REAL ariel strict drone DJIMIC2             27.1 min: noticed in 49% of 10 s stretches, flagged 50% of the clearly audible time
+   REAL ariel strict drone GalaxyJ5            30.7 min: noticed in 41% of 10 s stretches, flagged 48% of the clearly audible time
+   REAL ariel strict no drone: 1 alarms in 37 min
+   REAL ariel loose  drone DJIMIC2             27.1 min: noticed in 81% of 10 s stretches, flagged 79% of the clearly audible time
+   REAL ariel loose  drone GalaxyJ5            30.7 min: noticed in 71% of 10 s stretches, flagged 82% of the clearly audible time
+   REAL ariel loose  no drone: 17 alarms in 37 min
+   Lund 07_manual_far: 0-250 ft 30%/79%  250-500 ft 0%/70%  500-1000 ft 0%/4%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 0%/71%  250-500 ft 5%/30%  500-1000 ft 0%/9%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 6%/47%  250-500 ft 9%/48%
+   test hours: 20170325:0 20170325:0 20170506:0 20170610:0 20170610:0 20170805:1 20170805:0   (89 s, 3.3 GB)

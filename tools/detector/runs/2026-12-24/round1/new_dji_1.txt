@@ -1,0 +1,21 @@
+##### new_dji_1: held out dji, new recipe (8,633 weights, 78 s training, 130 s in all, outdoor hours 13 train / 8 to set the line / 9 test)
+ strict: false alarms 4 in 9.0 h | sounds that set it off: old set 1.1%, open set 4.7% | big propeller planes 0% of 10 s stretches | roadside with sirens 6 alarms in 23 min | ITU flights 71%
+   FIBER   likely-994481 departure YES 42%   likely-994481 return YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 no 0%   773-ch1 0 YES 22%   879-ch1 0 YES 68%   896b-ch1 0 YES 5%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 89%/100%/100%   300 ft 36%/100%/100%   500 ft 11%/96%/100%   800 ft 32%/39%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 57%/100%/100%   300 ft 43%/100%/100%   500 ft 21%/93%/100%   800 ft 7%/50%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 89%/96%/100%   150 ft 75%/96%/100%   300 ft 29%/89%/100%   500 ft 18%/68%/100%   800 ft 18%/36%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 50%/100%/100%   150 ft 39%/100%/100%   300 ft 29%/93%/100%   500 ft 11%/57%/100%   800 ft 11%/25%/100%
+   what fools it: Racecarandautoracing 12/37, Singing 4/17, Mechanicalfan 6/35, Shout 3/21, Acceleratingandrevvingandvroom 3/22, Motorcycle 6/49, Livestockandfarmanimalsandworkinganimals 5/42, Sawing 5/44, Toiletflush 3/28, Engine 12/122, Idling 4/42, Subwayandmetroandunderground 2/21
+ loose: false alarms 82 in 9.0 h | sounds that set it off: old set 5.2%, open set 18.2% | big propeller planes 0% of 10 s stretches | roadside with sirens 42 alarms in 23 min | ITU flights 91%
+   FIBER   likely-994481 departure YES 50%   likely-994481 return YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway YES 75%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 YES 33%   773-ch1 0 YES 56%   879-ch1 0 YES 100%   896b-ch1 0 YES 29%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 71%/100%/100%   500 ft 32%/100%/100%   800 ft 39%/79%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 96%/100%/100%   300 ft 71%/100%/100%   500 ft 32%/100%/100%   800 ft 14%/82%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 86%/100%/100%   300 ft 50%/100%/100%   500 ft 25%/100%/100%   800 ft 18%/68%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 82%/100%/100%   150 ft 86%/100%/100%   300 ft 57%/100%/100%   500 ft 18%/89%/100%   800 ft 11%/54%/100%
+   what fools it: Racecarandautoracing 22/37, Aircraft 30/67, Motorcycle 21/49, Toiletflush 11/28, Buzz 6/16, Mechanicalfan 13/35, Idling 15/42, Train 18/52, Engine 42/122, Subwayandmetroandunderground 7/21, Acceleratingandrevvingandvroom 7/22, Powertool 10/32
+   Lund 07_manual_far: 0-250 ft 64%/83%  250-500 ft 26%/68%  500-1000 ft 0%/7%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 74%/100%  250-500 ft 27%/42%  500-1000 ft 0%/9%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 44%/87%  250-500 ft 41%/65%
+   test hours: 20170311:0 20170311:0 20170311:0 20170429:0 20170429:3 20170603:0 20170603:1 20170708:0 20170708:0   (130 s, 5.4 GB)

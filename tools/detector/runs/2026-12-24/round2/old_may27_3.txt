@@ -1,0 +1,31 @@
+##### old_may27_3: held out may27, old recipe (8,633 weights, 62 s training, 89 s in all, outdoor hours 13 train / 9 to set the line / 8 test)
+ strict: false alarms 0 in 8.0 h | sounds that set it off: old set 0.1%, open set 1.4% | big propeller planes 0% of 10 s stretches | roadside with sirens 0 alarms in 23 min | ITU flights 46%
+   FIBER   likely-994481 departure YES 25%   likely-994481 return YES 50%   sure-994341 climbout YES 88%   sure-994341 closepass no 0%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 no 0%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 75%/93%/96%   150 ft 29%/89%/89%   300 ft 7%/89%/89%   500 ft 7%/46%/96%   800 ft 7%/7%/96%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 39%/82%/86%   150 ft 11%/89%/89%   300 ft 4%/64%/82%   500 ft 0%/46%/96%   800 ft 0%/7%/89%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 64%/89%/79%   150 ft 18%/82%/93%   300 ft 7%/89%/86%   500 ft 0%/36%/93%   800 ft 0%/11%/96%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 46%/93%/82%   150 ft 11%/86%/89%   300 ft 0%/64%/71%   500 ft 0%/25%/100%   800 ft 0%/18%/89%
+   what fools it: Racecarandautoracing 7/37, Singing 3/17, Buzz 1/16, Motorcycle 3/49, Churchbell 1/17, Frog 1/17, Carpassingby 2/50, Toiletflush 1/28, Powertool 1/32, Mechanicalfan 1/35, Sawing 1/44, Train 1/52
+ loose: false alarms 4 in 8.0 h | sounds that set it off: old set 2.0%, open set 6.2% | big propeller planes 0% of 10 s stretches | roadside with sirens 15 alarms in 23 min | ITU flights 74%
+   FIBER   likely-994481 departure YES 42%   likely-994481 return YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway YES 50%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 YES 32%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 75%/100%/100%   300 ft 43%/100%/100%   500 ft 11%/86%/100%   800 ft 11%/21%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 86%/100%/100%   150 ft 36%/100%/100%   300 ft 25%/100%/100%   500 ft 7%/89%/100%   800 ft 4%/21%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 96%/100%/100%   150 ft 82%/100%/100%   300 ft 29%/100%/100%   500 ft 0%/75%/100%   800 ft 4%/39%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 75%/100%/100%   150 ft 36%/100%/100%   300 ft 11%/100%/100%   500 ft 0%/89%/100%   800 ft 0%/36%/100%
+   what fools it: Racecarandautoracing 12/37, Singing 4/17, Train 10/52, Subwayandmetroandunderground 4/21, Mechanicalfan 6/35, Motorcycle 7/49, Aircraft 9/67, Buzz 2/16, Churchbell 2/17, Cricket 2/17, Sawing 5/44, Squeak 2/21
+   REAL may27 strict drone DJIGRAY-161505       0.0 min: noticed in 0% of 10 s stretches, flagged 0% of the clearly audible time
+   REAL may27 strict drone GALAXYJ52016         8.1 min: noticed in 40% of 10 s stretches, flagged 67% of the clearly audible time
+   REAL may27 strict drone HUAWEIMate20lite    20.2 min: noticed in 21% of 10 s stretches, flagged 38% of the clearly audible time
+   REAL may27 strict drone RedmiNote5          13.1 min: noticed in 0% of 10 s stretches, flagged 0% of the clearly audible time
+   REAL may27 strict no drone: 0 alarms in 61 min
+   REAL may27 loose  drone DJIGRAY-161505       0.0 min: noticed in 0% of 10 s stretches, flagged 0% of the clearly audible time
+   REAL may27 loose  drone GALAXYJ52016         8.1 min: noticed in 78% of 10 s stretches, flagged 93% of the clearly audible time
+   REAL may27 loose  drone HUAWEIMate20lite    20.2 min: noticed in 52% of 10 s stretches, flagged 82% of the clearly audible time
+   REAL may27 loose  drone RedmiNote5          13.1 min: noticed in 8% of 10 s stretches, flagged 3% of the clearly audible time
+   REAL may27 loose  no drone: 6 alarms in 61 min
+   Lund 07_manual_far: 0-250 ft 22%/46%  250-500 ft 0%/30%  500-1000 ft 0%/4%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 6%/48%  250-500 ft 5%/18%  500-1000 ft 0%/2%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 8%/32%  250-500 ft 15%/39%
+   test hours: 20170225:0 20170225:0 20170401:0 20170401:0 20170513:0 20170513:0 20170617:0 20170617:0   (91 s, 2.8 GB)

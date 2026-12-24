@@ -228,8 +228,9 @@ caught in a 6 s pass, by how loud the drone is against the background:
 - **What still fools it:** grass trimmers, chainsaws, hand saws, a toilet flush, snoring, crickets.
 - Two rules that need no new parts, not yet scored: one sensor is amber and two within about 10 s is
   red; a sound that stays at one sensor for over a minute is a machine.
-- 🛑 **A net trained on ESC-50 can't ship** (non-commercial licence). `cnn40.py` in its "new" recipe trains
-  without it. The FPV set is CC BY 4.0, so credit it.
+- **Licences don't hold data back (Paul, 2026-12-24: "stop worrying about licensing").** Take the sound we need
+  and write its licence down. For the record: ESC-50 and AeroSonicDB are marked non-commercial, `cnn40.py`'s "new"
+  recipe trains without either, and the FPV set and Salford are CC BY 4.0 and need a credit.
 - 🔑 **Lay every sound, drone or not, over the same backgrounds.** Otherwise the net learns the
   background and the scores mean nothing. That happened here once.
 - Hearing range (about 400 ft) and post spacing come from the older synthetic model and haven't been
@@ -241,12 +242,16 @@ Main target (Paul, 2026-12-23): **fiber-optic FPVs**, mostly heavy 10-13 inch qu
 The datasets, licences and links are on the site page `research/datasets.md`; this is what working with
 them taught us.
 
-- **Fiber test clips:** 16 s confirmed close, 6 s confirmed far off, 16 s probable, cut by `prep6.py` from
-  DVIDS videos 994341 and 994481. 🛑 **Never train on them**: they are the only fiber test we have.
+- **Fiber test clips:** 16 s confirmed close and 6 s far off (DVIDS 994341), 9 s confirmed taking off and flying away
+  over hills (994479, 140-149 s), 16 s probable (994481), and 11 s of three launches that are probably fiber (Kyiv
+  Independent, `archive.org/details/youtube-BorF7i_QAFg`, at 872, 1061 and 1369 s). Cut by `prep6.py` and `cut_fiber2.py`. 🛑 **Never train on them**: they are the only fiber test we have.
 - **Its hum is 325-340 Hz climbing and about 400 Hz passing close**, which fits the bench-data estimate
   for a 10-inch at 7.7-11 lb (295-430 Hz). So the net's 125-4,100 Hz band covers it.
 - DVIDS clips that look useful and aren't: 995779 repeats 994341's flights under a voice-over, 994548 is
   silent while its drone is on screen, 1018367 is a fixed-wing Stalker, 1018168 from 223 s is an interview.
+- 🛑 **A steady hum in an edited video is usually music.** The hums in DVIDS 984317 sit on the notes A and E, and four
+  short military clips on archive.org have the same problem. A drone's hum slides as it winds up or passes.
+  Check the spectrogram and the frames before keeping a clip.
 - 🛑 **Labels in Zenodo 21935566 can't be taken at face value.** `Uav.zip` is an air base and sounds like
   large propeller aircraft, so it is trained as "not an FPV". `Electric.zip` has air-raid sirens inside
   stretches labelled drone; `prep5.py` cuts them out. Trained as labelled, the net would learn that a siren
@@ -268,6 +273,47 @@ them taught us.
 | `fsd_pull.py <tw-audio>` | fetches the FSD50K clips into `npy5/` |
 | `passes37.py <sensormodel> <tw-audio>` | builds simulated passes at 37 and 60 mph |
 | `cnn40.py <tw-audio> <held-out> [steps] [seed] [new\|old]` | trains and scores; "old" is `cnn30.py`'s recipe on the same tests |
+| `compare40.py <tw-audio>` | puts all the results side by side |
+| `paired40.py <tw-audio>` | new minus old, pair by pair, with the scatter |
+| `both40.py` | the same over both rounds; the source of the results table below |
+
+### Results: the fiber-focused retrain (2026-12-24)
+
+Two rounds of 19 full runs of `cnn40.py`: six held-out groups with both recipes, the ten-inch group again on three
+more day splits, and Fraunhofer with the new recipe only. Reports are in `tools/detector/runs/2026-12-24/`. Strict
+line, nine matched pairs, average of both rounds with each round in brackets:
+
+| | New | Old | Bigger than the scatter? |
+|---|---:|---:|---|
+| Confirmed fiber clips close in, share of time flagged | 83% (87, 78) | 83% (89, 76) | no |
+| Fiber clip far off, runs that noticed it | 1 of 18 | 1 of 18 | no |
+| Simulated fiber passes at 37 mph, all distances and leads | 66% | 65% | no |
+| Ten-inch at 98 ft, share of time (4 pairs) | 11% | 9% | no |
+| Outdoor false alarms a week, 30 different hours | 20 (26, 14) | 39 (17, 62) | no |
+| Roadside with sirens, alarms in 23 min | 1.6 | 8.0 | yes |
+| Air base with no plane, alarms | 4 | 16 | yes |
+| Everyday sounds, open set | 2.3% | 3.5% | yes, small |
+
+- **Use the new recipe from here on.** It loses nothing we can measure on fiber clips and is fooled less by sirens and
+  machinery. It isn't a better fiber detector, so don't describe it as one.
+- 🛑 **False alarms are what blocks shipping, not the drone data.** Both recipes are far over the goal of 1 a week.
+  Outdoor hours from more places are the fix being tried (`pull_out.py`, `cnn41.py`).
+- 🛑 **Don't compare recipes on one round of outdoor false alarms.** Between rounds the winner flipped. The strict line is
+  the single loudest moment of about 7 hours, so it jumps from run to run.
+- 🛑 **The name filter `wind_1` also catches a drone:** `volanti__two_propellers_with_wind_14m...`. Round 1 trained on it as
+  background in both recipes. `cnn40.py` now skips every `volanti__` file; `cnn30.py`, `fpv_check.py`, `range_check.py`
+  and `range_sim.py` still have the old filter.
+- 🔑 **One run proves nothing.** On the same ten-inch recordings (98 ft) the new recipe flagged 7% to 18% of the
+  time depending only on which days it trained on. Compare recipes over several seeds with `paired40.py`.
+- **The loose line is where the new recipe gains:** ten-inch at 98 ft flagged 40% of the time against 26%, in all eight pairs.
+  It costs 6.9 false alarms an hour (old 5.5), so it is only usable if a second sensor has to agree.
+- **The siren gain may not travel.** Its test recordings are separate, but come from the same roadside project
+  as the ones it trained on.
+- **The simulated fiber passes look too good beside the ten-inch ones** (95% against 30% at 300 ft, 40 dB lead).
+  They rest on two short clips from a camera with automatic gain. Don't quote them as range.
+- **Measured distance (Fraunhofer Phantom 4, held out):** flagged 45-54% of seconds inside 200 ft, 25% at
+  200-300 ft, 15% at 300-500 ft and none past 500 ft (only 94 s there).
+- **Duplicates:** the air-base set was searched for repeats. The one real copy is dropped in `cnn40.py`.
 
 ## 4. How to run and debug
 
@@ -360,7 +406,7 @@ open_fail (tampering), tx (the nonce state machine) and replay. The test also as
 - Meshtasticator's README now says **CC BY 4.0** (the plan still records it as
   unlicensed).
 
-## 6. Status and open items (as of 2026-12-23)
+## 6. Status and open items (as of 2026-12-24)
 
 **Done**
 - Packet, codec, relay simulator, `listener` and `edge` roles building in CI (Phase 0).
@@ -373,6 +419,9 @@ open_fail (tampering), tx (the nonce state machine) and replay. The test also as
   recordings, and 3 false alarms in 30 outdoor hours (about 17 a week per post; the goal is under 1).
   The recordings are on Paul's PC, outside git; `_handoff/2026-12-23-detector-data-fiber-focus.md`
   lists them and what to do next.
+- Retrained for fiber-optic FPVs on openly licensed sound, two rounds of 19 runs (`tools/detector/cnn40.py`). Level
+  with the older recipe on fiber clips, far fewer siren alarms, and still about 20 outdoor false alarms a week. Results
+  are in section 3.
 
 **Nothing from the new design has been printed, dropped, flown or left outside.**
 

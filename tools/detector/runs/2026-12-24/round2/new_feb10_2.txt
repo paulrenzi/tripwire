@@ -1,0 +1,35 @@
+##### new_feb10_2: held out feb10, new recipe (8,633 weights, 58 s training, 108 s in all, outdoor hours 17 train / 7 to set the line / 6 test)
+ strict: false alarms 0 in 6.0 h | sounds that set it off: old set 0.7%, open set 2.1% | big propeller planes 0% of 10 s stretches | roadside with sirens 2 alarms in 23 min | ITU flights 60%
+   FIBER   likely-994481 departure YES 33%   likely-994481 return YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 YES 21%   773-ch1 0 YES 11%   879-ch1 0 YES 61%   896b-ch1 0 YES 5%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 89%/100%/100%   300 ft 54%/100%/100%   500 ft 4%/96%/100%   800 ft 4%/64%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 61%/100%/100%   300 ft 18%/100%/100%   500 ft 11%/96%/100%   800 ft 14%/39%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 89%/100%/100%   150 ft 25%/100%/100%   300 ft 7%/93%/100%   500 ft 4%/68%/100%   800 ft 0%/7%/96%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 18%/100%/100%   150 ft 4%/100%/100%   300 ft 7%/64%/100%   500 ft 7%/25%/100%   800 ft 0%/7%/96%
+   ten at 37 mph    lead 30/40/50 at 0 ft 21%/46%/54%   150 ft 18%/43%/50%   300 ft 4%/32%/50%   500 ft 7%/21%/36%   800 ft 0%/7%/29%
+   ten at 60 mph    lead 30/40/50 at 0 ft 25%/43%/50%   150 ft 4%/36%/50%   300 ft 4%/21%/46%   500 ft 0%/18%/43%   800 ft 4%/7%/36%
+   what fools it: Racecarandautoracing 9/37, Buzz 3/16, Singing 2/17, Motorcycle 4/49, Livestockandfarmanimalsandworkinganimals 3/42, Toiletflush 2/28, Frog 1/17, Acceleratingandrevvingandvroom 1/22, Sawing 2/44, Truck 1/24, Carpassingby 2/50, Crowd 1/28
+ loose: false alarms 3 in 6.0 h | sounds that set it off: old set 3.3%, open set 10.5% | big propeller planes 0% of 10 s stretches | roadside with sirens 19 alarms in 23 min | ITU flights 86%
+   FIBER   likely-994481 departure YES 75%   likely-994481 return YES 100%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway YES 50%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 YES 46%   773-ch1 0 YES 56%   879-ch1 0 YES 89%   896b-ch1 0 YES 17%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 100%/100%/100%   300 ft 82%/100%/100%   500 ft 29%/100%/100%   800 ft 4%/89%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 82%/100%/100%   300 ft 39%/100%/100%   500 ft 29%/100%/100%   800 ft 18%/79%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 100%/100%/100%   150 ft 86%/100%/100%   300 ft 21%/100%/100%   500 ft 11%/100%/100%   800 ft 4%/36%/100%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 75%/100%/100%   150 ft 46%/100%/100%   300 ft 7%/100%/100%   500 ft 11%/82%/100%   800 ft 4%/29%/100%
+   ten at 37 mph    lead 30/40/50 at 0 ft 32%/68%/82%   150 ft 32%/64%/79%   300 ft 11%/46%/75%   500 ft 11%/32%/71%   800 ft 0%/21%/57%
+   ten at 60 mph    lead 30/40/50 at 0 ft 46%/64%/86%   150 ft 25%/61%/82%   300 ft 14%/39%/75%   500 ft 4%/29%/71%   800 ft 11%/18%/54%
+   what fools it: Racecarandautoracing 16/37, Motorcycle 15/49, Singing 5/17, Train 15/52, Toiletflush 8/28, Idling 9/42, Sawing 9/44, Mechanicalfan 7/35, Aircraft 13/67, Subwayandmetroandunderground 4/21, Engine 23/122, Buzz 3/16
+   REAL feb10 strict drone DJImic2             14.3 min: noticed in 54% of 10 s stretches, flagged 38% of the clearly audible time
+   REAL feb10 strict drone RoeiIphone12MaxPro  17.1 min: noticed in 27% of 10 s stretches, flagged 17% of the clearly audible time
+   REAL feb10 strict no drone: 0 alarms in 4 min
+   REAL feb10 loose  drone DJImic2             14.3 min: noticed in 87% of 10 s stretches, flagged 76% of the clearly audible time
+   REAL feb10 loose  drone RoeiIphone12MaxPro  17.1 min: noticed in 61% of 10 s stretches, flagged 47% of the clearly audible time
+   REAL feb10 loose  no drone: 0 alarms in 4 min
+   REAL 10-inch 30  strict noticed in 5/6 recordings, 7% of the time
+   REAL 10-inch low strict noticed in 6/7 recordings, 19% of the time
+   REAL 10-inch 30  loose  noticed in 6/6 recordings, 27% of the time
+   REAL 10-inch low loose  noticed in 7/7 recordings, 48% of the time
+   Lund 07_manual_far: 0-250 ft 19%/67%  250-500 ft 16%/26%  500-1000 ft 0%/1%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 61%/100%  250-500 ft 6%/32%  500-1000 ft 0%/0%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 7%/44%  250-500 ft 13%/36%
+   test hours: 20170304:0 20170304:0 20170408:0 20170408:0 20170520:0 20170701:0   (109 s, 5.8 GB)

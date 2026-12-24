@@ -1,12 +1,13 @@
 """The small spectrogram net again (same size as cnn30.py), trained for fiber-optic FPVs: heavy 10-13 inch quads, on openly licensed sound only.
    python -I -B cnn40.py <tw-audio> <held-out set> [steps] [seed 0-3] [new|old]
 "old" is cnn30's recipe (ESC-50, no new sets, every drone weighted alike) scored on these same tests, so the two can be compared.
-The fiber clips (npy4/fiber__*) and the roadside "electric" flights are never trained on, whatever is held out. Results also go to runs40/<name>.json."""
+The fiber clips (npy4/fiber__*) and the roadside "electric" flights are never trained on, whatever is held out. Results also go to runs40/<name>.json.
+VolAnti's clips are left out: their licence is unclear, and the name filter "wind_1" also caught a drone recording ("with_wind_14m") as background."""
 import sys, json, time, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from pathlib import Path
 T = Path(sys.argv[1]); WHO = sys.argv[2]; STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 1200; SEED = int(sys.argv[4]) if len(sys.argv) > 4 else 0; NEW = (sys.argv[5] if len(sys.argv) > 5 else "new") == "new"
 dev = "cuda"; FS = 16000; W2 = 2 * FS; torch.manual_seed(SEED); rng = np.random.default_rng(SEED); t00 = time.time()
-ls = lambda d: sorted((T / d).glob("*.npy")); A = [p for p in ls("npy") + ls("npy2") if "zmore" not in p.name]; has = lambda *k: [p for p in A if any(q in p.name for q in k)]
+ls = lambda d: sorted((T / d).glob("*.npy")); A = [p for p in ls("npy") + ls("npy2") if "zmore" not in p.name and not p.name.startswith("volanti__")]; has = lambda *k: [p for p in A if any(q in p.name for q in k)]
 SRC = {"saar5": has("__fpv5"), "saar72": has("__fpv_72"), "saar73": has("__fpv_73"), "bat4": has("4inch"), "bat5": has("5inch"), "dji": has("djifpv"), "mavic": has("mavic-pro"), "mini4": has("mini-4-pro"), "mini3": has("mini3pro"), "m300": has("m300"), "typhoon": has("typhoon")}
 F3 = ls("npy3"); fl = lambda s, k: [p for p in F3 if p.name.startswith(s + "__") and f"__{k}__" in p.name]; FIELD = ("feb10", "ariel", "may27"); N4 = [p for p in ls("npy4") if not p.name.endswith(".dist.npy")]; n4 = lambda *k: [p for p in N4 if all(q in p.name for q in k)]
 for q in FIELD: SRC[q] = fl(q, "drone")

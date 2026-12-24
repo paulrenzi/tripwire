@@ -1,0 +1,29 @@
+##### new_all_saarmets_3: held out all_saarmets, new recipe (8,633 weights, 71 s training, 109 s in all, outdoor hours 13 train / 9 to set the line / 8 test)
+ strict: false alarms 0 in 8.0 h | sounds that set it off: old set 0.1%, open set 0.6% | big propeller planes 0% of 10 s stretches | roadside with sirens 0 alarms in 23 min | ITU flights 37%
+   FIBER   likely-994481 departure no 0%   likely-994481 return no 0%   sure-994341 climbout YES 88%   sure-994341 closepass no 0%   sure-994341 faraway no 0%   sure-994341 takeoff no 0%
+   electric 164-ch1 0 no 0%   773-ch1 0 no 0%   879-ch1 0 YES 18%   896b-ch1 0 no 0%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 43%/75%/75%   150 ft 11%/68%/86%   300 ft 4%/43%/86%   500 ft 4%/18%/64%   800 ft 0%/4%/57%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 11%/75%/79%   150 ft 4%/57%/93%   300 ft 0%/43%/71%   500 ft 0%/32%/75%   800 ft 0%/0%/57%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 0%/11%/21%   150 ft 0%/7%/29%   300 ft 0%/0%/21%   500 ft 0%/4%/21%   800 ft 4%/0%/4%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 0%/7%/18%   150 ft 0%/25%/11%   300 ft 0%/0%/11%   500 ft 0%/0%/7%   800 ft 0%/4%/7%
+   big72 at 37 mph  lead 30/40/50 at 0 ft 17%/70%/90%   150 ft 10%/57%/73%   300 ft 3%/37%/73%   500 ft 3%/13%/67%   800 ft 3%/3%/53%
+   big72 at 60 mph  lead 30/40/50 at 0 ft 10%/63%/67%   150 ft 10%/63%/77%   300 ft 0%/27%/73%   500 ft 0%/7%/60%   800 ft 0%/3%/43%
+   big73 at 37 mph  lead 30/40/50 at 0 ft 38%/83%/79%   150 ft 21%/67%/79%   300 ft 0%/42%/79%   500 ft 0%/12%/75%   800 ft 0%/4%/67%
+   big73 at 60 mph  lead 30/40/50 at 0 ft 12%/67%/79%   150 ft 8%/71%/79%   300 ft 8%/33%/79%   500 ft 0%/12%/75%   800 ft 0%/4%/58%
+   what fools it: Racecarandautoracing 3/37, Frog 1/17, Acceleratingandrevvingandvroom 1/22, Toiletflush 1/28, Powertool 1/32, Motorcycle 1/49, Engine 2/122, Trafficnoiseandroadwaynoise 1/71, Insect 1/122
+ loose: false alarms 2 in 8.0 h | sounds that set it off: old set 1.2%, open set 5.7% | big propeller planes 0% of 10 s stretches | roadside with sirens 7 alarms in 23 min | ITU flights 77%
+   FIBER   likely-994481 departure YES 25%   likely-994481 return YES 33%   sure-994341 climbout YES 100%   sure-994341 closepass YES 100%   sure-994341 faraway no 0%   sure-994341 takeoff YES 100%
+   electric 164-ch1 0 no 0%   773-ch1 0 YES 22%   879-ch1 0 YES 82%   896b-ch1 0 YES 2%
+   fiber at 37 mph  lead 30/40/50 at 0 ft 89%/100%/100%   150 ft 57%/100%/100%   300 ft 21%/100%/100%   500 ft 11%/75%/100%   800 ft 14%/14%/100%
+   fiber at 60 mph  lead 30/40/50 at 0 ft 71%/100%/100%   150 ft 32%/100%/100%   300 ft 21%/100%/100%   500 ft 0%/82%/100%   800 ft 0%/18%/100%
+   fiber2 at 37 mph lead 30/40/50 at 0 ft 32%/57%/71%   150 ft 25%/71%/82%   300 ft 11%/57%/64%   500 ft 0%/25%/71%   800 ft 7%/14%/75%
+   fiber2 at 60 mph lead 30/40/50 at 0 ft 39%/64%/75%   150 ft 11%/68%/86%   300 ft 0%/50%/75%   500 ft 0%/32%/71%   800 ft 4%/14%/79%
+   big72 at 37 mph  lead 30/40/50 at 0 ft 80%/100%/100%   150 ft 27%/97%/100%   300 ft 10%/80%/97%   500 ft 3%/57%/90%   800 ft 3%/27%/93%
+   big72 at 60 mph  lead 30/40/50 at 0 ft 80%/90%/100%   150 ft 40%/87%/100%   300 ft 17%/70%/97%   500 ft 3%/33%/87%   800 ft 0%/27%/87%
+   big73 at 37 mph  lead 30/40/50 at 0 ft 75%/88%/88%   150 ft 54%/88%/88%   300 ft 21%/83%/92%   500 ft 12%/62%/88%   800 ft 4%/25%/88%
+   big73 at 60 mph  lead 30/40/50 at 0 ft 83%/88%/88%   150 ft 50%/88%/88%   300 ft 21%/79%/88%   500 ft 12%/67%/88%   800 ft 8%/33%/88%
+   what fools it: Racecarandautoracing 10/37, Engine 22/122, Mechanicalfan 6/35, Motorcycle 7/49, Toiletflush 4/28, Carpassingby 7/50, Acceleratingandrevvingandvroom 3/22, Train 7/52, Idling 5/42, Singing 2/17, Squeak 2/21, Subwayandmetroandunderground 2/21
+   Lund 07_manual_far: 0-250 ft 3%/45%  250-500 ft 0%/25%  500-1000 ft 0%/2%  1000-2000 ft 0%/0%
+   Lund 09_range_test: 0-250 ft 0%/52%  250-500 ft 3%/18%  500-1000 ft 0%/0%  1000-2000 ft 0%/0%  2000-5000 ft 0%/0%
+   Lund 12_big_flower: 0-250 ft 1%/53%  250-500 ft 10%/42%
+   test hours: 20170225:0 20170225:0 20170401:0 20170401:0 20170513:0 20170513:0 20170617:0 20170617:0   (109 s, 5.3 GB)
