@@ -81,7 +81,7 @@ if __name__ == "__main__":
             print(f"  {s:16s} tilt {tilt:2d}: " + "  ".join(f"{n} {g[mo==i].mean()*24:4.0f}" for i, n in ((10, "Oct"), (11, "Nov"), (12, "Dec"), (1, "Jan"), (2, "Feb"), (3, "Mar"), (6, "Jun"))))
     print("\nwinters (of 11, 2012-13 to 2022-23) with ANY dead hour | days dead in the worst winter | lowest charge in the worst winter")
     for s in SITES:
-        for load_mA, lab in ((3.2, "new board, always listening"), (4.8, "same, drawing half as much again")):
+        for load_mA, lab in ((3.8, "new board, always listening"), (5.6, "same, drawing half as much again")):
             print(f"\n{s}, {lab} ({load_mA} mA)")
             for tilt in (0, 60):
                 for panel in (60, 100):

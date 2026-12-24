@@ -1,4 +1,4 @@
-"""Pictures of the road post, straight from the parts.   python render.py inside|sled|print|post
+"""Pictures of the road post, straight from the parts.   python render.py inside|sled|print|post|dart
 The rack and drone views below still call the earlier tube design and need updating before use."""
 import sys, cadquery as cq
 import parts as p
@@ -38,6 +38,9 @@ if what=='print':
 if what=='post':
     soil=p.box(-90,90,-90,90,-115,0)
     rl.render(show('post')+[(soil,'soil',.35)],OUT/'post.png','The road post','One printed body, a sun cap and a nail. The panel tilts 60 degrees to shed snow and face the low winter sun.',az=-55,el=14,size=(1100,1500))
+if what=='dart':
+    soil=p.box(-90,90,-90,90,-115,0)
+    rl.render(show('dart')+[(soil,'soil',.35)],OUT/'dart.png','The dart','The same printed body with a fin cap in place of the sun cap. Dropped from a drone, it lands on its nail.',az=-55,el=14,size=(1100,1500))
 if what=='drone':
     OFF=set(range(160,176))|{196}|set(range(202,209))|set(range(224,244)); mast={197,198,199,200}
     R=[]

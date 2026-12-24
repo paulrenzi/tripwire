@@ -5,7 +5,7 @@ nav_order: 1
 ---
 
 <div class="hero" markdown="1">
-<span class="hero-tag">RESEARCH NOTEBOOK · REVIEWED 2026-10-23</span>
+<span class="hero-tag">RESEARCH NOTEBOOK · HARDWARE AND DETECTOR UPDATED 2026-12-24</span>
 
 # The drone-laid acoustic tripwire
 
@@ -14,13 +14,13 @@ Don't try to make a microphone hear farther. Drop cheap ones about a mile forwar
 
 <div class="stats">
   <div class="stat"><p class="stat-num">~1 min</p><p class="stat-label">warning from a row about 1 mi out, against ~10 s from a ring near the unit (est.)</p></div>
-  <div class="stat"><p class="stat-num">$38 / $128</p><p class="stat-label">a throwaway dart, and a tip dart with its fiber (small-batch est.)</p></div>
+  <div class="stat"><p class="stat-num">~$35</p><p class="stat-label">in parts for a solar road post; the dart uses the same printed body (est.)</p></div>
   <div class="stat"><p class="stat-num">160–200 ft</p><p class="stat-label">the only measured cheap-mic range; we plan on 330–980 ft, unproven</p></div>
   <div class="stat"><p class="stat-num">4/5</p><p class="stat-label">feasibility: every part exists and fiber took out the long radio link; the chain is still untested</p></div>
 </div>
 
 {: .warning }
-> **Nothing here has been built or field-tested yet.** Ranges, costs and warning times are estimates from published sources, labelled as such. The tests that would settle them are cheap, and listed under the [Saturday test]({{ site.baseurl }}{% link weekend-test.md %}) and the [MVP path]({{ site.baseurl }}{% link mvp.md %}).
+> **Nothing here has been built or field-tested yet.** The detector has only been scored on recordings. Ranges, costs and warning times are estimates from published sources, labelled as such. The tests that would settle them are cheap, and listed under the [Saturday test]({{ site.baseurl }}{% link weekend-test.md %}) and the [MVP path]({{ site.baseurl }}{% link mvp.md %}).
 
 <p class="kicker">01 · The idea</p>
 
@@ -143,7 +143,27 @@ The idea is to buy warning with distance rather than with sensitivity. A better 
 
 </details>
 
-<p class="kicker">02 · Why it matters</p>
+<p class="kicker">02 · The hardware now</p>
+
+## One printed body, two jobs.
+
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="{{ site.baseurl }}/cad/onetube/" style="flex:1 1 260px;min-width:0"><img src="{{ site.baseurl }}/cad/onetube/renders/post.png" alt="The solar road post: a printed body with a tilted solar panel on top and a nail in the ground" style="width:100%;height:auto;display:block"></a>
+<a href="{{ site.baseurl }}/cad/onetube/" style="flex:1 1 260px;min-width:0"><img src="{{ site.baseurl }}/cad/onetube/renders/dart.png" alt="The dart: the same printed body with fins in place of the solar panel" style="width:100%;height:auto;display:block"></a>
+</div>
+
+A solar cap makes it a **road post** you push in by hand. A finned cap makes it a **dart** a drone can drop. Four printed parts, one screw, a nail for a point, and a board with its own microphone. [Parts list and build steps]({{ site.baseurl }}/cad/onetube/).
+
+<div class="stats">
+  <div class="stat"><p class="stat-num">31 days</p><p class="stat-label">on one cell with no sun; in the open, the panel carries it through winter (model)</p></div>
+  <div class="stat"><p class="stat-num">99%</p><p class="stat-label">of the time, two posts would flag a fiber FPV close by (recordings)</p></div>
+  <div class="stat"><p class="stat-num">1 a week</p><p class="stat-label">false alarms from two posts that must agree, against about 34 for one (recordings)</p></div>
+  <div class="stat"><p class="stat-num">0</p><p class="stat-label">printed, dropped or left outside yet</p></div>
+</div>
+
+[How the detector does so far]({{ site.baseurl }}{% link research/datasets.md %}#how-the-detector-does-so-far) has the full scores, including what it still misses. The cost and 3D model pages further down still show the older dart.
+
+<p class="kicker">03 · Why it matters</p>
 
 ## The threat nothing cheap detects.
 
@@ -172,55 +192,61 @@ Full evidence: [Is the problem worth solving?]({{ site.baseurl }}{% link researc
 
 </details>
 
-<p class="kicker">03 · How to assess it</p>
+<p class="kicker">04 · How to assess it</p>
 
 ## What decides whether the tripwire is worth building.
 
 <div class="assess">
-<a class="assess-card" href="{{ site.baseurl }}{% link build-3d.md %}">
+<a class="assess-card" href="{{ site.baseurl }}/cad/onetube/">
 <span class="assess-num">02</span>
+<span class="assess-title">The new post and dart</span>
+<span class="assess-q">Can one cheap printed body do both jobs?</span>
+<span class="assess-body">The current design: pictures, a $35 parts list, solar wiring, build steps and what isn't settled.</span>
+</a>
+<a class="assess-card" href="{{ site.baseurl }}{% link build-3d.md %}">
+<span class="assess-num">03</span>
 <span class="assess-title">3D models and downloads</span>
 <span class="assess-q">Can a printed dart and harness carry, release and stand a listener?</span>
-<span class="assess-body">Rotate the dart, the harness and the loaded X500, and watch them come apart. STL and STEP files for every printed part.</span>
+<span class="assess-body">The earlier dart, its harness and the loaded X500: rotate them and watch them come apart. STL and STEP files for every printed part.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link models/line-layout.md %}">
-<span class="assess-num">03</span>
+<span class="assess-num">04</span>
 <span class="assess-title">How it works</span>
 <span class="assess-q">How many darts give a unit a minute, and how do alerts get home?</span>
 <span class="assess-body">About 22 darts a lay, a row a mile out, and two FPV fibers to a base box behind the unit, wired to each position.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link models/route-guard.md %}">
-<span class="assess-num">04</span>
+<span class="assess-num">05</span>
 <span class="assess-title">Guarding a road</span>
 <span class="assess-q">Can the same darts protect a supply road?</span>
 <span class="assess-body">Posts on the verge hear drones waiting in ambush; a fence a mile out gives a minute. About $4.7–6.7k a mile a year in full with solar, $940 for posts alone.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link costs.md %}">
-<span class="assess-num">05</span>
+<span class="assess-num">06</span>
 <span class="assess-title">Projected costs</span>
 <span class="assess-q">What does it cost to buy, and to keep laid?</span>
 <span class="assess-body">Parts per dart, a unit's package at about $2.0–3.1k, and re-lays at about $3–5k a year with solar: lines are ammunition.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link research/competitors.md %}">
-<span class="assess-num">06</span>
+<span class="assess-num">07</span>
 <span class="assess-title">Competitors</span>
 <span class="assess-q">Who else warns a position of FPVs, and at what cost?</span>
 <span class="assess-body">Zvook NW0 at $834–950 a sensor, RADD, Komodo's drone-dropped sensor, DroneAlert. All claims, no independent FPV range.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link research/partners.md %}">
-<span class="assess-num">07</span>
+<span class="assess-num">08</span>
 <span class="assess-title">Partners</span>
 <span class="assess-q">How does an alert reach troops on the move?</span>
 <span class="assess-body">Hrafit's Sova module first, which already alerts drivers' phones; a TAK output as the fallback and a way into Delta.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link weekend-test.md %}">
-<span class="assess-num">08</span>
+<span class="assess-num">10</span>
 <span class="assess-title">Saturday test</span>
 <span class="assess-q">How far does a mic near the ground hear a drone?</span>
 <span class="assess-body">One day and an $80–90 kit, in ten numbered steps. A phone and a Bluetooth speaker do most of the distances.</span>
 </a>
 <a class="assess-card" href="{{ site.baseurl }}{% link mvp.md %}">
-<span class="assess-num">09</span>
+<span class="assess-num">11</span>
 <span class="assess-title">MVP path</span>
 <span class="assess-q">Can a line of listeners report home without being found?</span>
 <span class="assess-body">Five gated layers to a six-listener line, about $600–750 in total.</span>
@@ -233,12 +259,12 @@ Full evidence: [Is the problem worth solving?]({{ site.baseurl }}{% link researc
 </a>
 </div>
 
-<p class="kicker">04 · Where it stands</p>
+<p class="kicker">05 · Where it stands</p>
 
 ## Four links to prove, each test under $500.
 
 <div class="vz-chain">
-  <a class="vz-link" href="{{ site.baseurl }}{% link research/open-questions.md %}"><span class="vz-link-title">Hear an FPV</span><span class="vz-link-test">T11 · range of one mic</span><span class="vz-chip vz-chip-open">untested</span></a>
+  <a class="vz-link" href="{{ site.baseurl }}{% link research/open-questions.md %}"><span class="vz-link-title">Hear an FPV</span><span class="vz-link-test">T11 · range of one mic</span><span class="vz-chip vz-chip-open">recordings only</span></a>
   <a class="vz-link" href="{{ site.baseurl }}{% link research/open-questions.md %}#t9-can-a-forward-line-report-back"><span class="vz-link-title">Hop along the row</span><span class="vz-link-test">T9 · T19 near jammers</span><span class="vz-chip vz-chip-open">untested</span></a>
   <a class="vz-link" href="{{ site.baseurl }}{% link models/line-layout.md %}#the-fibers-and-the-base-box"><span class="vz-link-title">Light home by fiber</span><span class="vz-link-test">T21 · a full spool</span><span class="vz-chip vz-chip-open">untested</span></a>
   <a class="vz-link" href="{{ site.baseurl }}{% link build-hardware.md %}"><span class="vz-link-title">Laid by a drone</span><span class="vz-link-test">T10 · T13 · T14</span><span class="vz-chip vz-chip-open">untested</span></a>
@@ -259,7 +285,7 @@ Full evidence: [Is the problem worth solving?]({{ site.baseurl }}{% link researc
 
 Ratings are working judgements, not test results. [Build or scrap?]({{ site.baseurl }}{% link research/build-or-scrap.md %}) sets out what result would stop the project.
 
-<p class="kicker">05 · The rest of the notebook</p>
+<p class="kicker">06 · The rest of the notebook</p>
 
 ## Other models, kept for reference.
 

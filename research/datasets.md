@@ -95,9 +95,25 @@ The detector is a very small neural net, sized to run on the listener's own radi
 - **It's still about 27 alarms a week in a new place,** counting repeats within a minute as one. The goal is one.
 - **At a usable false-alarm rate it still misses too much.** At one false alarm every five hours it flags the close fiber-optic clips 66% of the time, the one flying away 7% and the ten-inch 4%.
 - **False alarms depend on the place.** Sierra Nevada and the New York streets gave none, and the west coast and Hawaii gave the most.
-- **Steady hums are the hard part.** Three of the four worst recordings have a hum at about 240–400 Hz that looks like insects at the microphone, the same range as a big FPV. The fourth looks like a machine on mains power. They last minutes, and a passing drone lasts seconds, so a rule about how long a hum lasts should help. It hasn't been scored yet.
+- **Steady hums are the hard part.** Three of the four worst recordings have a hum at about 240–400 Hz that looks like insects at the microphone, the same range as a big FPV. The fourth looks like a machine on mains power. They last minutes, and a passing drone lasts seconds. Ignoring a sound that stays turned out to help only a little: at one false alarm every five hours, the fiber-optic FPV flying away went from 41% to 56% and from 37% to 50% in two checks, and at one an hour it made no difference.
 - **Sirens need their own share of the training.** In a first set of ten runs the new sound crowded them out and siren alarms went up. Fixing that cost some hearing: the "probably fiber-optic" clips fell from 79% to 60%.
 - **What still fools it:** race cars (24% of clips), singing (14%), motorcycles (9%) and buzzing (7%).
+
+### Two posts that must agree
+
+One post alone is a "maybe". What if an alarm needs two neighbours within 10 seconds of each other? Each post can then be set much more sensitive, because two posts are rarely fooled at the same moment.
+
+| Share of the time flagged | Close fiber FPV | Flying away | Probably fiber | FPVs racing | Ten-inch |
+|---|---:|---:|---:|---:|---:|
+| One post, about 34 false alarms a week | 98% | 45% | 48% | 43% | 22% |
+| **Two posts, one false alarm a week** | **99%** | **75%** | **63%** | **60%** | **38%** |
+| The same, if the posts hear the drone independently | 98% | 59% | 42% | 41% | 15% |
+
+- **It's the biggest gain so far, and it needs no new parts,** only a second post. The receiver software now shows a "confirmed" alarm when two posts agree.
+- **Both posts have to hear the drone.** That means close together, about 100 ft or less, or one behind the other along its path, so that it passes both within 10 seconds. At 37 mph it covers about 540 ft in that time.
+- **How it was tested:** 17 detectors, each on places it never heard, with recordings from the same place laid side by side to stand in for two posts: 9,141 hours of pairs in all. A line for one false alarm a week can't be tested on one post, because there isn't enough sound.
+- **What it takes for granted:** that two posts are fooled at different moments. Wind, a truck or a chorus of insects reaches both. The one check we have is good: Amazon recorders running at the same time agreed on a false alarm 0 times in 24 hours, for each of five detectors. Two of our own posts, left out for a week, would settle it.
+- **One false alarm a week is per pair.** Ten pairs would give about ten.
 
 ### Measured distance
 

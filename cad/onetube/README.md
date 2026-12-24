@@ -1,8 +1,16 @@
+---
+title: The new post and dart
+nav_primary: 1.9
+---
+
 # One printed body: solar road post, dart and rack
 
 Redrawn 2026-12-23. **Nothing here has been printed, dropped, flown or left outside.** Weights come from the drawn parts; battery, sun and landing figures come from models that haven't been checked against hardware.
 
-![The solar road post](renders/post.png)
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<img src="renders/post.png" alt="The solar road post: a printed body with a tilted solar panel on top and a nail in the ground" style="flex:1 1 260px;min-width:0;max-width:100%">
+<img src="renders/dart.png" alt="The dart: the same printed body with fins in place of the solar panel" style="flex:1 1 260px;min-width:0;max-width:100%">
+</div>
 
 ## What it is
 
@@ -63,8 +71,9 @@ To raise a post, drop `bushing` into 1/2 in PVC pipe and the nail into the bushi
 
 ## Why each choice
 
-- **Panel at 60°, not flat.** A flat panel failed every winter in the sun model because of snow and low sun. Tilted and in the open, it ran 11 winters without a dead day in Pennsylvania and in eastern Ukraine.
-- **nRF52840, not ESP32-S3.** About 36 days on one cell with no sun, against 3 to 5. No panel this size can carry the ESP32.
+- **Panel at 60°, not flat.** A flat panel failed every winter in the sun model because of snow and low sun. Tilted and in the open, it ran 11 winters without a dead day in Pennsylvania and in eastern Ukraine, though Ukraine's worst winter took the cell down to 27%.
+- **nRF52840, not ESP32-S3.** About 31 days on one cell with no sun, against 3 to 5. No panel this size can carry the ESP32.
+- **The detector has to fit the smaller processor.** As first written it needed 108% of it. Rewritten in whole numbers and run once a second instead of twice, it needs about 36%, counted in an emulator. On recordings it hears as well.
 - **Board mic, no mic board.** One part and four wires fewer.
 - **Thicker wall at the foot.** That's where a crooked landing bends the body.
 
@@ -72,17 +81,18 @@ To raise a post, drop `bushing` into 1/2 in PVC pipe and the nail into the bushi
 
 - **Shade.** Under trees the panel fails. Use two cells there and plan on swapping them.
 - **Frozen ground or gravel would probably break a dart.** The model gives 0.8 times the strength needed, against 2.5 in hard soil and 8.4 in soft soil.
-- **Real current draw.** The battery table uses data sheet figures. Measure a board first.
+- **Real current draw.** The battery table uses data sheet figures. Measure a board first: at half as much again, eastern Ukraine would have dead days in 6 winters of 11.
 - **The antenna sits behind the panel.** Its closest gap is over 1/4 in; range hasn't been tested.
 - **The printed windscreen** hasn't been compared with foam.
-- **No firmware yet** for this board. See the playbook.
+- **No firmware yet** for this board. The detector is ready for it; the microphone, radio and sleep code aren't written.
+- **One post or two.** Two posts that must agree give about one false alarm a week in recordings, against about 34 for one. See [how the detector does](../../research/datasets.html#two-posts-that-must-agree).
 - **Tip dart, fiber spool and base box** aren't drawn and aren't part of the first product. The base is the same two boards on a USB cable to a phone or laptop.
 
 ## Run it
 
 - `build.py` writes `out/`. The full `dart.step` and `post.step` are too big to keep in git, so run it to get them.
 - Checks: `check_dart.py dart`, `check_dart.py post`, `check_dart.py prints`, `check_rack.py`, and `check_drone.py <x500v2-frame.brep> front|rear`. All 97 pass. Run them side by side.
-- `render.py inside|sled|print|post` draws the pictures. Its rack and drone views still draw the old tube design.
+- `render.py inside|sled|print|post|dart` draws the pictures. Its rack and drone views still draw the old tube design.
 - Models: `tools/sensormodel/power_budget.py` (battery), `solar_sim.py` (sun), `real_audio.py` (detector).
 
 `bought/xiao_nrf52840.step` is Seeed's own board model, trimmed.

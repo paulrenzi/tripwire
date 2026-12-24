@@ -8,6 +8,9 @@ nav_primary: 2
 
 <p class="vz-lede">Models of the hardware: one listener, the <strong>dart</strong>; the <strong>harness</strong> that drops four of them from an X500; and a <strong>stake</strong> for placing one by hand. Each model below plays its own assembly; drag to turn it.</p>
 
+{: .note }
+> **There is a newer design.** Since December 23 the post and the dart share one printed body: [the new post and dart]({{ site.baseurl }}/cad/onetube/). This page shows the earlier one.
+
 <div class="stats">
   <div class="stat"><p class="stat-num">5.9 oz</p><p class="stat-label">one dart, from the model's geometry</p></div>
   <div class="stat"><p class="stat-num">1.9 lb</p><p class="stat-label">four darts and the harness: the X500's payload</p></div>

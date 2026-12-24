@@ -163,23 +163,26 @@ Days on battery with no sun (`power_budget.py`, data sheet figures, 20% held bac
 |---|---:|---:|---:|
 | ESP32-S3, radio always on (today, slowed to 80 MHz) | 35.8 | 3 | 7 |
 | ESP32-S3 slowed further, radio napping | 21.4 | 5 | 11 |
-| **nRF52840, always listening, radio napping** | **3.2** | **36** | **72** |
-| Same, if the board draws half as much again | 4.9 | 24 | 48 |
-| nRF52840, 3 s on and 3 s off | 1.8 | 64 | 128 |
+| **nRF52840, always listening, radio napping** | **3.8** | **31** | **62** |
+| Same, if the board draws half as much again | 5.6 | 21 | 41 |
+| nRF52840, 3 s on and 3 s off | 2.1 | 56 | 112 |
+
+The processor share (36%) is counted, not guessed: see "The net on the $35 post's processor" in section 3. It was 20% until 2026-12-24.
 
 The on-and-off row's cost in missed drones hasn't been scored, so don't plan on it.
 
-Solar (`solar_sim.py`: NASA POWER hourly sun, temperature and snow, 11 winters, one cell, 3.2 mA):
+Solar (`solar_sim.py`: NASA POWER hourly sun, temperature and snow, 11 winters, one cell, 3.8 mA):
 
 | 100 mA panel | Pennsylvania | Eastern Ukraine |
 |---|---|---|
-| Tilted 60°, facing south, open sky | no dead days; lowest charge 85% | no dead days; lowest charge 50% |
-| Same, half shaded | no dead days | 4 of 11 winters, up to 14 dead days |
+| Tilted 60°, facing south, open sky | no dead days; lowest charge 79% | no dead days; lowest charge 27% |
+| Same, half shaded | no dead days | 8 of 11 winters, up to 33 dead days |
+| Same, half shaded, two cells | no dead days | no dead days |
 | Same, three-quarters shaded or more | fails | fails |
 | Lying flat | fails every winter | fails every winter |
 
 - **Rule: a tilted panel in the open, two cells and planned swaps under trees.**
-- At 4.8 mA the open panel still holds in Pennsylvania; Ukraine has 1 bad winter of 11, up to 4 days.
+- 🛑 **There is little to spare in Ukraine.** At 5.6 mA the open panel still holds in Pennsylvania, but Ukraine has 6 bad winters of 11, up to 15 days. Measure a real board before promising it.
 - 🛑 **Never wire a bare panel to the XIAO's 5 V pin.** It also feeds the nRF52840's USB pin, rated for
   5.8 V, and "5 V" panels reach 6-8 V unloaded. Put a 5.1 V zener (1N4733A) across the panel and a
   Schottky diode (1N5819) in line.
@@ -226,8 +229,7 @@ caught in a 6 s pass, by how loud the drone is against the background:
   sirens and alarm clocks score higher than drones.
 - **The false-alarm column is weak:** only 16 minutes of plain outdoor sound. Days of it are needed.
 - **What still fools it:** grass trimmers, chainsaws, hand saws, a toilet flush, snoring, crickets.
-- Two rules that need no new parts, not yet scored: one sensor is amber and two within about 10 s is
-  red; a sound that stays at one sensor for over a minute is a machine.
+- Both rules that need no new parts are now scored (below): two posts within 10 s is a big gain, and ignoring a sound that stays is a small one.
 - **Licences don't hold data back (Paul, 2026-12-24: "stop worrying about licensing").** Take the sound we need
   and write its licence down. For the record: ESC-50 and AeroSonicDB are marked non-commercial. `cnn41.py` trains on
   AeroSonicDB; `cnn40.py`'s "new" recipe trains on neither. The CC BY sets need a credit.
@@ -259,14 +261,64 @@ caught in a 6 s pass, by how loud the drone is against the background:
   and with echo at 1 an hour, everyday sounds set both off about twice as often (15-17% to 32-36%). Two nets are too few to settle it.
   Wait for echo recorded on the real mic before trying again.
 - **This mic and board have worked on a bench once.** On 2026-10-24 TheRobotCarlson ran an XIAO and INMP441 with the old tone rule, a Bluetooth
-  speaker 12 ft away indoors: 139 s recorded with no gaps, and **no alarm in six Mini and 5-inch plays**. Report and a Wi-Fi recorder are in
-  the open pull request 1 on `tripwire-firmware`; the raw recording is on their PC. Our net hasn't been run on it.
-  The pull request predates `net_loop` and edits the same file, so it will conflict.
+  speaker 12 ft away indoors: 139 s recorded with no gaps, and **no alarm in six Mini and 5-inch plays**. The raw recording is on their PC.
+  They left it out on purpose, because the mic also picked up the room, so don't ask for it again. Their pull request is merged ("Recording outdoors" below).
 - 🛑 **The logger's `mini` and `fpv` sounds score below the line even played cleanly** (at most 2.8). `fiber` is now its default.
 - **RadioLib is pinned to 7.8** in `main/idf_component.yml`. The next major version doesn't compile with our HAL.
 - **Cppcheck is red since 2026-12-24** on files we haven't changed: the checker got stricter. The builds don't depend on it.
 - **Building on the PC:** `C:\Users\paulm\tw-audio\step1\build_xiao.ps1`, from PowerShell. Started from Git Bash, `idf.py` isn't found.
 - 🛑 The reSpeaker 4-mic array on the PC belongs to star-trek-computer. Leave it alone.
+
+### The net on the $35 post's processor (2026-12-24)
+
+The post is drawn around an nRF52840 (64 MHz Cortex-M4). Cycles counted by running the compiled C in an emulator
+(`tools/detector/cycles.py`), with the FFTs taken as 90,000 cycles each. **Never run on the chip.**
+
+| Version | One score | Twice a second | Once a second |
+|---|---:|---:|---:|
+| Decimals, as shipped on the ESP32-S3 | 33.4 M cycles | 🛑 108% | 57% |
+| **Whole numbers (int16)** | 19.6 M | 66% | **36%** |
+
+- `components/tw_net/tw_net_int16.h`, picked by itself on a chip with the Arm DSP instructions. The ESP32 keeps the decimal version.
+- Matches PyTorch: worst gap 0.011 over 48 scores. `export_int41.py` writes its weights; run it after `export41.py`.
+- Once a second = build with `-DTW_NET_EVERY=32 -DTW_NET_SMOOTH=3`. It hears as well as twice a second (table below).
+- The weights must sit in RAM (18.5 KB); from flash the chip waits on every read.
+- **Newer board to watch: XIAO nRF54L15 Sense.** About the same price, mic on board, 128 MHz at 2.6 mA: about 18% at once a second.
+  Not yet: a Seeed forum thread says the Wio-SX1262 doesn't work on it under Zephyr, and its first revision doesn't charge from the 5 V pin.
+
+### Rules on top of the score (2026-12-24)
+
+17 nets on places they never heard. Streams by `raw41.py` and `stream41.py`, rules by `rules41.py`, pairs by `pairs41.py`, table by `sumpairs41.py`.
+
+| Scored once a second | Close fiber | Flying away | Probable fiber | Racers | Ten-inch |
+|---|---:|---:|---:|---:|---:|
+| One post, 0.2 false alarms an hour (~34 a week) | 98% | 45% | 48% | 43% | 22% |
+| **Two posts within 10 s, 1 a week** | **99%** | **75%** | 63% | 60% | 38% |
+| Same, if they hear it independently | 98% | 59% | 42% | 41% | 15% |
+
+- 🔑 **Two posts agreeing is the biggest gain found so far.** The truth is between the last two rows.
+- 🛑 **It assumes posts are fooled at different moments.** Pairs were made by laying recordings from one place side by side.
+  Check on Amazon recorders that did run together: 0 joint alarms in 24 h at the weekly line, for five nets. Settle it with two real posts.
+- **Each post alone would send about 0.6 maybes an hour** at that line, so the radio is a little busier.
+- **Built:** the receiver logs and shows `CONFIRMED` (`main/pair_rule.h`, tested by `tests/test_pair_rule.py`), window
+  `CONFIG_TRIPWIRE_PAIR_SECONDS`. On each post, `line pair` sets the lower line: 1.95 for `wide_none_0` twice a second. Once a second it is 1.74.
+- **Ignoring a sound that stays** (`jump 180 0.9 2` in `rules41.py`): at 0.2 an hour, flying away 41% to 56% and 37% to 50%. No help at 1 an hour.
+  Not built. Worth it only for a post on its own.
+
+### Recording outdoors with our own mic (2026-12-24)
+
+TheRobotCarlson's pull request 1 is merged. `sdkconfig.detector_xiao_wifi` sends the mic's sound and the net's score over Wi-Fi, so a board can sit outside on USB power
+while a PC records. 🛑 **Our version has not run on a real board.** Theirs did, before we put the net in.
+
+1. Build `build_xiao.ps1 detector_xiao_wifi`, erase the board, flash `merged_detector_xiao_wifi.bin`.
+2. Put it on the house network: `python tools/provision_wifi.py --port COM7 --ssid NAME`. It asks for the password and prints the board's address and key.
+   Or skip this and join the board's own network, `Tripwire-XXXX`, with the key as password.
+3. Record: `python tools/wifi_listener.py ADDRESS --key KEY --output D:/somewhere`. 115 MB an hour; it stops with 5 GB of disk left. Keep the PC awake.
+4. In the morning: `outdoor.py <that folder> --place backyard`. It lists every alarm with its time, pitch and a clip. Add `--keep` to save the night for training, only if no drone flew.
+
+- Each board makes its own random key. Nobody gets sound without it. `show` over USB prints it.
+- The mic hears people. Tell anyone nearby that it's recording.
+- The recorder prints its free memory when a PC connects. Read that first on a real board: the net and Wi-Fi together are the tightest build we have.
 
 ### Data for fiber-optic FPVs
 
@@ -350,7 +402,7 @@ Ten runs of `cnn41.py`, each tested on two places it never heard plus New York d
   16% at 0.2), so the share is a dial, not a free win.
 - **What sets it off now:** a hum at about 240-400 Hz lasting minutes, which looks like insects at the microphone (west coast, Hawaii, New
   England), and a machine at multiples of 60 Hz (coffee farm). Read off spectrograms, not confirmed by ear.
-  **Next to try:** mute a post whose hum lasts over a minute. Merging repeats already removes about 60% of the alarms.
+  Muting a long hum was tried and helps little; two posts agreeing helps a lot ("Rules on top of the score"). Merging repeats already removes about 60% of the alarms.
 - **More fiber sound:** public video is nearly used up (DVIDS and archive.org searched). A long hum that sits on one pitch is music; one
   that slides is a drone. The Zvook project is the best source left, and writing to them is Paul's call.
 
@@ -510,15 +562,22 @@ open_fail (tampering), tx (the nonce state machine) and replay. The test also as
 **Main target (Paul, 2026-12-23): fiber-optic FPVs.** They are mostly heavy 10–13 inch quads cruising
 near 37 mph. Model and test on those first. What we hold of one in flight, and how to use it, is in section 3.
 
+- Two-post rule, a detector small enough for the $35 post, and the Wi-Fi recorder (2026-12-24, section 3). None has run on a real board.
+
 **Open, in this order**
-1. Record a real FPV outdoors, plus days of ordinary outdoor sound, with this mic in this body.
-2. Train the shipping detector on that, and write it once in plain C for the nRF52840, beside `tw_codec`.
-3. Measure a board's real current. The whole battery table rests on data sheets.
+1. **Bench test the mic and board** (Paul, `tools/weekend/bench.html`), then record a week of ordinary outdoor sound with the Wi-Fi recorder.
+   Nothing the detector has heard was recorded with our mic, so this is the biggest unknown and costs nothing new.
+2. **Two boards side by side for that week.** It settles whether posts are fooled together, which the two-post result rests on.
+3. **Firmware for the nRF52840:** mic, radio, sleep and charging around `tw_net` and `tw_codec`. Then measure its real current. The battery table rests on data sheets.
+   Send a "can't hear" flag in the heartbeat when wind, rain or a blocked mic drowns everything. The packet already has the level.
 4. Print one road post and leave it outside through the winter: panel, rain, frost, printed windscreen
    against foam, and radio range with the antenna behind the panel.
 5. Test the charger's cold setting on a bench.
 6. Drop-test one dart. The model says frozen ground or gravel would break it (0.8 times the strength
    needed; 2.5 in hard soil, 8.4 in soft).
-7. Update the site pages to the new design and costs. Paul's call.
+7. Redo the cost and 3D model pages for the new design. The overview and the design page are done (2026-12-24).
 8. Ask an export lawyer before anything goes abroad.
-9. Optional: run Meshtasticator on the relay simulator's simple cases as an independent check.
+9. **Test a second mic in each post for wind.** Wind noise differs between two mics 9-12 in apart and a drone's sound doesn't. A few dollars, and the board
+   can take two. Only worth it if the week outdoors shows wind drowning the drone.
+10. Record a real FPV outdoors with this mic in this body, a ten-inch if anyone has one.
+11. Optional: run Meshtasticator on the relay simulator's simple cases as an independent check.

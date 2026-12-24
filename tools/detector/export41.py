@@ -1,10 +1,11 @@
 """Turns a trained net (cnn41.py) into C for the board, plus test sound with the scores PyTorch gives it.
-   python -I -B export41.py <tw-audio> <net name, e.g. wide_none_0> <tripwire-firmware> <alarm line> <clip.npy> [clip.npy ...]
+   python -I -B export41.py <tw-audio> <net name, e.g. wide_none_0> <tripwire-firmware> <alarm line>/<line for pairs> <clip.npy> [clip.npy ...]
 Writes components/tw_net/tw_net_weights.h and components/tw_net/test/net_vectors.bin. Batch norm is folded into the weights.
+The line for pairs comes from pairs41.py: it's for posts where two must agree. wide_none_0 has 3.45/1.95.
 The clips end up in a public repo: use only sound whose licence allows it, never the fiber test clips."""
 import sys, struct, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from pathlib import Path
-T, NAME, FW, LINE, CLIPS = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), float(sys.argv[4]), sys.argv[5:]
+T, NAME, FW, (LINE, PAIR), CLIPS = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), map(float, sys.argv[4].split("/")), sys.argv[5:]
 assert CLIPS and not any("fiber" in c for c in CLIPS); W2, HOP, FFT = 32000, 512, 1024
 
 
@@ -37,7 +38,7 @@ for k in range(4):
     j = 3 + k * 6; w, b = fold(f[j], f[j + 1]); arr(f"tw_dw{k + 1}", w[:, 0].transpose(1, 2, 0)); arr(f"tw_db{k + 1}", b)      # [row][time][channel]
     w, b = fold(f[j + 3], f[j + 4]); arr(f"tw_pw{k + 1}", w[:, :, 0, 0]); arr(f"tw_pb{k + 1}", b)                              # [out][in]
 arr("tw_ow", net.o.weight.detach().numpy()); n = sum(p.numel() for p in net.parameters())
-head = f"/* Written by tripwire/tools/detector/export41.py from {NAME}. Don't edit. {n} trained weights. */\n#pragma once\n\n#define TW_NET_NAME \"{NAME}\"\n#define TW_NET_LINE {LINE:.4f}f\n\nstatic const float tw_ob = {net.o.bias.item():.8e}f;\n"
+head = f"/* Written by tripwire/tools/detector/export41.py from {NAME}. Don't edit. {n} trained weights. */\n#pragma once\n\n#define TW_NET_NAME \"{NAME}\"\n#define TW_NET_LINE {LINE:.4f}f\n#define TW_NET_LINE_PAIR {PAIR:.4f}f\n\nstatic const float tw_ob = {net.o.bias.item():.8e}f;\n"
 p = FW / "components/tw_net/tw_net_weights.h"; t = p.with_suffix(".new"); t.write_text(head + "\n".join(out) + "\n", encoding="ascii", newline="\n"); t.replace(p); print(f"{p}: {p.stat().st_size / 1e3:.0f} KB, {n} weights, line {LINE}")
 
 blob = struct.pack("<II", 0x564E5754, len(CLIPS))                           # scores as the board takes them: every 16 spectra, no added noise

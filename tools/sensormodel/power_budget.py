@@ -1,9 +1,10 @@
 """Days on battery for each board and each way of listening. Datasheet typicals; whole-board draw is unmeasured.
 
-nRF52840: 3.3 mA with the processor running (Nordic PS 1.5), awake a fifth of the time for one FFT stream and a small net.
+nRF52840: 3.3 mA with the processor running (Nordic PS 1.5), awake 36% of the time: the trained net in whole numbers, scored once a
+second, plus its FFTs. Cycles counted in an emulator (tools/detector/cycles.py), not on the chip.
 Its mic input is taken as 1.4 mA (Nordic's figure for the smaller nRF52832; the nRF52840 sheet gives none). On-board mic 0.77 mA."""
 USABLE=.80                          # cold and cut-off
-CPU,PDM,MIC=3.3*.2,1.4,.77
+CPU,PDM,MIC=3.3*.36,1.4,.77
 RX_ON=7.6                           # Wio-SX1262 module sheet, receiving
 RX_NAP=RX_ON*.04+.1                 # awake 8 ms in every 200: neighbours send a 200 ms wake-up tone first
 listen=CPU+PDM+MIC
